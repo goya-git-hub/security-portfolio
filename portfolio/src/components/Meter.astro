@@ -1,0 +1,19 @@
+---
+// A thin bar for rows done and rows in progress. Drawn in SVG so the widths
+// come from the data without any inline style. The figures are in the text
+// beside it, so the bar itself is hidden from screen readers.
+interface Props {
+  done: number;
+  prog: number;
+  total: number;
+  class?: string;
+}
+
+const { done, prog, total, class: className } = Astro.props;
+const w = (n: number) => (total > 0 ? Math.round((n / total) * 1000) / 10 : 0);
+---
+<svg class:list={['meter-bar', className]} viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <rect class="meter-track" width="100" height="4" />
+  {prog > 0 && <rect class="meter-prog" x={w(done)} width={w(prog)} height="4" />}
+  {done > 0 && <rect class="meter-done" width={w(done)} height="4" />}
+</svg>

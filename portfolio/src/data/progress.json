@@ -1,0 +1,280 @@
+{
+  "updated": "2026-12-11",
+  "roadmapVersion": "v14.0.0",
+  "targetRoles": ["SOC Analyst I", "Junior Security Analyst"],
+  "current": {
+    "phase": "Phase 1",
+    "section": "IT support",
+    "row": "2.1.2.12",
+    "title": "Windows fault exercises",
+    "status": "simulated",
+    "next": "Fault 4 is next, fixed over remote desktop."
+  },
+  "faults": [
+    { "item": "Fault 1 fixed, ticket and article written", "done": true },
+    { "item": "Fault 2 fixed, ticket and article written", "done": true },
+    { "item": "Fault 3: disabled print service, fixed Dec 10", "done": true },
+    { "item": "Fault 4: next, fixed over remote desktop", "done": false }
+  ],
+  "phases": [
+    {
+      "n": "Phase 0",
+      "short": "Lab",
+      "name": "Lab environment and baseline",
+      "role": "IT support trainee",
+      "does": "A multi-VM lab on an isolated, tested network, Linux support tickets and one static page deployed.",
+      "done": 13,
+      "prog": 0,
+      "total": 13,
+      "items": [
+        { "item": "Hypervisor and VM snapshots", "done": true },
+        { "item": "Isolated lab network with a reachability test", "done": true },
+        { "item": "Six baseline Linux tickets", "done": true },
+        { "item": "Company page deployed", "done": true }
+      ]
+    },
+    {
+      "n": "Phase 1",
+      "short": "IT support",
+      "name": "IT support",
+      "role": "IT support technician",
+      "does": "A small office's IT: directory, file shares with tested restores, a standard Windows build, printing, tickets and articles.",
+      "done": 11,
+      "prog": 4,
+      "total": 18,
+      "items": [
+        { "item": "Directory with groups and Group Policy", "done": true },
+        { "item": "Mirrored file server, restore proven", "done": true },
+        { "item": "Office printing from Windows and macOS", "done": true },
+        { "item": "Windows event collection", "done": true },
+        { "item": "Standard Windows build", "done": false },
+        { "item": "Four blind Windows faults", "done": false },
+        { "item": "Laptop disposal record", "done": false },
+        { "item": "Published handbook and application kit", "done": false }
+      ]
+    },
+    {
+      "n": "Phase 2",
+      "short": "Networking",
+      "name": "Networking",
+      "role": "Network support technician",
+      "does": "Packet reading, a segmented four-VLAN office with an edge firewall, monitoring, central logging, DNS, TLS and email records.",
+      "done": 1,
+      "prog": 0,
+      "total": 13,
+      "items": [
+        { "item": "Packet walkthrough in Wireshark", "done": true },
+        { "item": "Subnetting and host inventory", "done": false },
+        { "item": "Four-VLAN office with ACLs", "done": false },
+        { "item": "Domain, HTTPS and email authentication", "done": false }
+      ]
+    },
+    {
+      "n": "Phase 3",
+      "short": "Security+",
+      "name": "Security foundations and Security+",
+      "role": "Junior security administrator",
+      "does": "SQL, hardening, certificates, account lifecycle, policies, a runbook, a threat model and a hardened public site.",
+      "done": 0,
+      "prog": 1,
+      "total": 15,
+      "items": [
+        { "item": "SSH hardening and firewall", "done": false },
+        { "item": "Policies and asset inventory", "done": false },
+        { "item": "Threat model and runbook", "done": false },
+        { "item": "Security+ exam", "done": false }
+      ]
+    },
+    {
+      "n": "Phase 4",
+      "short": "SOC",
+      "name": "SOC operations",
+      "role": "SOC analyst",
+      "does": "An Elastic SIEM, six tested ATT&CK-mapped detections, phishing triage and two flagship investigations.",
+      "done": 0,
+      "prog": 0,
+      "total": 21,
+      "items": [
+        { "item": "SIEM with Linux, Windows and web sources", "done": false },
+        { "item": "Six tested detections", "done": false },
+        { "item": "Phishing analysis", "done": false },
+        { "item": "Two flagship investigations", "done": false }
+      ]
+    },
+    {
+      "n": "Phase 5",
+      "short": "Cloud & web",
+      "name": "Cloud, AI and web security",
+      "role": "Associate security engineer",
+      "does": "Break, detect and fix a web app safely, automated scanning, vulnerability ranking and a risk register.",
+      "done": 0,
+      "prog": 0,
+      "total": 9,
+      "items": [
+        { "item": "Web app attacks in a training copy", "done": false },
+        { "item": "Automated scanning after deploy", "done": false },
+        { "item": "Risk register", "done": false }
+      ]
+    },
+    {
+      "n": "Extensions",
+      "short": "Extensions",
+      "name": "After the first application",
+      "role": "Security engineer",
+      "does": "A customer workspace with safe sign-in, detection reporting, governance work and a capstone.",
+      "done": 0,
+      "prog": 0,
+      "total": 24,
+      "items": [
+        { "item": "Customer workspace", "done": false },
+        { "item": "Governance and response", "done": false },
+        { "item": "Capstone", "done": false }
+      ]
+    }
+  ],
+  "gate": [
+    { "item": "Hardware profile", "done": true },
+    { "item": "Service desk catalogue and templates", "done": true },
+    { "item": "Directory, groups and policy", "done": true },
+    { "item": "File shares with a proven restore", "done": true },
+    { "item": "Printing from Windows and macOS", "done": true },
+    { "item": "Four blind Windows faults", "done": false },
+    { "item": "Laptop disposal record", "done": false },
+    { "item": "Handbook and endpoint standard live", "done": false },
+    { "item": "Application kit and one case study", "done": false },
+    { "item": "Independent promotion review", "done": false }
+  ],
+  "skills": [
+    { "tool": "Samba Active Directory", "area": "IT support", "did": "Domain, groups, synthetic staff, lockout and unlock ticket", "status": "tested", "mapsTo": "A+ Core 2 · Operating systems" },
+    { "tool": "Group Policy", "area": "IT support", "did": "Baseline workstation policy written, backed up, verified", "status": "tested", "mapsTo": "Security+ · Security operations" },
+    { "tool": "Windows 11 Pro", "area": "IT support", "did": "Standard build, domain join, Defender and firewall checks", "status": "tested", "mapsTo": "A+ Core 2 · Troubleshooting" },
+    { "tool": "CUPS printing", "area": "IT support", "did": "Private print service, stuck-job ticket", "status": "tested", "mapsTo": "A+ Core 1 · Troubleshooting" },
+    { "tool": "PowerShell", "area": "Systems and scripting", "did": "Service checks, scheduled event export, trust repair", "status": "tested", "mapsTo": "A+ Core 2 · Scripting" },
+    { "tool": "Linux (Ubuntu Server)", "area": "Systems and scripting", "did": "Permissions, users, logs, restore with hash check", "status": "tested", "mapsTo": "A+ Core 2 · Operating systems" },
+    { "tool": "mdadm RAID 1", "area": "Systems and scripting", "did": "Failed disk survived, mirror rebuilt", "status": "tested", "mapsTo": "A+ Core 1 · Hardware" },
+    { "tool": "UTM virtualization", "area": "Systems and scripting", "did": "Multi-VM lab, snapshots and clones", "status": "tested", "mapsTo": "A+ Core 1 · Virtualization" },
+    { "tool": "Python", "area": "Systems and scripting", "did": "Scripting basics; tested log parser next", "status": "tested", "mapsTo": "Security+ · Security operations" },
+    { "tool": "Wireshark", "area": "Networking", "did": "DNS lookup and connection walkthrough", "status": "tested", "mapsTo": "Security+ · Security operations" },
+    { "tool": "Packet Tracer", "area": "Networking", "did": "Four-VLAN office with ACLs", "status": "planned", "mapsTo": "Security+ · Security architecture" },
+    { "tool": "nmap, dig, curl", "area": "Networking", "did": "Own-host inventory, DNS and header checks", "status": "planned", "mapsTo": "Security+ · Threats and vulnerabilities" },
+    { "tool": "Windows event logs", "area": "Security operations", "did": "Failed sign-in events collected on a schedule", "status": "tested", "mapsTo": "Security+ · Security operations" },
+    { "tool": "Elastic, Sysmon, Sigma", "area": "Security operations", "did": "Six tested detections", "status": "planned", "mapsTo": "Security+ · Security operations" },
+    { "tool": "SQL", "area": "Security operations", "did": "Querying login records", "status": "planned", "mapsTo": "Security+ · Security operations" },
+    { "tool": "Git and GitHub", "area": "Web and delivery", "did": "Branch protection, pull requests, secret-scanning hook", "status": "tested", "mapsTo": "Security+ · Program management" },
+    { "tool": "Cloudflare Workers, Astro", "area": "Web and delivery", "did": "Company site deployed with a dependency-age rule", "status": "tested", "mapsTo": "Security+ · Security architecture" },
+    { "tool": "ZAP, PortSwigger labs", "area": "Web and delivery", "did": "Break, detect and fix a training copy", "status": "planned", "mapsTo": "Security+ · Threats and vulnerabilities" }
+  ],
+  "casesSummary": "One before the first application, then two flagship SOC cases",
+  "cases": [
+    { "title": "Phase 1 case study", "summary": "One support case, for the user and for the next technician.", "when": "Phase 1 gate", "status": "planned" },
+    { "title": "The renewal-document phish", "summary": "A mailbox takeover: sign-in anomalies, inbox rules, internal spread.", "when": "Phase 4", "status": "planned" },
+    { "title": "The workstation alert", "summary": "A suspicious PowerShell process, from alert to process tree.", "when": "Phase 4", "status": "planned" }
+  ],
+  "beyond": [
+    { "title": "Workspace, a native Mac app", "text": "Built in Swift with a separate core module and its own unit tests, plus mutation testing: deliberately breaking the code to prove the tests notice." },
+    { "title": "Two small Windows utilities", "text": "Published on the Microsoft Store: one shows network connection status, one locks the screen on home Wi-Fi to push you outdoors." }
+  ],
+  "timeline": [
+    { "date": "2026-10-14", "label": "Lab built" },
+    { "date": "2026-10-19", "label": "Company site live" },
+    { "date": "2026-10-24", "label": "Service catalogue" },
+    { "date": "2026-11-05", "label": "Directory running" },
+    { "date": "2026-11-08", "label": "Restore proven" },
+    { "date": "2026-11-20", "label": "Printing running" },
+    { "date": "2026-12-10", "label": "Third fault closed" }
+  ],
+  "lab": {
+    "title": "Lab network",
+    "note": "Runs on one laptop · no addresses shown",
+    "summary": "Lab network. A MacBook runs the UTM hypervisor with an isolated host-only network joining a directory server, a Windows 11 Pro client, a Linux workstation and a planned SIEM. Lab traffic has no route to the internet. Website code goes from the Mac to GitHub, which deploys the portfolio and company sites on Cloudflare.",
+    "host": { "title": "MacBook · UTM hypervisor", "note": "Snapshot or clone before every risky change" },
+    "network": ["Isolated lab network", "host-only switch", "no internet route"],
+    "machines": [
+      { "title": "Directory server", "lines": ["Samba AD domain controller", "RAID 1 file shares · print"], "icon": "server", "planned": false },
+      { "title": "Windows 11 Pro client", "lines": ["Domain-joined standard build", "Group Policy · Defender"], "icon": "laptop", "planned": false },
+      { "title": "Linux workstation", "lines": ["Support tickets", "Packet capture · SSH"], "icon": "terminal", "planned": false },
+      { "title": "SIEM", "lines": ["Elastic · Sysmon · Sigma", "Phase 4 · planned"], "icon": "chart", "planned": true }
+    ],
+    "office": "Wexmoor's office, simulated: staff accounts, departments and incidents are fictional",
+    "internet": { "title": "Public internet", "note": "The only parts anyone can reach" },
+    "repo": { "title": "GitHub", "lines": ["Website source", "Protected main branch"] },
+    "edge": {
+      "title": "Cloudflare edge",
+      "sites": [
+        { "title": "Portfolio", "lines": ["This page"] },
+        { "title": "Company site", "lines": ["Wexmoor handbook"] }
+      ]
+    }
+  },
+  "evidence": {
+    "note": "Generalized from the private lab; names, addresses and identifiers removed",
+    "ticket": {
+      "id": "ticket-printing",
+      "title": "Ticket · Printing unavailable",
+      "summary": "Disabled print service found and restored without a snapshot",
+      "status": "simulated",
+      "fields": [
+        { "label": "Symptom", "text": "Staff cannot print or open the printer queue." },
+        { "label": "Ruled out", "text": "Name-resolution tampering: no active hosts-file overrides." },
+        { "label": "Deciding check", "text": "`Get-Service -Name Spooler | select Status,StartType` showed Stopped and Disabled." },
+        { "label": "Fix", "text": "Startup type set back to Automatic, then started." },
+        { "label": "Verified", "text": "Same check: Running, Automatic." },
+        { "label": "To the user", "text": "The printing service on your laptop had been switched off. It is back on and will start by itself from now on." }
+      ]
+    },
+    "article": {
+      "id": "article-disabled-service",
+      "title": "Article · Restore a disabled Windows service",
+      "summary": "Written so the next technician needs no help",
+      "steps": [
+        "Read the service's state and startup type.",
+        "Confirm it is needed, and whether anyone approved turning it off.",
+        "Set it to Automatic, then start it.",
+        "Re-read the state to verify."
+      ],
+      "relevance": "Attackers disable logging and security services to go unseen. Escalate when one was disabled without a change ticket, or when service-change events 7040 or 7045 show an unexpected account."
+    }
+  },
+  "resume": {
+    "name": "Goya",
+    "headline": "Aspiring SOC Analyst · IT support and security lab",
+    "contact": { "label": "github.com/goya-git-hub", "href": "https://github.com/goya-git-hub" },
+    "summary": "Career changer building verified IT support and security skills in a multi-machine home lab: directory services, file and print services, Windows builds and troubleshooting, with every fix documented as a ticket and a knowledge-base article. Background in standards-driven technical review.",
+    "skills": [
+      { "area": "IT support", "items": "Samba Active Directory, Group Policy, Windows 11, printing (CUPS), ticketing and knowledge-base writing" },
+      { "area": "Systems", "items": "Linux, PowerShell, RAID 1 storage, backup and restore, virtualization (UTM)" },
+      { "area": "Networking", "items": "Wireshark, DNS, SSH" },
+      { "area": "Delivery", "items": "Git and GitHub, Cloudflare Workers" }
+    ],
+    "projects": [
+      {
+        "title": "IT support lab · Wexmoor (fictional company)",
+        "when": "Oct 2026 to now",
+        "points": [
+          "Built a Samba Active Directory domain with departmental groups, Group Policy and a tested account lockout and unlock procedure.",
+          "Mirrored file storage with RAID 1, survived a simulated disk failure and restored a deleted file with a matching SHA-256 hash.",
+          "Diagnosed blind-planted Windows 11 faults from symptoms alone and wrote user tickets and technician articles for each.",
+          "Collected Windows failed sign-in events (4625) from the client to the server on a schedule."
+        ]
+      },
+      {
+        "title": "Software",
+        "when": "Personal",
+        "points": [
+          "Published two small utilities on the Microsoft Store; building a native Mac app in Swift with unit and mutation testing."
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "title": "Technical reviewer, standards-driven field",
+        "points": [
+          "Review designs against a detailed code and document the basis for each decision.",
+          "Change control, clear written records and stakeholder communication."
+        ]
+      }
+    ],
+    "education": "BCIT computing coursework: programming, Linux, networking, security and SQL.",
+    "note": "Certifications are listed only once earned. References on request."
+  }
+}

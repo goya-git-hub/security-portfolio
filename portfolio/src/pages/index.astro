@@ -1,63 +1,297 @@
 ---
+// The front door: one page with five tabs. Every figure comes from
+// src/data/progress.json through src/lib/progress.ts.
+//
+// Without JavaScript the tabs are plain links and CSS shows the section named
+// in the address (or Overview). public/front-door.js adds the tab roles,
+// arrow keys, the skills filter's announcements and "Copy as text".
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Checklist from '../components/Checklist.astro';
+import LabNetwork from '../components/LabNetwork.astro';
+import Meter from '../components/Meter.astro';
+import Pill from '../components/Pill.astro';
+import Resume from '../components/Resume.astro';
+import Stepper from '../components/Stepper.astro';
+import {
+  capital,
+  currentIndex,
+  currentPhase,
+  faults,
+  listJoin,
+  longDate,
+  numberedPhases,
+  progress as p,
+  shortDate,
+  skillGroups,
+  skillStatuses,
+  statusCounts,
+  totals,
+  word,
+} from '../lib/progress';
 
-const catalogue = [
-  {
-    page: 'Tour',
-    href: '/tour/',
-    what: 'A short walk-through: the evidence for each role, and how the lab is set up.',
-    when: 'Open',
-  },
-  { page: 'About', href: '/about/', what: 'Who I am, the roles I\'m aiming for, and how I work.', when: 'Open' },
-  { page: 'Resume', what: 'A PDF and a plain-text version.', when: 'Arrives in Phase 1' },
+const tabs = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'roadmap', label: 'Roadmap' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'evidence', label: 'Evidence' },
+  { id: 'resume', label: 'Resume' },
 ];
+
+const groups = skillGroups();
+const caseStatuses = [...new Set(p.cases.map((c) => c.status))];
+const casesStatus = caseStatuses.length === 1 ? caseStatuses[0] : null;
+const { ticket, article } = p.evidence;
+
+/** Splits text on backticks: the odd parts are code. */
+const withCode = (text: string) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
 ---
 <BaseLayout
-  title="Home"
-  description="Goya's IT, networking, and security portfolio. Each claim on this site links to its evidence, or says the evidence isn't there yet."
+  title="Goya: aspiring SOC analyst"
+  description="Goya, aspiring SOC analyst: building security operations skills through hands-on IT and security labs. Roadmap, skills, evidence and resume, each claim labelled tested, simulated or planned."
+  script
 >
-  <section class="page-head hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Inspect what you let in.</h1>
-    <p class="lede">I'm Goya, building a career in IT, networking, and security. Each claim on this site links to its evidence, or says the evidence isn't there yet.</p>
-    <div class="actions">
-      <a class="button" href="/tour/">Take the one-minute tour</a>
-      <a class="text-link" href="/about/">About me</a>
-    </div>
-  </section>
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <p class="kicker">Goya · aspiring SOC analyst</p>
+        <h1>Building security operations skills through hands-on IT and security labs.</h1>
+        <p class="lead">I am working toward {listJoin(p.targetRoles)} roles, one tested lab at a time.</p>
+        <div class="company-note">
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <rect x="3" y="2" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7 6h6M7 10h6M7 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <p><strong>About the lab company.</strong> My labs run as the IT and security team of <strong>Wexmoor</strong>, a fictional data-analytics company I created for practice. Its office, staff and incidents are simulated; the skills are real.</p>
+        </div>
+      </div>
 
-  <section class="section" aria-labelledby="here-title">
-    <h2 id="here-title">What's here</h2>
-    <div class="table-block">
-      <table class="catalogue" aria-labelledby="here-title">
-        <thead>
-          <tr>
-            <th scope="col">Page</th>
-            <th scope="col">What it holds</th>
-            <th scope="col" class="col-when">When</th>
-          </tr>
-        </thead>
-        <tbody>
-          {catalogue.map((row) => (
-            <tr>
-              <th scope="row">{row.href ? <a href={row.href}>{row.page}</a> : row.page}</th>
-              <td class="col-what">{row.what}</td>
-              <td class="col-when">
-                {row.when === 'Open' ? (
-                  <span class="when-open"><span class="seal" aria-hidden="true"></span>Open</span>
-                ) : (
-                  <span class="when-later">{row.when}</span>
-                )}
-              </td>
-            </tr>
+      <section class="now" aria-labelledby="now-title">
+        <p class="now-label">Working on now · updated <time datetime={p.updated}>{longDate(p.updated)}</time></p>
+        <p class="now-row">{p.current.phase} · {p.current.section} · Row {p.current.row}</p>
+        <h2 class="now-title" id="now-title">{p.current.title}</h2>
+        <p class="now-desc">{capital(word(faults.done))} of {word(faults.total)} blind faults fixed. {p.current.next}</p>
+        <div class="dots" aria-hidden="true">
+          {p.faults.map((f) => <span class:list={['dot', { 'is-done': f.done }]}></span>)}
+        </div>
+        <dl class="stats">
+          <div class="stat">
+            <dt>roadmap rows</dt>
+            <dd>{totals.done}<span class="stat-of"><span class="visually-hidden"> of </span><span aria-hidden="true">/</span>{totals.total}</span></dd>
+          </div>
+          <div class="stat">
+            <dt>{currentPhase.n} rows</dt>
+            <dd>{currentPhase.done}<span class="stat-of"><span class="visually-hidden"> of </span><span aria-hidden="true">/</span>{currentPhase.total}</span></dd>
+          </div>
+          <div class="stat">
+            <dt>faults fixed</dt>
+            <dd>{faults.done}<span class="stat-of"><span class="visually-hidden"> of </span><span aria-hidden="true">/</span>{faults.total}</span></dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+    <div class="shell">
+      <Stepper />
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <div class="shell tabs-row" data-tablist>
+      {tabs.map((t) => <a class="tab" id={`tab-${t.id}`} href={`#${t.id}`}>{t.label}</a>)}
+    </div>
+  </nav>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section class="panel" id="overview" aria-labelledby="overview-title">
+      <div class="panel-head">
+        <h2 id="overview-title">Where things stand</h2>
+        <p class="panel-note">Every claim is labelled <Pill status="tested" /> <Pill status="simulated" /> or <Pill status="planned" /></p>
+      </div>
+
+      <details class="fold" open>
+        <summary>
+          <h3>{p.current.title}</h3>
+          <span class="fold-sub">{capital(word(faults.total))} faults planted blind on a standard Windows 11 Pro laptop</span>
+          <span class="fold-aside"><Pill status={p.current.status} /></span>
+        </summary>
+        <div class="fold-body cols">
+          <div>
+            <p class="small">I work each fault from the symptom alone, fix it at the cheapest step that works, then write a ticket for the user and an article for the next technician.</p>
+            <Checklist items={p.faults} />
+          </div>
+          <div class="card">
+            <h4>{p.current.phase} gate</h4>
+            <p class="small mute card-note">Opens when every item passes an independent review.</p>
+            <Checklist items={p.gate} />
+          </div>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>
+          <h3>Case studies</h3>
+          <span class="fold-sub">{p.casesSummary}</span>
+          {casesStatus && <span class="fold-aside"><Pill status={casesStatus} /></span>}
+        </summary>
+        <div class="fold-body">
+          <ul class="cases">
+            {p.cases.map((c) => (
+              <li class="case">
+                <h4>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h4>
+                <p>{c.summary}</p>
+                <p class="case-meta"><Pill status={c.status} /><span>{c.when}</span></p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>
+          <h3>Timeline</h3>
+          <span class="fold-sub">{p.timeline.length} milestones since {shortDate(p.timeline[0].date)}</span>
+        </summary>
+        <div class="fold-body">
+          <ol class="timeline">
+            {p.timeline.map((m) => (
+              <li><time datetime={m.date}>{shortDate(m.date)}</time>{m.label}</li>
+            ))}
+          </ol>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>
+          <h3>Beyond security</h3>
+          <span class="fold-sub">Software I have built and shipped</span>
+        </summary>
+        <div class="fold-body cols">
+          {p.beyond.map((b) => (
+            <div>
+              <h4>{b.title}</h4>
+              <p class="small mute beyond-text">{b.text}</p>
+            </div>
           ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+        </div>
+      </details>
+    </section>
 
-  <section class="section" aria-labelledby="built-title">
-    <h2 id="built-title">Built so far</h2>
-    <p>Phase 0: a lab of virtual machines, a <a href="https://github.com/goya-git-hub/security-portfolio">public code repository</a> where every change is reviewed before it lands, and the first version of the website for Wexmoor, the fictional company I protect.</p>
-  </section>
+    <section class="panel" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="panel-head">
+        <h2 id="roadmap-title">{capital(word(numberedPhases))} phases, each a step up the job ladder</h2>
+        <p class="panel-note">{totals.done} of {totals.total} rows done, {totals.prog} in progress</p>
+      </div>
+      {p.phases.map((ph, i) => (
+        <details class="fold" open={i === currentIndex}>
+          <summary>
+            <h3>{ph.n} · {ph.name}</h3>
+            <span class="fold-sub">Opens: {ph.role}</span>
+            <span class="fold-aside meter">
+              <Meter done={ph.done} prog={ph.prog} total={ph.total} />
+              <span>{ph.done} of {ph.total}<span class="visually-hidden"> rows done</span></span>
+              {ph.prog > 0 && <span class="meter-prog-text">{ph.prog} in progress</span>}
+            </span>
+          </summary>
+          <div class="fold-body cols">
+            <p class="small">{ph.does}</p>
+            <Checklist items={ph.items} />
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section class="panel" id="skills" aria-labelledby="skills-title">
+      <div class="panel-head">
+        <h2 id="skills-title">Skills, grouped by area</h2>
+        <fieldset class="filters">
+          <legend class="visually-hidden">Show skills</legend>
+          <input class="filter-input" type="radio" name="skill-filter" id="filter-all" value="all" checked />
+          <label class="filter" for="filter-all">All</label>
+          {skillStatuses.map((s) => (
+            <>
+              <input class="filter-input" type="radio" name="skill-filter" id={`filter-${s}`} value={s} />
+              <label class="filter" for={`filter-${s}`}>{capital(s)}</label>
+            </>
+          ))}
+        </fieldset>
+      </div>
+      <p class="small mute">Mapped to CompTIA A+ and Security+ objective areas. Planned tools never count as done.</p>
+      <p class="visually-hidden" role="status" data-filter-status></p>
+      {groups.map((g, gi) => (
+        <details class="fold skill-group" open={gi < 2}>
+          <summary>
+            <h3>{g.area}</h3>
+            <span class="fold-sub">{statusCounts(g.skills)}</span>
+          </summary>
+          <div class="fold-body">
+            <table class="skills-table" role="table">
+              <caption class="visually-hidden">{g.area} skills</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" class="col-tool">Tool</th>
+                  <th role="columnheader" scope="col">Work</th>
+                  <th role="columnheader" scope="col" class="col-status">Status</th>
+                  <th role="columnheader" scope="col" class="col-maps">Maps to</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {g.skills.map((s) => (
+                  <tr role="row" class:list={['skill', `is-${s.status}`]}>
+                    <th role="rowheader" scope="row" class="tool">{s.href ? <a href={s.href}>{s.tool}</a> : s.tool}</th>
+                    <td role="cell" class="did">{s.did}</td>
+                    <td role="cell" class="status"><Pill status={s.status} /></td>
+                    <td role="cell" class="maps" data-label="Maps to">{s.mapsTo}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section class="panel" id="evidence" aria-labelledby="evidence-title">
+      <div class="panel-head">
+        <h2 id="evidence-title">Evidence</h2>
+        <p class="panel-note">{p.evidence.note}</p>
+      </div>
+
+      <LabNetwork />
+
+      <details class="fold" id={ticket.id} open>
+        <summary>
+          <h3>{ticket.title}</h3>
+          <span class="fold-sub">{ticket.summary}</span>
+          <span class="fold-aside"><Pill status={ticket.status} /></span>
+        </summary>
+        <div class="fold-body">
+          <dl class="ticket">
+            {ticket.fields.map((f) => (
+              <div class="ticket-row">
+                <dt>{f.label}</dt>
+                <dd>{withCode(f.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </details>
+
+      <details class="fold" id={article.id}>
+        <summary>
+          <h3>{article.title}</h3>
+          <span class="fold-sub">{article.summary}</span>
+        </summary>
+        <div class="fold-body">
+          <ol class="steps">
+            {article.steps.map((s) => <li>{s}</li>)}
+          </ol>
+          <p class="small"><strong>Security relevance.</strong> {article.relevance}</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel" id="resume" aria-labelledby="cv-name">
+      <Resume />
+    </section>
+  </main>
 </BaseLayout>

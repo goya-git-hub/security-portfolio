@@ -1,0 +1,11 @@
+---
+// A status label. The word is always shown, so colour is never the only cue.
+import type { Status } from '../lib/progress';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+---
+<span class:list={['pill', `pill-${status}`]}>{status}</span>

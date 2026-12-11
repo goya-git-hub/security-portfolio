@@ -1,0 +1,17 @@
+---
+// A list of items marked done or not yet done. The state is spoken as well as shown.
+import type { Check } from '../lib/progress';
+
+interface Props {
+  items: Check[];
+}
+
+const { items } = Astro.props;
+---
+<ul class="check">
+  {items.map((c) => (
+    <li class:list={{ 'is-done': c.done }}>
+      {c.item}<span class="visually-hidden">{c.done ? ' (done)' : ' (not yet done)'}</span>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,33 @@
+---
+// The seven roadmap stages as a progress line. Each stage draws its own piece
+// of the line in SVG, so the filled length comes from the data with no inline
+// style. On narrow screens the line turns vertical (see styles.css).
+import { progress, stageState, percent } from '../lib/progress';
+
+const phases = progress.phases;
+const last = phases.length - 1;
+
+const stages = phases.map((p, i) => {
+  const state = stageState(i);
+  const pc = percent(p.done, p.total);
+  // Geometry in a 0-100 box: the first piece starts at its dot, the last ends at its dot.
+  const x0 = i === 0 ? 50 : 0;
+  const x1 = i === last ? 50 : 100;
+  const fillTo = state === 'done' ? x1 : state === 'current' ? Math.min(x1, Math.max(x0, pc)) : x0;
+  return { p, state, pc, x0, x1, fillTo };
+});
+---
+<ol class="stepper" aria-label="Roadmap progress by stage">
+  {stages.map(({ p, state, pc, x0, x1, fillTo }) => (
+    <li class:list={['stage', `stage-${state}`]} aria-current={state === 'current' ? 'step' : undefined}>
+      <svg class="stage-line" viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect class="stage-track" x={x0} width={x1 - x0} height="3" />
+        {fillTo > x0 && <rect class="stage-fill" x={x0} width={fillTo - x0} height="3" />}
+      </svg>
+      <span class="stage-dot" aria-hidden="true"></span>
+      <span class="stage-name">{p.short}</span>
+      <span class="stage-state" aria-hidden="true">{state === 'done' ? 'done' : state === 'current' ? `${pc}%` : ''}</span>
+      <span class="visually-hidden">, {p.done} of {p.total} rows done</span>
+    </li>
+  ))}
+</ol>
