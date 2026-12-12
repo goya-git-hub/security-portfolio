@@ -1,0 +1,55 @@
+---
+// Line icons for the lab diagram. Colours come from styles.css.
+interface Props {
+  kind: 'server' | 'laptop' | 'terminal' | 'chart' | 'page' | 'git';
+  x: number;
+  y: number;
+  muted?: boolean;
+}
+
+const { kind, x, y, muted = false } = Astro.props;
+---
+<g class:list={['lab-icon', { 'is-muted': muted }]} transform={`translate(${x} ${y})`}>
+  {kind === 'server' && (
+    <>
+      <rect width="26" height="9" rx="2" />
+      <rect y="12" width="26" height="9" rx="2" />
+      <rect y="24" width="26" height="9" rx="2" />
+      <circle class="lab-icon-dot" cx="21" cy="4.5" r="1.2" />
+      <circle class="lab-icon-dot" cx="21" cy="16.5" r="1.2" />
+      <circle class="lab-icon-dot" cx="21" cy="28.5" r="1.2" />
+    </>
+  )}
+  {kind === 'laptop' && (
+    <>
+      <rect x="3" y="2" width="22" height="16" rx="2" />
+      <path d="M0 24h28l-3-5H3z" />
+    </>
+  )}
+  {kind === 'terminal' && (
+    <>
+      <rect y="1" width="28" height="22" rx="3" />
+      <path d="M6 9l4 3-4 3M13 16h7" stroke-linecap="round" />
+    </>
+  )}
+  {kind === 'chart' && (
+    <>
+      <rect y="1" width="28" height="22" rx="3" />
+      <path d="M5 18l6-7 5 4 7-9" stroke-linecap="round" stroke-linejoin="round" />
+    </>
+  )}
+  {kind === 'page' && (
+    <>
+      <rect y="1" width="28" height="22" rx="3" />
+      <path d="M0 7h28" />
+    </>
+  )}
+  {kind === 'git' && (
+    <>
+      <circle cx="6" cy="5" r="3" />
+      <circle cx="6" cy="21" r="3" />
+      <circle cx="20" cy="11" r="3" />
+      <path d="M6 8v10M20 14c0 4-8 3-12 5" />
+    </>
+  )}
+</g>

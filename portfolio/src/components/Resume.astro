@@ -1,0 +1,61 @@
+---
+// The Resume tab. The PDF at /resume.pdf and the "Copy as text" text are
+// built from the same fields (src/lib/resume.ts).
+import { progress, type ResumeEntry } from '../lib/progress';
+import { HEADINGS, PDF_FILENAME, PDF_PATH, resumeText } from '../lib/resume';
+
+const r = progress.resume;
+// Stored as JSON so line breaks survive the HTML compressor.
+const plainText = JSON.stringify(resumeText(r));
+
+const groups: { heading: string; entries: ResumeEntry[] }[] = [
+  { heading: HEADINGS.projects, entries: r.projects },
+  { heading: HEADINGS.experience, entries: r.experience },
+];
+---
+<article class="cv" aria-labelledby="cv-name">
+  <div class="cv-head">
+    <div>
+      <h2 id="cv-name">{r.name}</h2>
+      <p class="cv-headline">{r.headline}</p>
+      <p class="cv-contact"><a href={r.contact.href}>{r.contact.label}</a></p>
+    </div>
+    <div class="cv-actions">
+      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download PDF</a>
+      <button class="btn btn-quiet" type="button" data-copy-resume data-text={plainText} hidden>Copy as text</button>
+    </div>
+  </div>
+  <p class="cv-status" role="status" data-copy-status></p>
+
+  <h3>{HEADINGS.summary}</h3>
+  <p>{r.summary}</p>
+
+  <h3>{HEADINGS.skills}</h3>
+  <ul>
+    {r.skills.map((s) => (
+      <li><strong>{s.area}:</strong> {s.items}</li>
+    ))}
+  </ul>
+
+  {groups.map((g) => (
+    <>
+      <h3>{g.heading}</h3>
+      {g.entries.map((e) => (
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h4>{e.title}</h4>
+            {e.when && <span class="cv-when">{e.when}</span>}
+          </div>
+          <ul>
+            {e.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+      ))}
+    </>
+  ))}
+
+  <h3>{HEADINGS.education}</h3>
+  <p>{r.education}</p>
+
+  <p class="cv-note">{r.note}</p>
+</article>
