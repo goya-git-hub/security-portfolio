@@ -10,5 +10,8 @@
 	},
 	"observability": {
 		"enabled": true
-	}
+	},
+	// Upload only the Worker code, not its source maps. Wrangler uploads
+	// them by default whenever observability is on.
+	"upload_source_maps": false
 }
