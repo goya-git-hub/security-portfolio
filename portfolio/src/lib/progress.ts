@@ -1,7 +1,11 @@
-// The front door's single source of figures. Every count, date and version on
-// the page and in the resume PDF is read or worked out here from
-// src/data/progress.json. The build stops with a clear message when the file
-// is inconsistent, so a wrong number never reaches the live page.
+// The front door's single source of figures. Every count and date on the page
+// and in the resume PDF is read or worked out here from
+// src/data/progress.json. Counts are worked out from the lists a visitor can
+// see (the milestones under each phase, the faults), never typed in by hand,
+// so no number on the page refers to something the page does not show. The
+// extensions after the first application are listed but not counted. The
+// build stops with a clear message when the file is inconsistent, so a wrong
+// number never reaches the live page.
 import raw from '../data/progress.json';
 
 export type Status = 'tested' | 'simulated' | 'planned';
@@ -10,25 +14,53 @@ export const STATUSES: readonly Status[] = ['tested', 'simulated', 'planned'];
 export interface Check {
   item: string;
   done: boolean;
+  /** Started but not finished. Never set together with done. */
+  inProgress?: boolean;
 }
 
-export interface Phase {
+/** A phase as written in progress.json: its milestones and nothing counted. */
+interface PhaseData {
   n: string;
   short: string;
   name: string;
   role: string;
   does: string;
-  done: number;
-  prog: number;
-  total: number;
   items: Check[];
 }
+
+/** A phase with its milestone counts worked out from its list. */
+export interface Phase extends PhaseData {
+  done: number;
+  total: number;
+}
+
+/** One step of the skill scale, 0 (none) to LEVEL_MAX. */
+export interface Level {
+  n: number;
+  name: string;
+  means: string;
+}
+
+/** The top of the skill scale. */
+export const LEVEL_MAX = 5;
+/** From this level up, a rating needs a written basis: the evidence a visitor can ask about. */
+export const BASIS_FROM = 2;
+/** Lab practice alone never rates a skill above this; the levels above it need real work. */
+export const LAB_MAX_LEVEL = 3;
 
 export interface Skill {
   tool: string;
   area: string;
   did: string;
   status: Status;
+  /** Self-rated against `levels`, strictly: when unsure, the lower level. */
+  level: number;
+  /** What earned a level of BASIS_FROM or more, in public-safe words. Shown with the work done. */
+  basis?: string;
+  /** Listed on the resume. Only a tool in use can be; the Skills tab lists every tool. */
+  resume?: boolean;
+  /** The real work (a job, real users) behind a level above LAB_MAX_LEVEL. Shown after the work done. */
+  realWork?: string;
   mapsTo: string;
   href?: string;
 }
@@ -100,28 +132,37 @@ export interface Resume {
   headline: string;
   contact: { label: string; href: string };
   summary: string;
-  skills: { area: string; items: string }[];
+  /** One line above the skills: how they are rated. The skills come from the rated list. */
+  skillsNote: string;
   projects: ResumeEntry[];
   experience: ResumeEntry[];
   education: string;
   note: string;
 }
 
-export interface Progress {
+interface ProgressData {
   updated: string;
-  roadmapVersion: string;
-  targetRoles: string[];
+  interests: string[];
+  work: {
+    id: string;
+    title: string;
+    topic: string;
+    status: Status;
+    text: string;
+    link: string;
+    href: string;
+  }[];
   current: {
     phase: string;
     section: string;
-    row: string;
     title: string;
     status: Status;
     next: string;
   };
   faults: Check[];
-  phases: Phase[];
-  gate: Check[];
+  phases: PhaseData[];
+  levels: Level[];
+  levelNote: string;
   skills: Skill[];
   casesSummary: string;
   cases: CaseStudy[];
@@ -132,7 +173,20 @@ export interface Progress {
   resume: Resume;
 }
 
-export const progress = raw as Progress;
+export interface Progress extends Omit<ProgressData, 'phases'> {
+  phases: Phase[];
+}
+
+const data = raw as ProgressData;
+
+export const progress: Progress = {
+  ...data,
+  phases: data.phases.map((phase) => ({
+    ...phase,
+    done: phase.items.filter((c) => c.done).length,
+    total: phase.items.length,
+  })),
+};
 
 // ---- checks -------------------------------------------------------------
 
@@ -158,19 +212,52 @@ function check(): void {
   const p = progress;
 
   need(isDate(p.updated), `updated "${p.updated}" is not a real YYYY-MM-DD date`);
-  need(p.targetRoles.length > 0, 'targetRoles is empty');
+  need(p.interests.length > 0, 'interests is empty');
   need(p.phases.length > 0, 'phases is empty');
 
-  for (const phase of p.phases) {
-    const counts = [phase.done, phase.prog, phase.total];
-    need(counts.every((c) => Number.isInteger(c) && c >= 0), `${phase.n}: done, prog and total must be whole numbers`);
-    need(phase.total > 0, `${phase.n}: total must be more than 0`);
-    need(phase.done + phase.prog <= phase.total, `${phase.n}: done + prog is more than total`);
+  // Counts come from these lists, so each list must be there and say clearly
+  // whether each item is done, under way, or not started.
+  const lists: [string, Check[]][] = [
+    ['faults', p.faults],
+    ...p.phases.map((phase): [string, Check[]] => [phase.n, phase.items]),
+  ];
+  for (const [name, list] of lists) {
+    need(list.length > 0, `${name}: the list is empty`);
+    for (const c of list) {
+      need(typeof c.done === 'boolean', `${name} "${c.item}": done must be true or false`);
+      need(c.inProgress === undefined || typeof c.inProgress === 'boolean', `${name} "${c.item}": inProgress must be true or false`);
+      need(!(c.done && c.inProgress), `${name} "${c.item}": an item cannot be done and in progress at once`);
+    }
   }
   need(
     p.phases.some((phase) => phase.n === p.current.phase),
     `current.phase "${p.current.phase}" does not match any phases[].n`,
   );
+
+  // The skill scale: every step from 0 to the top, in order, each explained.
+  need(
+    p.levels.length === LEVEL_MAX + 1 && p.levels.every((l, i) => l.n === i && l.name.trim() !== '' && l.means.trim() !== ''),
+    `levels must list 0 to ${LEVEL_MAX} in order, each with a name and a meaning`,
+  );
+  for (const s of p.skills) {
+    need(Number.isInteger(s.level) && s.level >= 0 && s.level <= LEVEL_MAX, `skill "${s.tool}": level must be a whole number from 0 to ${LEVEL_MAX}`);
+    // Planned work never counts: a tool not yet used has no level.
+    need(s.status !== 'planned' || s.level === 0, `skill "${s.tool}": a planned skill stays at level 0 until it has been used`);
+    need(s.status === 'planned' || s.level >= 1, `skill "${s.tool}": a ${s.status} skill has been used, so its level is at least 1`);
+    // Lab work never appears as real work.
+    need(
+      s.level <= LAB_MAX_LEVEL || (s.realWork ?? '').trim() !== '',
+      `skill "${s.tool}": level ${s.level} needs real work, because lab practice alone stops at ${LAB_MAX_LEVEL}; name the job or the real users in realWork`,
+    );
+    // A higher rating says what earned it, so it can be checked.
+    need(
+      s.level < BASIS_FROM || (s.basis ?? '').trim() !== '',
+      `skill "${s.tool}": level ${s.level} needs a basis: what earned it, in public-safe words (required from level ${BASIS_FROM} up)`,
+    );
+    need(!s.resume || s.level >= 1, `skill "${s.tool}": only a tool in use (level 1 or more) can be on the resume`);
+  }
+  need(new Set(p.skills.map((s) => s.tool)).size === p.skills.length, 'skills: each tool is listed once');
+  need(p.skills.some((s) => s.resume), 'skills: mark at least one tool with "resume": true');
 
   const statusOk = (s: string) => (STATUSES as readonly string[]).includes(s);
   need(statusOk(p.current.status), `current.status "${p.current.status}" is not tested, simulated or planned`);
@@ -178,6 +265,12 @@ function check(): void {
   for (const s of p.skills) {
     need(statusOk(s.status), `skill "${s.tool}": status "${s.status}" is not tested, simulated or planned`);
     need(!s.href || ALLOWED_HREF.test(s.href), `skill "${s.tool}": href must be #section or a github.com/goya-git-hub address`);
+  }
+  need(new Set(p.work.map((w) => w.id)).size === p.work.length, 'work: each item needs a unique id');
+  for (const w of p.work) {
+    need(/^work-[a-z0-9-]+$/.test(w.id), `work "${w.title}": invalid id`);
+    need(statusOk(w.status), `work "${w.title}": invalid status`);
+    need(ALLOWED_HREF.test(w.href), `work "${w.title}": invalid link`);
   }
   for (const c of p.cases) {
     need(statusOk(c.status), `case "${c.title}": status is not tested, simulated or planned`);
@@ -190,7 +283,6 @@ function check(): void {
   p.timeline.forEach((m, i) => {
     if (i > 0) need(m.date >= p.timeline[i - 1].date, `timeline "${m.label}" is dated before the milestone above it; list oldest first`);
   });
-  need(p.faults.length > 0, 'faults is empty');
   need(p.lab.machines.length > 0 && p.lab.machines.length <= 4, 'lab.machines must hold one to four machines');
   need(p.lab.network.length >= 2, 'lab.network needs at least two parts');
   // The wide diagram has room for two text lines per box and two sites at the edge.
@@ -256,10 +348,13 @@ export function listJoin(items: string[]): string {
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
+/** The numbered phases ("Phase 0" to "Phase 5"); the extensions come after the first application. */
+const numbered = progress.phases.filter((p) => /^Phase \d+$/.test(p.n));
+
+/** Milestones across the numbered phases, as listed on the Roadmap tab. */
 export const totals = {
-  done: sum(progress.phases.map((p) => p.done)),
-  prog: sum(progress.phases.map((p) => p.prog)),
-  total: sum(progress.phases.map((p) => p.total)),
+  done: sum(numbered.map((p) => p.done)),
+  total: sum(numbered.map((p) => p.total)),
 };
 
 export const currentIndex = progress.phases.findIndex((p) => p.n === progress.current.phase);
@@ -270,15 +365,17 @@ export const faults = {
   total: progress.faults.length,
 };
 
-/** Numbered phases ("Phase 0" to "Phase 5"); the extensions are not counted. */
-export const numberedPhases = progress.phases.filter((p) => /^Phase \d+$/.test(p.n)).length;
+/** How many numbered phases there are; the extensions are not counted. */
+export const numberedPhases = numbered.length;
 
-export type StageState = 'done' | 'current' | 'later';
+/** done: every milestone done. current: the phase being worked on. open: started, not finished. later: not started. */
+export type StageState = 'done' | 'current' | 'open' | 'later';
 
 export function stageState(index: number): StageState {
   const phase = progress.phases[index];
   if (phase.done === phase.total) return 'done';
   if (index === currentIndex) return 'current';
+  if (phase.done > 0) return 'open';
   return 'later';
 }
 
@@ -286,6 +383,20 @@ export function stageState(index: number): StageState {
 export function skillGroups(): { area: string; skills: Skill[] }[] {
   const areas = [...new Set(progress.skills.map((s) => s.area))];
   return areas.map((area) => ({ area, skills: progress.skills.filter((s) => s.area === area) }));
+}
+
+/** "Guided (1 of 5)": the level in words first, then its place on the scale. */
+export function levelHead(level: Level): string {
+  return `${level.name} (${level.n} of ${LEVEL_MAX})`;
+}
+
+/** The resume's skills: the tools marked for it, grouped by level, highest first. */
+export function skillsByLevel(p: Progress = progress): { level: Level; tools: string[] }[] {
+  return [...p.levels]
+    .reverse()
+    .filter((l) => l.n > 0)
+    .map((level) => ({ level, tools: p.skills.filter((s) => s.resume && s.level === level.n).map((s) => s.tool) }))
+    .filter((g) => g.tools.length > 0);
 }
 
 /** Statuses that at least one skill has, in the fixed order. */

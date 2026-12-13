@@ -3,6 +3,10 @@
 // src/data/progress.json. Two layouts share the same text: a wide one for
 // desktop screens and a tall one for phones and high zoom, so the labels stay
 // readable without sideways scrolling. Only one is shown at a time.
+//
+// How the lab reaches the internet is stated in words on the network bar
+// ("internet only through NAT"), not drawn as a symbol: the only line between
+// the two frames is the code the Mac pushes to GitHub.
 import LabNode from './LabNode.astro';
 import { progress } from '../lib/progress';
 
@@ -100,12 +104,6 @@ const netLine2 = lab.network.slice(2).join(' · ');
 
     <text class="lab-text" x="24" y="404" font-size="12">{lab.office}</text>
 
-    <g class="lab-block" transform="translate(618 205)">
-      <circle cx="12" cy="12" r="11" />
-      <path d="M4.5 19.5l15-15" />
-    </g>
-    <text class="lab-text" x="630" y="254" font-size="11.5" text-anchor="middle">no route</text>
-
     <path class="lab-flow is-dashed" d="M600 62 H632 V123 H676" marker-end="url(#lab-arrow-wide)" />
     <text class="lab-text" x="630" y="52" font-size="11.5" text-anchor="middle">git push</text>
 
@@ -153,12 +151,6 @@ const netLine2 = lab.network.slice(2).join(' · ');
     {officeLines.map((line, i) => (
       <text class="lab-text" x="16" y={officeY + i * 16} font-size="12">{line}</text>
     ))}
-
-    <g class="lab-block" transform={`translate(20 ${labBottom + 18})`}>
-      <circle cx="12" cy="12" r="11" />
-      <path d="M4.5 19.5l15-15" />
-    </g>
-    <text class="lab-text" x="52" y={labBottom + 34} font-size="11.5">no route</text>
 
     <path class="lab-flow is-dashed" d={`M250 ${labBottom} V${repoY - 2}`} marker-end="url(#lab-arrow-tall)" />
     <text class="lab-text" x="258" y={labBottom + 34} font-size="11.5">git push</text>
