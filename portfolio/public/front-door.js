@@ -5,6 +5,7 @@
 //      address (#overview, #skills ...) that always names the open tab.
 //   2. A spoken count when the skills filter changes.
 //   3. The resume's "Copy as text" button.
+//   4. A light/dark override for this page only.
 // It sends nothing anywhere and stores nothing.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,7 +48,7 @@ function setUpTabs() {
       // If the reader had scrolled past the top of the panels, bring the new
       // panel's start into view under the sticky tabs.
       const top = panels[index].getBoundingClientRect().top;
-      const tabsBottom = list.getBoundingClientRect().bottom;
+      const tabsBottom = list.closest('header').getBoundingClientRect().bottom;
       if (top < tabsBottom) {
         panels[index].scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       }
@@ -66,7 +67,7 @@ function setUpTabs() {
     const index = target ? panels.findIndex((panel) => panel === target || panel.contains(target)) : -1;
     if (index === -1) {
       if (initial || selected === -1 || !target) {
-        // No address, or one that names nothing: show Overview.
+        // No address, or one that names nothing: show Work.
         select(0);
       } else {
         // An address outside the tabs, such as the skip link's #main: keep
@@ -76,6 +77,12 @@ function setUpTabs() {
       return;
     }
     select(index);
+    // Project and résumé links should reveal the full skill list.
+    const all = document.getElementById('filter-all');
+    if (target.closest('.skill-group, .levels') && all && !all.checked) {
+      all.checked = true;
+      all.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     // A link to something inside a tab, such as a ticket: open its folds too.
     for (let el = target; el && el !== panels[index]; el = el.parentElement) {
       if (el.tagName === 'DETAILS') el.open = true;
@@ -84,6 +91,14 @@ function setUpTabs() {
     // see. On a later change of address the section was hidden when the
     // browser tried, so scroll to it now.
     if (!initial || target !== panels[index]) target.scrollIntoView({ block: 'start' });
+    // A link that opens another tab, such as the resume's link to the skill
+    // levels, would leave keyboard focus on the link, now hidden. Move focus to
+    // what the link names, so keyboard and screen-reader users land there too.
+    if (!initial) {
+      const focus = target.closest('details')?.querySelector('summary') ?? target;
+      if (focus.tabIndex < 0) focus.tabIndex = -1;
+      focus.focus({ preventScroll: true });
+    }
   }
 
   tabs.forEach((tab, i) => {
@@ -110,6 +125,15 @@ function setUpTabs() {
   });
 
   window.addEventListener('hashchange', () => showFromAddress(false));
+  // Returning to a diagram link after closing its note won't fire hashchange.
+  document.querySelectorAll('.hero-grid a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (link.hash !== location.hash || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showFromAddress(false);
+    });
+  });
   main.classList.add('tabs-ready');
   showFromAddress(true);
 }
@@ -162,6 +186,27 @@ function setUpCopy() {
   });
 }
 
+// Follow changes to the system preference until the reader chooses a theme.
+function setUpTheme() {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  function syncTheme() {
+    const active = root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
+    button.setAttribute('aria-pressed', String(active));
+    button.title = active ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  button.addEventListener('click', () => {
+    root.dataset.theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    syncTheme();
+  });
+  dark.addEventListener('change', syncTheme);
+  syncTheme();
+  button.hidden = false;
+}
+
 setUpTabs();
 setUpFilterStatus();
 setUpCopy();
+setUpTheme();

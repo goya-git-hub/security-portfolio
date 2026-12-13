@@ -1,12 +1,14 @@
 ---
 // The Resume tab. The PDF at /resume.pdf and the "Copy as text" text are
 // built from the same fields (src/lib/resume.ts).
-import { progress, type ResumeEntry } from '../lib/progress';
-import { HEADINGS, PDF_FILENAME, PDF_PATH, resumeText } from '../lib/resume';
+import Level from './Level.astro';
+import { levelHead, progress, skillsByLevel, type ResumeEntry } from '../lib/progress';
+import { HEADINGS, PDF_FILENAME, PDF_PATH, resumeText, skillsIntro } from '../lib/resume';
 
 const r = progress.resume;
 // Stored as JSON so line breaks survive the HTML compressor.
-const plainText = JSON.stringify(resumeText(r));
+const plainText = JSON.stringify(resumeText(progress));
+const byLevel = skillsByLevel();
 
 const groups: { heading: string; entries: ResumeEntry[] }[] = [
   { heading: HEADINGS.projects, entries: r.projects },
@@ -31,9 +33,13 @@ const groups: { heading: string; entries: ResumeEntry[] }[] = [
   <p>{r.summary}</p>
 
   <h3>{HEADINGS.skills}</h3>
-  <ul>
-    {r.skills.map((s) => (
-      <li><strong>{s.area}:</strong> {s.items}</li>
+  <p class="cv-scale">{skillsIntro(progress)} <a href="#skill-levels">All skills and how they are rated</a></p>
+  <ul class="cv-skills">
+    {byLevel.map((g) => (
+      <li>
+        <Level level={g.level.n} dotsOnly />
+        <span><strong>{levelHead(g.level)}:</strong> {g.tools.join(', ')}</span>
+      </li>
     ))}
   </ul>
 

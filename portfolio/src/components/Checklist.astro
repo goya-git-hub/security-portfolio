@@ -1,5 +1,7 @@
 ---
-// A list of items marked done or not yet done. The state is spoken as well as shown.
+// A list of items marked done, in progress, or not started. The state is
+// spoken as well as shown: "in progress" is printed beside the item, and the
+// other two states are read out to screen readers.
 import type { Check } from '../lib/progress';
 
 interface Props {
@@ -7,11 +9,12 @@ interface Props {
 }
 
 const { items } = Astro.props;
+const state = (c: Check) => (c.done ? 'done' : c.inProgress ? 'active' : 'todo');
 ---
 <ul class="check">
   {items.map((c) => (
-    <li class:list={{ 'is-done': c.done }}>
-      {c.item}<span class="visually-hidden">{c.done ? ' (done)' : ' (not yet done)'}</span>
+    <li class:list={{ 'is-done': c.done, 'is-active': state(c) === 'active' }}>
+      <span>{c.item}{state(c) === 'done' && <span class="visually-hidden"> (done)</span>}{state(c) === 'active' && ' '}{state(c) === 'active' && <span class="check-note">in progress</span>}{state(c) === 'todo' && <span class="visually-hidden"> (not started)</span>}</span>
     </li>
   ))}
 </ul>
