@@ -166,6 +166,23 @@ a:hover {
 
 /* Masthead */
 
+.lab-banner {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 3px solid var(--label);
+}
+
+.lab-banner-inner {
+  padding-block: 0.45rem;
+}
+
+.lab-banner p {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  font-stretch: 92%;
+  letter-spacing: 0.02em;
+}
+
 .masthead {
   border-bottom: 1px solid var(--rule);
 }
