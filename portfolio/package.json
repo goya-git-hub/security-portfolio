@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro build && astro preview",
+    "build": "astro build && node ../tools/sanitize-dist.mjs portfolio && node ../tools/privacy-check.mjs --site portfolio",
+    "privacy": "node ../tools/privacy-check.mjs --site portfolio",
+    "preview": "npm run build && astro preview",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
