@@ -1,0 +1,103 @@
+name: Dependency checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'portfolio/package*.json'
+      - 'site/package*.json'
+      - 'portfolio/.npmrc'
+      - 'site/.npmrc'
+      - '.github/dependabot.yml'
+      - '.github/workflows/dependency-checks.yml'
+      - '.github/scripts/check-site.mjs'
+  push:
+    branches: [main]
+    paths:
+      - 'portfolio/package*.json'
+      - 'site/package*.json'
+      - 'portfolio/.npmrc'
+      - 'site/.npmrc'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Check for new advisories
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+          license-check: false
+
+  build:
+    name: Build and test ${{ matrix.site }}
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [portfolio, site]
+    defaults:
+      run:
+        working-directory: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # The review job rejects new advisories. An existing alert in either
+      # site must not block a separate fix. Manual audits check all severities.
+      - run: npm audit --audit-level=${{ github.event_name == 'pull_request' && 'none' || 'low' }}
+      - name: Build, scan public output and check relative links
+        run: npm run build
+      - name: Check generated pages and assets
+        run: node ../.github/scripts/check-site.mjs ${{ matrix.site }}
+
+  production:
+    name: Verify both Cloudflare sites
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Wait for the two Workers on this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..48}; do
+            checks=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")]')
+            status=$(jq -r '
+              map({key: .name, value: (.conclusion // .status)}) | from_entries |
+              [(.["Workers Builds: goya-portfolio"] // "waiting"),
+               (.["Workers Builds: wexmoor"] // "waiting")] | join(" ")' <<< "$checks")
+            echo "Workers: $status"
+            if [[ "$status" == "success success" ]]; then exit 0; fi
+            if [[ "$status" =~ failure|cancelled|timed_out ]]; then exit 1; fi
+            sleep 15
+          done
+          echo "::error::Cloudflare did not confirm both deployments for $GITHUB_SHA"
+          exit 1
+      - name: Check public pages, styles and résumé
+        run: node .github/scripts/check-site.mjs live
