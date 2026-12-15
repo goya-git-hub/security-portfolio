@@ -1,7 +1,7 @@
 ---
 // Shared page frame: head, skip link, footer. Shared styles live in public/styles.css
 // and the only script in public/front-door.js; nothing is written inline.
-import { progress, longDate } from '../lib/progress';
+import { profile } from '../lib/profile';
 
 interface Props {
   title: string;
@@ -31,9 +31,8 @@ const { title, description, script = false } = Astro.props;
     <slot />
     <footer class="site-footer">
       <div class="shell footer-row">
-        <p>Lab updated <time datetime={progress.updated}>{longDate(progress.updated)}</time></p>
-        <p>Wexmoor is fictional. Its staff, data and incidents are simulated.</p>
-        <p><a href={progress.resume.contact.href}>GitHub <span aria-hidden="true">↗</span></a></p>
+        <p>{profile.name} · IT portfolio</p>
+        <p><a href={profile.contact.href}>GitHub <span aria-hidden="true">↗</span></a></p>
       </div>
     </footer>
   </body>

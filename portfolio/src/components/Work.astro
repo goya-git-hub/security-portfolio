@@ -1,0 +1,43 @@
+---
+import HeroLab from './HeroLab.astro';
+import { profile, interests } from '../lib/profile';
+import { selectedWork } from '../lib/evidence';
+import { studies } from '../data/studies';
+---
+<section class="panel" id="overview" aria-labelledby="overview-title">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">IT portfolio</p>
+      <h1 id="overview-title">{profile.name}<span aria-hidden="true">.</span></h1>
+      <p class="interests">{interests}</p>
+      <p class="lead">{profile.intro}</p>
+    </div>
+    <HeroLab />
+  </div>
+  <div class="selection-head" id="selected-work">
+    <h2>Selected work</h2>
+    <a href="#evidence">View evidence <span aria-hidden="true">→</span></a>
+  </div>
+  {selectedWork.map(w => (
+    <a class="work project-link" href={'#' + w.id}>
+      <h3>{w.title}</h3>
+      <p>{w.summary}</p>
+      <span aria-hidden="true">→</span>
+    </a>
+  ))}
+  <div class="selection-head lab-head">
+    <h2>Wexmoor case studies</h2>
+    <p class="small mute">Simulated incidents at a fictional company</p>
+  </div>
+  <div class="work-list">
+    {studies.map(study => (
+      <a class="work study-link" href={study.href}>
+        <div>
+          <h3>{study.title}</h3>
+          <p>{study.summary}</p>
+        </div>
+        <span class="topic">{study.topic}</span>
+      </a>
+    ))}
+  </div>
+</section>

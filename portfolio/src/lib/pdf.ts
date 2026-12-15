@@ -53,7 +53,7 @@ function encodeChar(ch: string): number {
   if (code >= 32 && code <= 126) return code;
   const extra = EXTRA[ch];
   if (extra) return extra[0];
-  throw new Error(`Resume PDF: the character "${ch}" (U+${code.toString(16).toUpperCase().padStart(4, '0')}) cannot be printed in the PDF's standard font. Replace it in src/data/progress.json.`);
+  throw new Error(`Resume PDF: the character "${ch}" (U+${code.toString(16).toUpperCase().padStart(4, '0')}) cannot be printed in the PDF's standard font. Replace it in the résumé source data.`);
 }
 
 function charWidth(ch: string, font: FontKey): number {
@@ -97,7 +97,7 @@ function infoString(text: string): string {
 /** A link address. PDF link actions accept 7-bit ASCII only. */
 function uriString(uri: string): string {
   if (!/^[\x21-\x7e]+$/.test(uri)) {
-    throw new Error(`Resume PDF: the link "${uri}" must be plain ASCII with no spaces. Fix it in src/data/progress.json.`);
+    throw new Error(`Resume PDF: the link "${uri}" must be plain ASCII with no spaces. Fix it in the résumé source data.`);
   }
   return pdfString(uri);
 }
@@ -229,7 +229,7 @@ export class PdfWriter {
     let width = 0;
     for (const t of tokens) {
       if (measure(t.text, t.font, opt.size) > maxWidth) {
-        throw new Error(`Resume PDF: "${t.text}" is too long to fit on one line. Shorten it in src/data/progress.json.`);
+        throw new Error(`Resume PDF: "${t.text}" is too long to fit on one line. Shorten it in the résumé source data.`);
       }
       const add = (t.space && line.length > 0 ? measure(' ', t.font, opt.size) : 0) + measure(t.text, t.font, opt.size);
       if (line.length > 0 && width + add > maxWidth) {
@@ -261,7 +261,7 @@ export class PdfWriter {
     const leftWidth = measure(leftRun.text, font, size);
     const rightWidth = rightRun && rightRun.text ? measure(rightRun.text, rightRun.font ?? 'regular', rightSize) : 0;
     if (leftWidth + (rightWidth > 0 ? 12 + rightWidth : 0) > this.right - this.left) {
-      throw new Error(`Resume PDF: "${leftRun.text}" and "${rightRun?.text ?? ''}" do not fit on one line. Shorten one in src/data/progress.json.`);
+      throw new Error(`Resume PDF: "${leftRun.text}" and "${rightRun?.text ?? ''}" do not fit on one line. Shorten one in the résumé source data.`);
     }
     this.drawLine([{ text: leftRun.text, font, color: leftRun.color ?? this.o.ink, space: false }], this.left, size);
     if (rightRun && rightRun.text) {

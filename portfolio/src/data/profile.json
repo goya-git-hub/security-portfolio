@@ -1,0 +1,86 @@
+{
+  "name": "Goya",
+  "interests": ["IT support", "Networking", "Systems", "Security"],
+  "contact": {
+    "label": "github.com/goya-git-hub",
+    "href": "https://github.com/goya-git-hub"
+  },
+  "intro": "I review technical designs, build desktop utilities and troubleshoot Windows and Linux systems in my home lab.",
+  "experience": [
+    {
+      "id": "technical-review",
+      "title": "Technical review",
+      "summary": "Design compliance and written decisions.",
+      "detail": "I check designs against a detailed code and document the reasoning behind each decision.",
+      "resume": {
+        "title": "Technical reviewer, standards-driven field",
+        "points": [
+          "Review designs against a detailed code and document the basis for each decision."
+        ]
+      },
+      "featured": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "software",
+      "title": "Desktop software",
+      "summary": "Two Windows utilities on the Microsoft Store and a native Mac app.",
+      "detail": "I published two Windows utilities on the Microsoft Store. One shows network status and the other locks the screen on my home Wi-Fi.",
+      "more": "I built Workspace in Swift with a separate core module and unit tests. I used mutation testing to check whether those tests caught deliberate changes.",
+      "resume": {
+        "title": "Personal software projects",
+        "points": [
+          "Published two Windows utilities on the Microsoft Store."
+        ]
+      },
+      "featured": true
+    },
+    {
+      "id": "delivery",
+      "title": "Portfolio development",
+      "summary": "Two sites published on Cloudflare Workers.",
+      "detail": "I use pull requests and a protected branch to review changes to this portfolio and the fictional company website. A local check scans staged changes for secrets. I check the deployments and logs in Cloudflare."
+    }
+  ],
+  "education": [
+    {
+      "id": "computing",
+      "title": "Computing coursework",
+      "subjects": [
+        "Programming",
+        "Linux",
+        "networking",
+        "security",
+        "SQL"
+      ],
+      "courses": [],
+      "resume": true
+    }
+  ],
+  "certifications": [],
+  "resume": {
+    "updated": "2026-12-15",
+    "summary": "I’m moving from technical review into IT support and networking. I’ve published Windows utilities and practised troubleshooting on Windows and Linux.",
+    "skills": [
+      "directory",
+      "policy",
+      "windows",
+      "powershell",
+      "linux",
+      "tshark",
+      "ssh",
+      "events"
+    ],
+    "labProject": {
+      "title": "IT support lab · Wexmoor (fictional company)",
+      "when": "Oct 2026 – Present",
+      "points": [
+        "Set up a Samba Active Directory domain in guided practice, then checked an account lockout and a screen-lock policy.",
+        "Resolved four simulated Windows faults in guided practice. Each repair has a support ticket and a knowledge-base article.",
+        "Rebuilt a RAID 1 mirror after a simulated disk failure. Restored a deleted report from a separate local copy and verified its SHA-256 hash.",
+        "Traced a DNS lookup and a web request with TShark. Collected failed Windows sign-in events on a schedule."
+      ]
+    }
+  }
+}

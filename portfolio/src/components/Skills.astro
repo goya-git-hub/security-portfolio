@@ -1,0 +1,61 @@
+---
+import Level from './Level.astro';
+import SkillTable from './SkillTable.astro';
+import { certifications, education, featured, levels, skillGroups, skills } from '../lib/profile';
+import { selectedWork } from '../lib/evidence';
+
+const background = [
+  ...selectedWork,
+  ...education,
+  ...certifications.map(c => ({ ...c, summary: c.issuer + ' · ' + c.dates })),
+];
+const anchors: Record<string, string> = {
+  'Systems and scripting': 'systems-skills',
+  Networking: 'networking-skills',
+};
+---
+<section class="panel" id="skills" aria-labelledby="skills-title">
+  <div class="skills-head">
+    <h2 id="skills-title">Skills</h2>
+    <details class="levels" id="skill-levels">
+      <summary>How I rate my skills</summary>
+      <div class="key-body">
+        <p class="small mute">I choose the lower level when unsure. Levels 4 and 5 require workplace experience.</p>
+        <dl class="levels-list">
+          {levels.map(l => (
+            <div class="levels-item">
+              <dt><Level level={l.n} showName /></dt>
+              <dd>{l.means}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </details>
+  </div>
+  {featured.length > 0 && <SkillTable caption="Selected skills" skills={featured} />}
+  {skillGroups.length > 0 && (
+    <details class="more-skills">
+      <summary>More skills <span>({skills.length - featured.length})</span></summary>
+      {skillGroups.map(group => (
+        <section class="skill-group" id={anchors[group.area]}>
+          <h3>{group.area}</h3>
+          <SkillTable caption={group.area} skills={group.skills} />
+        </section>
+      ))}
+    </details>
+  )}
+  <p class="small mute practice-note">Wexmoor is a fictional company I use for lab practice. Its incidents are simulated.</p>
+  {background.length > 0 && (
+    <section class="background" aria-labelledby="background-title">
+      <h3 id="background-title">{education.length ? 'Experience & coursework' : 'Experience & projects'}</h3>
+      <div class="background-list">
+        {background.map(b => (
+          <a href={'#' + b.id}>
+            <h4>{b.title}<span aria-hidden="true">→</span></h4>
+            <p>{b.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</section>

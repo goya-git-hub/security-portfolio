@@ -1,0 +1,118 @@
+---
+import { records } from '../lib/evidence';
+import { certifications, education } from '../lib/profile';
+import { faults, labData } from '../lib/lab';
+import { longDate } from '../lib/content';
+import { studies, studyLink } from '../data/studies';
+import Checklist from './Checklist.astro';
+import LabNetwork from './LabNetwork.astro';
+import Pill from './Pill.astro';
+
+const { ticket, article } = labData.evidence;
+/** Splits text on backticks: the odd parts are code. */
+const withCode = (text: string) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
+---
+<section class="panel" id="evidence" aria-labelledby="evidence-title">
+  <div class="panel-head">
+    <h2 id="evidence-title">Evidence</h2>
+    <a class="small" href="#skills">View skills <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="record-list">
+    {records.map(r => (
+      <details class="fold record" id={r.id}>
+        <summary><h3>{r.title}</h3><span class="fold-aside">{r.kind}</span></summary>
+        <div class="fold-body">
+          <p>{r.detail}</p>
+          {r.more && <p>{r.more}</p>}
+        </div>
+      </details>
+    ))}
+    {education.map(e => (
+      <details class="fold record" id={e.id}>
+        <summary><h3>{e.title}</h3><span class="fold-aside">Education</span></summary>
+        <div class="fold-body">
+          {e.institution && <h4>{e.institution}</h4>}
+          {e.subjects.length > 0 && <p>{e.summary}</p>}
+          {e.courses.map(course => (
+            <p><strong>{[course.code, course.title].filter(Boolean).join(' · ')}</strong> {course.outcome}</p>
+          ))}
+        </div>
+      </details>
+    ))}
+    {certifications.map(c => (
+      <details class="fold record" id={c.id}>
+        <summary><h3>{c.title}</h3><span class="fold-aside">Certification</span></summary>
+        <div class="fold-body">
+          <p>{c.issuer} · {c.dates}</p>
+          {c.verification && <a href={c.verification}>Verify credential</a>}
+        </div>
+      </details>
+    ))}
+  </div>
+  <div class="lab-evidence">
+    <div class="panel-head">
+      <h3>Wexmoor lab</h3>
+      <p class="panel-note">Lab updated <time datetime={labData.updated}>{longDate(labData.updated)}</time></p>
+    </div>
+    <p class="small mute">Wexmoor is fictional. Its staff, data and incidents are simulated.</p>
+    <div class="evidence-studies" id="studies-title">
+      {studies.map(study => (
+        <a class="outcome" href={study.href}>{study.title}<span aria-hidden="true">→</span></a>
+      ))}
+    </div>
+    {labData.work.map(w => (
+      <details class="fold" id={w.id}>
+        <summary><h3>{w.title}</h3><span class="fold-aside"><Pill status={w.status} /></span></summary>
+        <div class="fold-body">
+          <p>{w.text}</p>
+          <a class="small" href={w.href}>{w.link} →</a>
+        </div>
+      </details>
+    ))}
+    <details class="fold" id={ticket.id}>
+      <summary>
+        <h3>{ticket.title}</h3>
+        <span class="fold-sub">{ticket.summary}</span>
+        <span class="fold-aside"><Pill status={ticket.status} /></span>
+      </summary>
+      <div class="fold-body">
+        <dl class="ticket">
+          {ticket.fields.map((f) => (
+            <div class="ticket-row">
+              <dt>{f.label}</dt>
+              <dd>{withCode(f.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </details>
+
+    <details class="fold" id={article.id}>
+      <summary>
+        <h3>{article.title}</h3>
+        <span class="fold-sub">{article.summary}</span>
+      </summary>
+      <div class="fold-body">
+        <ol class="steps">
+          {article.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <p class="small"><strong>Security relevance.</strong> {article.relevance}</p>
+      </div>
+    </details>
+    <details class="fold">
+      <summary>
+        <h3>Windows fault exercises</h3>
+        <span class="fold-sub">{faults.done} of {faults.total} faults fixed</span>
+        <span class="fold-aside"><Pill status="simulated" /></span>
+      </summary>
+      <div class="fold-body cols">
+        <div>
+          <p class="small">I diagnosed four planted faults from their symptoms on Windows 11 Pro. Each repair has a ticket and a knowledge-base article.</p>
+          <a class="small" href={studyLink('windows-troubleshooting')}>Read the Windows evidence →</a>
+        </div>
+        <Checklist items={labData.faults} />
+      </div>
+    </details>
+    <LabNetwork />
+  </div>
+</section>

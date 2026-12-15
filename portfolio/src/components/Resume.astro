@@ -1,67 +1,46 @@
 ---
-// The Resume tab. The PDF at /resume.pdf and the "Copy as text" text are
-// built from the same fields (src/lib/resume.ts).
-import Level from './Level.astro';
-import { levelHead, progress, skillsByLevel, type ResumeEntry } from '../lib/progress';
-import { HEADINGS, PDF_FILENAME, PDF_PATH, PORTFOLIO, resumeText, skillsIntro } from '../lib/resume';
+import { resume } from '../lib/profile';
+import { PDF_FILENAME, PDF_PATH, PORTFOLIO, resumeSections, resumeText } from '../lib/resume';
 
-const r = progress.resume;
 // Stored as JSON so line breaks survive the HTML compressor.
-const plainText = JSON.stringify(resumeText(progress));
-const byLevel = skillsByLevel();
-
-const groups: { heading: string; entries: ResumeEntry[] }[] = [
-  { heading: HEADINGS.projects, entries: r.projects },
-  { heading: HEADINGS.experience, entries: r.experience },
-];
+const plainText = JSON.stringify(resumeText());
 ---
 <article class="cv" aria-labelledby="cv-name">
   <div class="cv-head">
     <div>
-      <h2 id="cv-name">{r.name}</h2>
-      <p class="cv-headline">{r.headline}</p>
-      <p class="cv-contact"><a href="/">{PORTFOLIO}</a><br /><a href={r.contact.href}>{r.contact.label}</a></p>
+      <h2 id="cv-name">{resume.name}</h2>
+      <p class="cv-headline">{resume.headline.replaceAll(' · ', '\u00a0· ')}</p>
+      <p class="cv-contact"><a href="/">{PORTFOLIO}</a><br /><a href={resume.contact.href}>{resume.contact.label}</a></p>
     </div>
     <div class="cv-actions">
-      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download resume (PDF)</a>
+      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download résumé (PDF)</a>
       <button class="btn btn-quiet" type="button" data-copy-resume data-text={plainText} hidden>Copy as text</button>
     </div>
   </div>
   <p class="cv-status" role="status" data-copy-status></p>
 
-  <h3>{HEADINGS.summary}</h3>
-  <p>{r.summary}</p>
-
-  <h3>{HEADINGS.skills}</h3>
-  <p class="cv-scale">{skillsIntro(progress)} <a href="#skill-levels">All skills and how they are rated</a></p>
-  <ul class="cv-skills">
-    {byLevel.map((g) => (
-      <li>
-        <Level level={g.level.n} dotsOnly />
-        <span><strong>{levelHead(g.level)}:</strong> {g.tools.join(', ')}</span>
-      </li>
-    ))}
-  </ul>
-
-  {groups.map((g) => (
+  {resumeSections.map((section) => (
     <>
-      <h3>{g.heading}</h3>
-      {g.entries.map((e) => (
+      <h3>{section.heading}</h3>
+      {section.kind === 'entries' && section.items.map((entry) => (
         <div class="cv-entry">
           <div class="cv-entry-head">
-            <h4>{e.title}</h4>
-            {e.when && <span class="cv-when">{e.when}</span>}
+            <h4>{entry.title}</h4>
+            {entry.when && <span class="cv-when">{entry.when}</span>}
           </div>
-          <ul>
-            {e.points.map((point) => <li>{point}</li>)}
-          </ul>
+          {entry.points.length > 0 && (
+            <ul>
+              {entry.points.map((point) => <li>{point}</li>)}
+            </ul>
+          )}
         </div>
       ))}
+      {section.kind === 'skills' && (
+        <ul class="cv-skills">
+          {section.items.map(({ label, tools }) => <li><strong>{label}</strong> · {tools}</li>)}
+        </ul>
+      )}
+      {section.kind === 'paragraphs' && section.items.map((text) => <p>{text}</p>)}
     </>
   ))}
-
-  <h3>{HEADINGS.education}</h3>
-  <p>{r.education}</p>
-
-  <p class="cv-note">{r.note}</p>
 </article>

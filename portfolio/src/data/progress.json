@@ -1,26 +1,4 @@
 {
-  "updated": "2026-12-14",
-  "interests": ["IT support", "networking", "security"],
-  "work": [
-    {
-      "id": "work-network",
-      "title": "Tracing a DNS lookup",
-      "topic": "Networking · TShark",
-      "status": "tested",
-      "text": "I captured a DNS lookup and a web request in the lab. I used TShark, the command-line version of Wireshark, to follow the name lookup and the request that came after it.",
-      "href": "#networking-skills",
-      "link": "See networking skills"
-    },
-    {
-      "id": "work-linux",
-      "title": "Fixing Linux file permissions",
-      "topic": "Ubuntu Server",
-      "status": "simulated",
-      "text": "I investigated a permissions problem without a walkthrough. The file belonged to the wrong group. I identified the mismatch and corrected the group ownership.",
-      "href": "#systems-skills",
-      "link": "See systems and scripting skills"
-    }
-  ],
   "current": {
     "phase": "Phase 2",
     "section": "Networking",
@@ -28,12 +6,6 @@
     "status": "planned",
     "next": "I’ll match each listening port on my Linux server to its service, then check which services another lab machine can reach."
   },
-  "faults": [
-    { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
-    { "item": "Fault 2: disk filled by an oversized cache file, fixed", "done": true },
-    { "item": "Fault 3: print service disabled, fixed", "done": true },
-    { "item": "Fault 4: website redirected by the hosts file, fixed over remote desktop", "done": true }
-  ],
   "phases": [
     {
       "n": "Phase 0",
@@ -151,46 +123,9 @@
       ]
     }
   ],
-  "levels": [
-    { "n": 0, "name": "Not yet", "means": "Not used yet; reading about it or installing it doesn't count." },
-    { "n": 1, "name": "Guided", "means": "Done by following step-by-step guidance; would still need it to repeat the task." },
-    { "n": 2, "name": "Practised with notes", "means": "Familiar tasks repeated from notes, and an unseen problem solved without help." },
-    { "n": 3, "name": "Independent", "means": "Routine tasks done without notes or guidance, with each step explained." },
-    { "n": 4, "name": "Proven at work", "means": "Used independently in real work that others relied on." },
-    { "n": 5, "name": "Expert", "means": "Designs with it, solves unusual failures and teaches it." }
-  ],
-  "levelNote": "Rated strictly, so any rating can be checked in an interview. Each level includes the ones below, and when unsure I take the lower one. Lab practice alone stops at 3; levels 4 and 5 need real work.",
-  "skills": [
-    { "tool": "Samba Active Directory", "area": "IT support", "did": "Domain, OUs, groups, six test accounts, lockout ticket", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Operating systems" },
-    { "tool": "Group Policy", "area": "IT support", "did": "Screen-lock and firewall/Defender policies applied and backed up", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
-    { "tool": "Windows 11 Pro", "area": "IT support", "did": "Domain join, Defender and firewall checks, four planted faults fixed", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Software troubleshooting", "href": "#ticket-printing" },
-    { "tool": "CUPS printing", "area": "IT support", "did": "Print service on the directory server, stuck-job ticket", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Hardware and network troubleshooting" },
-    { "tool": "Tickets and knowledge-base articles", "area": "IT support", "did": "A ticket and an article for each practice fault, from one template", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures", "href": "#article-disabled-service" },
-    { "tool": "PowerShell", "area": "Systems and scripting", "did": "Service checks, scheduled event export, trust repair", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Operational procedures", "href": "#ticket-printing" },
-    { "tool": "Linux (Ubuntu Server)", "area": "Systems and scripting", "did": "Permissions, users, logs, restore with hash check", "status": "tested", "level": 2, "basis": "an unseen permissions fault (wrong group owner), found and fixed without help", "resume": true, "mapsTo": "A+ Core 2 · Operating systems" },
-    { "tool": "mdadm RAID 1", "area": "Systems and scripting", "did": "Mirror built; survived a planned disk removal and rebuilt", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Hardware" },
-    { "tool": "Backup and restore", "area": "Systems and scripting", "did": "Restored a deleted report from a separate local copy and verified its SHA-256 hash", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
-    { "tool": "UTM virtualization", "area": "Systems and scripting", "did": "Multi-VM lab, snapshots and clones", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Virtualization and cloud computing" },
-    { "tool": "Python", "area": "Systems and scripting", "did": "One warm-up script: word counts with a function, loop and dictionary", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
-    { "tool": "Wireshark (tshark)", "area": "Networking", "did": "One capture of a DNS lookup and web request, read in tshark", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
-    { "tool": "SSH", "area": "Networking", "did": "Remote shell to the lab servers; one port forward for printing", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Operational procedures" },
-    { "tool": "Packet Tracer", "area": "Networking", "did": "Plan and test four office VLANs, then diagnose four faults", "status": "planned", "level": 0, "mapsTo": "Security+ · Security architecture" },
-    { "tool": "curl, dig", "area": "Networking", "did": "Header checks with curl; one DNS lookup traced with dig", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Networking" },
-    { "tool": "nmap", "area": "Networking", "did": "Compare local service records with reachability from another lab machine", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" },
-    { "tool": "Windows event logs", "area": "Security operations", "did": "Failed sign-in events collected on a schedule", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
-    { "tool": "Elastic, Sysmon, Sigma", "area": "Security operations", "did": "Test six detection rules against simulated activity and routine events", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
-    { "tool": "SQL", "area": "Security operations", "did": "Query lab sign-in records after introductory coursework", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
-    { "tool": "Git and GitHub", "area": "Web and delivery", "did": "Branch protection, pull requests, secret-scanning hook", "status": "tested", "level": 1, "mapsTo": "Security+ · General security concepts" },
-    { "tool": "Cloudflare Workers", "area": "Web and delivery", "did": "Connected two sites to Cloudflare; checked deploys and logs", "status": "tested", "level": 1, "mapsTo": "Security+ · Security architecture" },
-    { "tool": "ZAP, PortSwigger labs", "area": "Web and delivery", "did": "Optional project to test a training app and verify repairs", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" }
-  ],
   "cases": [
     { "title": "The fake renewal email", "summary": "Trace a simulated mailbox takeover through sign-ins, inbox rules and internal messages.", "when": "Phase 4", "status": "planned" },
     { "title": "The workstation alert", "summary": "Follow a PowerShell alert through the process tree and test a benign explanation.", "when": "Phase 4", "status": "planned" }
-  ],
-  "beyond": [
-    { "title": "Workspace, a native Mac app", "text": "Built in Swift with a separate core module and its own unit tests, plus mutation testing: deliberately breaking the code to prove the tests notice." },
-    { "title": "Two small Windows utilities", "text": "Published on the Microsoft Store: one shows network connection status, one locks the screen on home Wi-Fi to push you outdoors." }
   ],
   "timeline": [
     { "date": "2026-10-14", "label": "Lab built" },
@@ -204,92 +139,70 @@
     { "date": "2026-12-13", "label": "Standard Windows build verified" },
     { "date": "2026-12-14", "label": "Support cases published" }
   ],
-  "lab": {
-    "title": "Lab network",
-    "note": "Runs on one laptop · no addresses shown",
-    "summary": "Lab network. A MacBook runs the UTM hypervisor. A private host-only network joins a directory server, a Windows 11 Pro client, a Linux server and a planned SIEM. The machines reach the internet only through the hypervisor's NAT. Website code goes from the Mac to GitHub, which deploys the portfolio and company sites on Cloudflare.",
-    "host": { "title": "MacBook · UTM hypervisor", "note": "Snapshot or clone before every risky change" },
-    "network": ["Private lab network", "host-only switch", "internet only through NAT"],
-    "machines": [
-      { "title": "Directory server", "lines": ["Samba AD domain controller", "RAID 1 file shares · print"], "icon": "server", "planned": false },
-      { "title": "Windows 11 Pro client", "lines": ["Joined to the domain", "Group Policy · Defender"], "icon": "laptop", "planned": false },
-      { "title": "Linux server", "lines": ["Support tickets", "Packet capture · SSH"], "icon": "terminal", "planned": false },
-      { "title": "SIEM", "lines": ["Elastic · Sysmon · Sigma", "Phase 4 · planned"], "icon": "chart", "planned": true }
-    ],
-    "office": "Wexmoor's office, simulated: staff accounts, departments and incidents are fictional",
-    "internet": { "title": "Public internet", "note": "The only parts anyone can reach" },
-    "repo": { "title": "GitHub", "lines": ["Website source", "Protected main branch"] },
-    "edge": {
-      "title": "Cloudflare edge",
-      "sites": [
-        { "title": "Portfolio", "lines": ["This page"] },
-        { "title": "Company site", "lines": ["Wexmoor's public pages"] }
-      ]
-    }
-  },
-  "evidence": {
-    "note": "Lab examples with names, addresses and identifiers removed",
-    "ticket": {
-      "id": "ticket-printing",
-      "title": "Ticket · Printing unavailable",
-      "summary": "Disabled print service found and restored without a snapshot",
-      "status": "simulated",
-      "fields": [
-        { "label": "Symptom", "text": "Staff cannot print or open the printer queue." },
-        { "label": "Ruled out", "text": "Name-resolution tampering: no active hosts-file overrides." },
-        { "label": "Deciding check", "text": "`Get-Service -Name Spooler | select Status,StartType` showed Stopped and Disabled." },
-        { "label": "Fix", "text": "Startup type set back to Automatic, then started." },
-        { "label": "Verified", "text": "Same check: Running, Automatic." },
-        { "label": "To the user", "text": "The printing service on your laptop had been switched off. It is back on and will start by itself from now on." }
-      ]
+  "planned": [
+    {
+      "tool": "Packet Tracer",
+      "goal": "Plan and test four office VLANs, then diagnose four faults",
+      "domain": "Security+ · Security architecture"
     },
-    "article": {
-      "id": "article-disabled-service",
-      "title": "Article · Restore a disabled Windows service",
-      "summary": "Written for the next technician",
-      "steps": [
-        "Read the service's state and startup type.",
-        "Confirm it is needed, and whether anyone approved turning it off.",
-        "Set it to Automatic, then start it.",
-        "Re-read the state to verify."
-      ],
-      "relevance": "Attackers disable logging and security services to go unseen. Escalate when one was disabled without a change ticket, or when service-change events 7040 or 7045 show an unexpected account."
+    {
+      "tool": "nmap",
+      "goal": "Compare local service records with reachability from another lab machine",
+      "domain": "Security+ · Threats, vulnerabilities and attacks"
+    },
+    {
+      "tool": "Elastic, Sysmon, Sigma",
+      "goal": "Test six detection rules against simulated activity and routine events",
+      "domain": "Security+ · Security operations"
+    },
+    {
+      "tool": "SQL",
+      "goal": "Query lab sign-in records after introductory coursework",
+      "domain": "Security+ · Security operations"
+    },
+    {
+      "tool": "ZAP, PortSwigger labs",
+      "goal": "Optional project to test a training app and verify repairs",
+      "domain": "Security+ · Threats, vulnerabilities and attacks"
     }
-  },
-  "resume": {
-    "name": "Goya",
-    "headline": "IT support · Networking · Systems · Security",
-    "contact": { "label": "github.com/goya-git-hub", "href": "https://github.com/goya-git-hub" },
-    "summary": "I’m moving from technical review into IT support and networking. In my home lab I troubleshoot Windows and Linux systems, trace DNS requests and verify file restores.",
-    "skillsNote": "Self-rated strictly from 0 to 5, taking the lower level when unsure. All ratings come from home-lab practice, which alone stops at 3.",
-    "projects": [
-      {
-        "title": "IT support lab · Wexmoor (fictional company)",
-        "when": "Oct 2026 – Present",
-        "points": [
-          "Set up a Samba Active Directory domain in guided practice: department OUs and groups, a screen-lock policy and a lockout test.",
-          "Mirrored file storage with RAID 1, survived a simulated disk failure and restored a deleted file with a matching SHA-256 hash.",
-          "Resolved four simulated Windows 11 faults in guided practice. Each fix has a support ticket and a knowledge-base article.",
-          "Used TShark to trace a DNS lookup and a web request in a lab packet capture.",
-          "Collected Windows failed sign-in events (4625) from the client to the server on a schedule."
-        ]
-      },
-      {
-        "title": "Personal software projects",
-        "points": [
-          "Published two Windows utilities on the Microsoft Store."
-        ]
-      }
+  ],
+  "references": {
+    "A+ Core 2 · Operating systems": [
+      "directory",
+      "linux"
     ],
-    "experience": [
-      {
-        "title": "Technical reviewer, standards-driven field",
-        "points": [
-          "Review designs against a detailed code and document the basis for each decision."
-        ]
-      }
+    "Security+ · Security operations": [
+      "policy",
+      "tshark",
+      "events"
     ],
-    "education": "Computing coursework in programming, Linux, networking, security and SQL.",
-    "note": "Certifications are listed only once earned. References on request."
+    "A+ Core 2 · Software troubleshooting": [
+      "windows"
+    ],
+    "A+ Core 1 · Hardware and network troubleshooting": [
+      "cups"
+    ],
+    "A+ Core 2 · Operational procedures": [
+      "documentation",
+      "powershell",
+      "restore",
+      "python",
+      "ssh"
+    ],
+    "A+ Core 1 · Hardware": [
+      "raid"
+    ],
+    "A+ Core 1 · Virtualization and cloud computing": [
+      "utm"
+    ],
+    "A+ Core 1 · Networking": [
+      "web-dns"
+    ],
+    "Security+ · General security concepts": [
+      "git"
+    ],
+    "Security+ · Security architecture": [
+      "cloudflare"
+    ]
   }
 }

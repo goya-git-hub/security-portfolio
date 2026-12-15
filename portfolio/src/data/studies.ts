@@ -6,7 +6,6 @@ const cases = [
     slug: 'windows-troubleshooting',
     title: 'Four Windows faults, no snapshot restores',
     topic: 'Windows 11 · PowerShell',
-    skills: ['Windows 11 Pro', 'PowerShell'],
     summary: 'I traced slow sign-in, low disk space and a printing failure to separate causes. I fixed the fourth fault over Remote Desktop.',
     question: 'Could I fix each fault without rolling back the entire machine?',
     setup: 'A script planted one fault at a time on a Windows 11 Pro client. In guided practice, I started with the reported symptom and checked the smallest thing that could explain it. Each repair has a support ticket and an article for the next technician.',
@@ -39,7 +38,6 @@ const cases = [
     slug: 'directory-policy',
     title: 'A locked account and a missing policy',
     topic: 'Samba Active Directory',
-    skills: ['Samba Active Directory', 'Group Policy'],
     summary: 'Two Windows support tickets needed different evidence. I checked account state on the directory server and policy assignment on the client.',
     question: 'What could I verify on the server, and what did I need to check in Windows?',
     setup: 'I set up a Samba Active Directory lab with fictional staff accounts and a screen-lock policy. I used two controlled incidents to practise distinguishing an access problem from a configuration change.',
@@ -61,7 +59,6 @@ const cases = [
     slug: 'raid-recovery',
     title: 'Why a RAID mirror can’t undo a deletion',
     topic: 'Linux · RAID 1',
-    skills: ['mdadm RAID 1', 'Backup and restore'],
     summary: 'A mirror kept the array active after a disk failed. Recovering a deleted report took a separate copy and a checksum.',
     question: 'What survives a disk failure, and what survives a mistaken deletion?',
     setup: 'I ran two separate drills on a Linux file server. RAID 1 writes the same changes to two disks, including deletions. I needed a different recovery plan for each kind of loss.',
@@ -88,6 +85,8 @@ export const studies = cases.map((study) => ({
   when: 'Phase 1',
 }));
 
-export function evidenceFor(tool: string) {
-  return studies.find((study) => study.skills.includes(tool))?.href;
+export function studyLink(slug: string) {
+  const study = studies.find((s) => s.slug === slug);
+  if (!study) throw new Error('Unknown case study ' + slug);
+  return study.href;
 }
