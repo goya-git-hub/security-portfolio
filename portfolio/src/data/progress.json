@@ -22,11 +22,11 @@
     }
   ],
   "current": {
-    "phase": "Phase 1",
-    "section": "IT support",
-    "title": "Windows fault exercises",
-    "status": "simulated",
-    "next": "Next I’ll match listening services on a Linux machine to the applications that own them."
+    "phase": "Phase 2",
+    "section": "Networking",
+    "title": "Network service inventory",
+    "status": "planned",
+    "next": "I’ll match each listening port on my Linux server to its service, then check which services another lab machine can reach."
   },
   "faults": [
     { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
@@ -40,7 +40,7 @@
       "short": "Lab",
       "name": "Lab environment and baseline",
       "role": "IT support trainee",
-      "does": "A multi-VM lab on a private, tested network, Linux support tickets and one static page deployed.",
+      "does": "I built a private network for my virtual machines, tested which machines could reach each other and deployed the first company page.",
       "items": [
         { "item": "Hypervisor and VM snapshots", "done": true },
         { "item": "Private lab network with a reachability test", "done": true },
@@ -55,17 +55,17 @@
       "short": "IT support",
       "name": "IT support",
       "role": "IT support technician",
-      "does": "A small office's IT: directory, file shares with tested restores, a standard Windows build, printing, tickets and articles.",
+      "does": "I set up the office directory, file shares and printers. For each Windows fault, I checked the repair and documented the result.",
       "items": [
         { "item": "Hardware profile", "done": true },
         { "item": "Service desk catalogue and templates", "done": true },
-        { "item": "Directory with groups and Group Policy", "done": true },
-        { "item": "Mirrored file server, restore proven", "done": true },
+        { "item": "Samba Active Directory and Group Policy", "done": true },
+        { "item": "RAID 1 rebuild and verified file restore", "done": true },
         { "item": "Office printing from Windows and macOS", "done": true },
         { "item": "Windows event collection", "done": true },
         { "item": "Four planted Windows faults", "done": true },
         { "item": "Standard Windows build and private handbook", "done": true },
-        { "item": "Simulated MFA reset request", "done": true },
+        { "item": "Caller verification and escalation for a simulated MFA reset", "done": true },
         { "item": "Simulated laptop retirement on paper", "done": true },
         { "item": "Résumé and published support cases", "done": true },
         { "item": "Phase review", "done": false }
@@ -76,66 +76,78 @@
       "short": "Networking",
       "name": "Networking",
       "role": "Network support technician",
-      "does": "Packet reading, a segmented four-VLAN office with an edge firewall, monitoring, central logging, DNS, TLS and email records.",
+      "does": "I traced a DNS lookup and planned four subnets. Next I’ll test which services each part of the office can reach and how to tell a local failure from a provider outage.",
       "items": [
         { "item": "Packet capture walkthrough", "done": true },
-        { "item": "Subnetting and host inventory", "done": false, "inProgress": true },
-        { "item": "Four-VLAN office with ACLs", "done": false },
-        { "item": "Domain, HTTPS and email authentication", "done": false },
+        { "item": "Subnet plan for four office networks", "done": true },
+        { "item": "Service inventory and connectivity checks", "done": false },
+        { "item": "Four VLANs and four faults to diagnose and retest", "done": false },
+        { "item": "Edge firewall, Wi-Fi troubleshooting and WireGuard", "done": false },
+        { "item": "Central logs and local versus provider outage analysis", "done": false },
+        { "item": "DNS, HTTPS and email authentication", "done": false },
+        { "item": "Choose one certification based on job listings and lab results", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
     {
       "n": "Phase 3",
-      "short": "Security+",
-      "name": "Security foundations and Security+",
+      "short": "Identity",
+      "name": "Security foundations and identity",
       "role": "Junior security administrator",
-      "does": "SQL, hardening, certificates, account lifecycle, policies, a runbook, a threat model and a hardened public site.",
+      "does": "I’ll check what access remains when someone leaves, review permissions granted to third-party apps and use the asset inventory to decide which patches matter.",
       "items": [
-        { "item": "SSH hardening and firewall", "done": false },
-        { "item": "Policies and asset inventory", "done": false },
-        { "item": "Threat model and runbook", "done": false },
-        { "item": "Security+ exam", "done": false },
+        { "item": "Host hardening, certificates and SQL sign-in analysis", "done": false },
+        { "item": "Directory and cloud access reviews, including offboarding", "done": false },
+        { "item": "Asset inventory and four security advisory decisions", "done": false },
+        { "item": "Website security headers and dependency checks", "done": false },
+        { "item": "Missing-page logging and privacy notice", "done": false, "inProgress": true },
+        { "item": "Policies, threat model and incident response runbook", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
     {
       "n": "Phase 4",
       "short": "SOC",
-      "name": "SOC operations",
-      "role": "SOC analyst",
-      "does": "An Elastic SIEM, six tested ATT&CK-mapped detections, phishing triage and two flagship investigations.",
+      "name": "Security operations",
+      "role": "SOC analyst and associate detection engineer",
+      "does": "I’ll investigate workstation and mailbox alerts, compare suspicious activity with routine behaviour and explain when the evidence warrants escalation.",
       "items": [
-        { "item": "SIEM with Linux, Windows and web sources", "done": false },
-        { "item": "Six tested detections", "done": false },
-        { "item": "Phishing analysis", "done": false },
-        { "item": "Two flagship investigations", "done": false },
+        { "item": "Linux, Windows and web logs in Elastic", "done": false },
+        { "item": "Six ATT&CK-mapped detections tested against suspicious and routine events", "done": false },
+        { "item": "Synthetic customer records and third-party export analysis", "done": false },
+        { "item": "Triage report, escalation note and event ID reference", "done": false },
+        { "item": "Mailbox takeover and workstation investigations", "done": false },
+        { "item": "Simulated SOC shift and handoff", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
     {
       "n": "Phase 5",
-      "short": "Cloud & web",
-      "name": "Cloud, AI and web security",
-      "role": "Associate security engineer",
-      "does": "Break, detect and fix a web app safely, automated scanning, vulnerability ranking and a risk register.",
+      "short": "Cloud & AI",
+      "name": "Cloud, AI and operational security",
+      "role": "Cloud operations analyst",
+      "does": "I’ll use activity logs to verify a configuration rollback, check an AI assistant’s answers against evidence and decide which permissions it needs.",
       "items": [
-        { "item": "Web app attacks in a training copy", "done": false },
-        { "item": "Automated scanning after deploy", "done": false },
-        { "item": "Risk register", "done": false },
+        { "item": "Cloud permissions, audit logs and configuration recovery", "done": false },
+        { "item": "Threat model review with STRIDE", "done": false },
+        { "item": "Vulnerability prioritization and retesting", "done": false },
+        { "item": "AI output verification and vendor access review", "done": false },
+        { "item": "Risk register with owners and review dates", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
     {
       "n": "Extensions",
       "short": "Extensions",
-      "name": "After the first application",
-      "role": "Security engineer",
-      "does": "A customer workspace with safe sign-in, detection reporting, governance work and a capstone.",
+      "name": "Optional projects",
+      "role": "Varies by project",
+      "does": "I’ll choose projects that let me practise a specific skill I need for a role.",
       "items": [
-        { "item": "Customer workspace", "done": false },
-        { "item": "Governance and response", "done": false },
-        { "item": "Capstone", "done": false }
+        { "item": "Customer workspace and application security testing", "done": false },
+        { "item": "Detection testing and service reporting", "done": false },
+        { "item": "Government impersonation scam case study", "done": false },
+        { "item": "Governance and incident response", "done": false },
+        { "item": "Capstone and reliability tests", "done": false }
       ]
     }
   ],
@@ -162,19 +174,19 @@
     { "tool": "Python", "area": "Systems and scripting", "did": "One warm-up script: word counts with a function, loop and dictionary", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
     { "tool": "Wireshark (tshark)", "area": "Networking", "did": "One capture of a DNS lookup and web request, read in tshark", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
     { "tool": "SSH", "area": "Networking", "did": "Remote shell to the lab servers; one port forward for printing", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Operational procedures" },
-    { "tool": "Packet Tracer", "area": "Networking", "did": "Planned: four-VLAN office with ACLs", "status": "planned", "level": 0, "mapsTo": "Security+ · Security architecture" },
+    { "tool": "Packet Tracer", "area": "Networking", "did": "Plan and test four office VLANs, then diagnose four faults", "status": "planned", "level": 0, "mapsTo": "Security+ · Security architecture" },
     { "tool": "curl, dig", "area": "Networking", "did": "Header checks with curl; one DNS lookup traced with dig", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Networking" },
-    { "tool": "nmap", "area": "Networking", "did": "Planned: own-host inventory with nmap", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" },
+    { "tool": "nmap", "area": "Networking", "did": "Compare local service records with reachability from another lab machine", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" },
     { "tool": "Windows event logs", "area": "Security operations", "did": "Failed sign-in events collected on a schedule", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
-    { "tool": "Elastic, Sysmon, Sigma", "area": "Security operations", "did": "Planned: six tested detections in a lab SIEM", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
-    { "tool": "SQL", "area": "Security operations", "did": "Planned: query sign-in records; coursework only so far", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
+    { "tool": "Elastic, Sysmon, Sigma", "area": "Security operations", "did": "Test six detection rules against simulated activity and routine events", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
+    { "tool": "SQL", "area": "Security operations", "did": "Query lab sign-in records after introductory coursework", "status": "planned", "level": 0, "mapsTo": "Security+ · Security operations" },
     { "tool": "Git and GitHub", "area": "Web and delivery", "did": "Branch protection, pull requests, secret-scanning hook", "status": "tested", "level": 1, "mapsTo": "Security+ · General security concepts" },
     { "tool": "Cloudflare Workers", "area": "Web and delivery", "did": "Connected two sites to Cloudflare; checked deploys and logs", "status": "tested", "level": 1, "mapsTo": "Security+ · Security architecture" },
-    { "tool": "ZAP, PortSwigger labs", "area": "Web and delivery", "did": "Planned: break, detect and fix a training web app", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" }
+    { "tool": "ZAP, PortSwigger labs", "area": "Web and delivery", "did": "Optional project to test a training app and verify repairs", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" }
   ],
   "cases": [
-    { "title": "The renewal-document phish", "summary": "A mailbox takeover: sign-in anomalies, inbox rules, internal spread.", "when": "Phase 4", "status": "planned" },
-    { "title": "The workstation alert", "summary": "A suspicious PowerShell process, from alert to process tree.", "when": "Phase 4", "status": "planned" }
+    { "title": "The fake renewal email", "summary": "Trace a simulated mailbox takeover through sign-ins, inbox rules and internal messages.", "when": "Phase 4", "status": "planned" },
+    { "title": "The workstation alert", "summary": "Follow a PowerShell alert through the process tree and test a benign explanation.", "when": "Phase 4", "status": "planned" }
   ],
   "beyond": [
     { "title": "Workspace, a native Mac app", "text": "Built in Swift with a separate core module and its own unit tests, plus mutation testing: deliberately breaking the code to prove the tests notice." },

@@ -1,4 +1,6 @@
 // Each entry supplies a static page, its listings and the links from Skills.
+export const diskSpace = { before: 3.23, after: 26.61, capacity: 62.95 } as const;
+
 const cases = [
   {
     slug: 'windows-troubleshooting',
@@ -16,8 +18,8 @@ const cases = [
       },
       {
         title: 'Full disk',
-        finding: 'The system drive had just 3.23 GB free. I traced the space to one oversized temporary cache file.',
-        result: 'I removed the cache file and checked the same volume again. Free space rose to 26.61 GB.',
+        finding: `The system drive had just ${diskSpace.before} GB free. I traced the space to one oversized temporary cache file.`,
+        result: `I removed the cache file and checked the same volume again. Free space rose to ${diskSpace.after} GB.`,
       },
       {
         title: 'Printing unavailable',

@@ -116,28 +116,20 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         <h2 id="roadmap-title">Learning roadmap</h2>
         <p class="panel-note">{totals.done} of {totals.total} milestones completed across {word(numberedPhases)} phases</p>
       </div>
-      <p class="small mute">Each phase covers a different role at Wexmoor. I finish each one with a closed-book exam, a task rebuilt from memory and an unfamiliar fault to diagnose. The optional extensions are separate from the milestone count.</p>
+      <p class="small mute">Each phase covers a different IT role at Wexmoor, a fictional company. The totals include the milestones listed in each phase and exclude optional projects.</p>
       <Stepper />
-      <details class="fold current" open>
-        <summary>
-          <h3>{p.current.title}</h3>
-          <span class="fold-sub">{p.current.phase} · {p.current.section} · {faults.done} of {faults.total} faults fixed</span>
-          <span class="fold-aside"><Pill status={p.current.status} /></span>
-        </summary>
-        <div class="fold-body cols">
-          <div>
-            <p class="small">I diagnosed four planted faults from their symptoms on Windows 11 Pro. Each repair has a ticket and a knowledge-base article.</p>
-            <p class="small">{p.current.next}</p>
-            <a class="small" href={`#${ticket.id}`}>Read a sample ticket →</a>
-          </div>
-          <Checklist items={p.faults} />
+      <section class="next-lab" aria-labelledby="next-lab-heading">
+        <div>
+          <p class="kicker">Next lab <span aria-hidden="true">/</span> {p.current.section}</p>
+          <h3 id="next-lab-heading">{p.current.title}</h3>
         </div>
-      </details>
+        <p><Pill status={p.current.status} />{p.current.next}</p>
+      </section>
       {p.phases.map((ph, i) => (
         <details class="fold" open={i === currentIndex}>
           <summary>
             <h3>{ph.n} · {ph.name}</h3>
-            <span class="fold-sub">Role at Wexmoor: {ph.role}</span>
+            <span class="fold-sub">Wexmoor · {ph.role}</span>
             <span class="fold-aside meter">
               <Meter done={ph.done} total={ph.total} />
               <span>{ph.done} of {ph.total}<span class="visually-hidden"> milestones</span> done</span>
@@ -198,7 +190,7 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
           ))}
         </fieldset>
       </div>
-      <p class="small mute">Skills are mapped to CompTIA A+ and Security+ exam domains.</p>
+      <p class="small mute">The A+ and Security+ domains show where each skill fits. I’ll choose a certification after reviewing job listings and my lab results.</p>
       <details class="levels fold">
         <summary><h3>How I rate my skills</h3></summary>
         <p id="skill-levels" class="small mute">{p.levelNote}</p>
@@ -290,6 +282,20 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
             {article.steps.map((s) => <li>{s}</li>)}
           </ol>
           <p class="small"><strong>Security relevance.</strong> {article.relevance}</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>
+          <h3>Windows fault exercises</h3>
+          <span class="fold-sub">{faults.done} of {faults.total} faults fixed</span>
+          <span class="fold-aside"><Pill status="simulated" /></span>
+        </summary>
+        <div class="fold-body cols">
+          <div>
+            <p class="small">I diagnosed four planted faults from their symptoms on Windows 11 Pro. Each repair has a ticket and a knowledge-base article.</p>
+            <a class="small" href={evidenceFor('Windows 11 Pro') ?? `#${ticket.id}`}>Read the Windows evidence →</a>
+          </div>
+          <Checklist items={p.faults} />
         </div>
       </details>
       <LabNetwork />

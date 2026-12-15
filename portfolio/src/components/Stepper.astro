@@ -1,36 +1,28 @@
 ---
-// The roadmap stages as a progress line. A finished stage is filled, the
-// current one is filled by the share of its listed milestones that are done,
-// and every started stage shows its count ("7 of 12"). Each stage draws its own piece
-// of the line in SVG, so the filled length comes from the data with no inline
-// style. On narrow screens the line turns vertical (see styles.css).
+// Each phase has its own completion ratio. Review milestones can remain
+// open in one phase while work begins in the next.
 import { progress, stageState, percent } from '../lib/progress';
 
-const phases = progress.phases;
-const last = phases.length - 1;
-
-const stages = phases.map((p, i) => {
+const stages = progress.phases.map((p, i) => {
   const state = stageState(i);
-  const pc = percent(p.done, p.total);
-  // Geometry in a 0-100 box: the first piece starts at its dot, the last ends at its dot.
-  const x0 = i === 0 ? 50 : 0;
-  const x1 = i === last ? 50 : 100;
-  const fillTo = state === 'done' ? x1 : state === 'current' ? Math.min(x1, Math.max(x0, pc)) : x0;
-  const label = state === 'done' ? 'done' : state === 'later' ? '' : `${p.done} of ${p.total}`;
-  return { p, state, label, x0, x1, fillTo };
+  const count = `${p.done} of ${p.total}`;
+  const label = state === 'done' ? 'done' : state === 'later' ? 'planned' : p.done ? count : 'in progress';
+  return { p, state, count, label };
 });
 ---
 <ol class="stepper" aria-label="Roadmap progress by stage">
-  {stages.map(({ p, state, label, x0, x1, fillTo }) => (
+  {stages.map(({ p, state, count, label }) => (
     <li class:list={['stage', `stage-${state}`]} aria-current={state === 'current' ? 'step' : undefined}>
-      <svg class="stage-line" viewBox="0 0 100 3" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <rect class="stage-track" x={x0} width={x1 - x0} height="3" />
-        {fillTo > x0 && <rect class="stage-fill" x={x0} width={fillTo - x0} height="3" />}
+      <svg class="stage-dot" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="var(--line)" stroke-width="3" />
+        {p.done > 0 && (
+          <circle cx="10" cy="10" r="8" fill="none" stroke="var(--ac)" stroke-width="3" pathLength="100"
+            stroke-dasharray={`${percent(p.done, p.total)} 100`} transform="rotate(-90 10 10)" />
+        )}
       </svg>
-      <span class="stage-dot" aria-hidden="true"></span>
       <span class="stage-name">{p.short}</span>
       <span class="stage-state" aria-hidden="true">{label}</span>
-      <span class="visually-hidden">, {p.done} of {p.total} milestones done</span>
+      <span class="visually-hidden">, {count} milestones done{!p.done && `, ${label}`}</span>
     </li>
   ))}
 </ol>

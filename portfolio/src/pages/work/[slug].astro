@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseFigure from '../../components/CaseFigure.astro';
 import Masthead from '../../components/Masthead.astro';
 import { studies } from '../../data/studies';
 
@@ -26,6 +27,7 @@ const number = (n: number) => String(n + 1).padStart(2, '0');
         <p class="study-question">{study.question}</p>
         <p class="study-context">{study.topic} · Wexmoor, a fictional company</p>
       </header>
+      {['windows-troubleshooting', 'directory-policy', 'raid-recovery'].includes(study.slug) && <CaseFigure slug={study.slug} />}
       <section class="study-row">
         <h2>The setup</h2>
         <p>{study.setup}</p>
