@@ -1,0 +1,81 @@
+{
+  "updated": "2026-12-14",
+  "work": [
+    {
+      "id": "work-network",
+      "title": "Tracing a DNS lookup",
+      "topic": "Networking · TShark",
+      "status": "tested",
+      "text": "I captured a DNS lookup and a web request in the lab. I used TShark, the command-line version of Wireshark, to follow the name lookup and the request that came after it.",
+      "href": "#skill-tshark",
+      "link": "View TShark rating"
+    },
+    {
+      "id": "work-linux",
+      "title": "Fixing Linux file permissions",
+      "topic": "Ubuntu Server",
+      "status": "simulated",
+      "text": "I practised managing users, permissions and logs on Ubuntu Server. Then I investigated a permissions problem without a walkthrough. The file belonged to the wrong group. I identified the mismatch and corrected the group ownership.",
+      "href": "#skill-linux",
+      "link": "View Linux rating"
+    }
+  ],
+  "faults": [
+    { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
+    { "item": "Fault 2: disk filled by an oversized cache file, fixed", "done": true },
+    { "item": "Fault 3: print service disabled, fixed", "done": true },
+    { "item": "Fault 4: website redirected by the hosts file, fixed over remote desktop", "done": true }
+  ],
+  "lab": {
+    "title": "Lab network",
+    "note": "Runs on one laptop · no addresses shown",
+    "summary": "Lab network. A MacBook runs the UTM hypervisor. A private host-only network joins a directory server, a Windows 11 Pro client, a Linux server and a planned SIEM. The machines reach the internet only through the hypervisor's NAT. Website code goes from the Mac to GitHub, which deploys the portfolio and company sites on Cloudflare.",
+    "host": { "title": "MacBook · UTM hypervisor", "note": "Snapshot or clone before every risky change" },
+    "network": ["Private lab network", "host-only switch", "internet only through NAT"],
+    "machines": [
+      { "title": "Directory server", "lines": ["Samba AD domain controller", "RAID 1 file shares · print"], "icon": "server", "planned": false },
+      { "title": "Windows 11 Pro client", "lines": ["Joined to the domain", "Group Policy · Defender"], "icon": "laptop", "planned": false },
+      { "title": "Linux server", "lines": ["Support tickets", "Packet capture · SSH"], "icon": "terminal", "planned": false },
+      { "title": "SIEM", "lines": ["Elastic · Sysmon · Sigma", "Phase 4 · planned"], "icon": "chart", "planned": true }
+    ],
+    "office": "Wexmoor's office, simulated: staff accounts, departments and incidents are fictional",
+    "internet": { "title": "Public internet", "note": "The only parts anyone can reach" },
+    "repo": { "title": "GitHub", "lines": ["Website source", "Protected main branch"] },
+    "edge": {
+      "title": "Cloudflare edge",
+      "sites": [
+        { "title": "Portfolio", "lines": ["This page"] },
+        { "title": "Company site", "lines": ["Wexmoor's public pages"] }
+      ]
+    }
+  },
+  "evidence": {
+    "note": "Lab examples with names, addresses and identifiers removed",
+    "ticket": {
+      "id": "ticket-printing",
+      "title": "Ticket · Printing unavailable",
+      "summary": "Disabled print service found and restored without a snapshot",
+      "status": "simulated",
+      "fields": [
+        { "label": "Symptom", "text": "Staff cannot print or open the printer queue." },
+        { "label": "Ruled out", "text": "Name-resolution tampering: no active hosts-file overrides." },
+        { "label": "Deciding check", "text": "`Get-Service -Name Spooler | select Status,StartType` showed Stopped and Disabled." },
+        { "label": "Fix", "text": "Startup type set back to Automatic, then started." },
+        { "label": "Verified", "text": "Same check: Running, Automatic." },
+        { "label": "To the user", "text": "The printing service on your laptop had been switched off. It is back on and will start by itself from now on." }
+      ]
+    },
+    "article": {
+      "id": "article-disabled-service",
+      "title": "Article · Restore a disabled Windows service",
+      "summary": "Written for the next technician",
+      "steps": [
+        "Read the service's state and startup type.",
+        "Confirm it is needed, and whether anyone approved turning it off.",
+        "Set it to Automatic, then start it.",
+        "Re-read the state to verify."
+      ],
+      "relevance": "Attackers disable logging and security services to go unseen. Escalate when one was disabled without a change ticket, or when service-change events 7040 or 7045 show an unexpected account."
+    }
+  }
+}

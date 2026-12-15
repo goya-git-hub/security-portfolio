@@ -1,0 +1,40 @@
+---
+import Level from './Level.astro';
+import { source } from '../lib/evidence';
+import type { Skill } from '../lib/profile';
+
+interface Props { caption: string; skills: Skill[] }
+const { caption, skills } = Astro.props;
+---
+<table class="skills-table" role="table">
+  <caption class="visually-hidden">{caption}</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th role="columnheader" scope="col" class="col-tool">Skill</th>
+      <th role="columnheader" scope="col" class="col-level">Level</th>
+      <th role="columnheader" scope="col">Evidence</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {skills.map(s => {
+      const [primary, ...other] = s.sources.map(source);
+      const outcome = s.basis ?? s.did;
+      return (
+        <tr role="row" class="skill" id={'skill-' + s.id}>
+          <th role="rowheader" scope="row" class="tool">{s.tool}</th>
+          <td role="cell" class="level-cell"><Level level={s.level} /></td>
+          <td role="cell" class="did">
+            {primary ? <a class="outcome" href={primary.href}>{outcome}<span aria-hidden="true">→</span></a> : outcome}
+            {s.realWork && <span class="basis">{s.realWork}</span>}
+            {other.length > 0 && (
+              <details class="related">
+                <summary>More evidence<span class="visually-hidden"> for {s.tool}</span></summary>
+                {other.map(item => <a href={item.href}>{item.title}</a>)}
+              </details>
+            )}
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>

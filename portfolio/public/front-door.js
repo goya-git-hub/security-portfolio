@@ -3,9 +3,8 @@
 // no script. This file adds:
 //   1. Tabs with the tablist roles, arrow-key, Home and End keys, and an
 //      address (#overview, #skills ...) that always names the open tab.
-//   2. A spoken count when the skills filter changes.
-//   3. The resume's "Copy as text" button.
-//   4. A light/dark override for this page only.
+//   2. The resume's "Copy as text" button.
+//   3. A light/dark override for this page only.
 // It sends nothing anywhere and stores nothing.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -77,12 +76,6 @@ function setUpTabs() {
       return;
     }
     select(index);
-    // Project and résumé links should reveal the full skill list.
-    const all = document.getElementById('filter-all');
-    if (target.closest('.skill-group, .levels') && all && !all.checked) {
-      all.checked = true;
-      all.dispatchEvent(new Event('change', { bubbles: true }));
-    }
     // A link to something inside a tab, such as a ticket: open its folds too.
     for (let el = target; el && el !== panels[index]; el = el.parentElement) {
       if (el.tagName === 'DETAILS') el.open = true;
@@ -91,11 +84,9 @@ function setUpTabs() {
     // see. On a later change of address the section was hidden when the
     // browser tried, so scroll to it now.
     if (!initial || target !== panels[index]) target.scrollIntoView({ block: 'start' });
-    // A link that opens another tab, such as the resume's link to the skill
-    // levels, would leave keyboard focus on the link, now hidden. Move focus to
-    // what the link names, so keyboard and screen-reader users land there too.
+    // A cross-tab link hides the original focus. Move it to the destination.
     if (!initial) {
-      const focus = target.closest('details')?.querySelector('summary') ?? target;
+      const focus = target.matches('details') ? target.querySelector('summary') : target;
       if (focus.tabIndex < 0) focus.tabIndex = -1;
       focus.focus({ preventScroll: true });
     }
@@ -125,8 +116,8 @@ function setUpTabs() {
   });
 
   window.addEventListener('hashchange', () => showFromAddress(false));
-  // Returning to a diagram link after closing its note won't fire hashchange.
-  document.querySelectorAll('.hero-grid a[href^="#"]').forEach((link) => {
+  // Reopening the current disclosure from a link does not fire hashchange.
+  document.querySelectorAll('main a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (link.hash !== location.hash || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -138,29 +129,7 @@ function setUpTabs() {
   showFromAddress(true);
 }
 
-// ---- 2. skills filter -------------------------------------------------------
-
-function setUpFilterStatus() {
-  const panel = document.getElementById('skills');
-  const status = panel && panel.querySelector('[data-filter-status]');
-  if (!panel || !status) return;
-  const rows = Array.from(panel.querySelectorAll('tr.skill'));
-  panel.addEventListener('change', (event) => {
-    const input = event.target;
-    if (!(input instanceof HTMLInputElement) || input.name !== 'skill-filter') return;
-    const shown = input.value === 'all' ? rows.length : rows.filter((row) => row.classList.contains(`is-${input.value}`)).length;
-    const label = input.value === 'all' ? '' : ` ${input.value}`;
-    if (input.value !== 'all') {
-      // Open every group that has a match, so the filtered rows are in view.
-      for (const group of panel.querySelectorAll('details.skill-group')) {
-        if (group.querySelector(`tr.skill.is-${input.value}`)) group.open = true;
-      }
-    }
-    status.textContent = `Showing ${shown}${label} of ${rows.length} skills.`;
-  });
-}
-
-// ---- 3. copy the resume as plain text --------------------------------------
+// ---- 2. copy the resume as plain text --------------------------------------
 
 function setUpCopy() {
   const button = document.querySelector('[data-copy-resume]');
@@ -179,7 +148,7 @@ function setUpCopy() {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = 'Resume copied as plain text.';
+      status.textContent = 'Résumé copied as plain text.';
     } catch {
       status.textContent = 'The browser blocked copying. The PDF has the same text.';
     }
@@ -207,6 +176,5 @@ function setUpTheme() {
 }
 
 setUpTabs();
-setUpFilterStatus();
 setUpCopy();
 setUpTheme();

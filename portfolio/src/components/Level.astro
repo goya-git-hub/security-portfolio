@@ -1,25 +1,15 @@
 ---
-// A skill level: five dots filled up to the level, then its name ("Guided").
-// The dots are decoration; the words carry the level, and screen readers also
-// hear its place on the scale ("Guided (1 of 5)"). In a table the column
-// header already says "Level", so the words do not repeat it.
-import { LEVEL_MAX, progress } from '../lib/progress';
+import { LEVEL_MAX, levels } from '../lib/profile';
 
 interface Props {
   level: number;
-  /** Only the dots, where the words are printed next to them anyway. */
-  dotsOnly?: boolean;
+  showName?: boolean;
 }
-
-const { level, dotsOnly = false } = Astro.props;
-const name = progress.levels[level].name;
-const dots = Array.from({ length: LEVEL_MAX }, (_, i) => i < level);
+const { level, showName = false } = Astro.props;
 ---
-{dotsOnly ? (
-  <span class="level-dots" aria-hidden="true">{dots.map((on) => <span class:list={['level-dot', { 'is-on': on }]}></span>)}</span>
-) : (
-  <span class:list={['level', `level-${level}`]}>
-    <span class="level-dots" aria-hidden="true">{dots.map((on) => <span class:list={['level-dot', { 'is-on': on }]}></span>)}</span>
-    <span class="level-name">{name}<span class="visually-hidden"> ({level} of {LEVEL_MAX})</span></span>
+<span class="level">
+  <span class="level-dots" aria-hidden="true">
+    {Array.from({ length: LEVEL_MAX }, (_, i) => <span class:list={['level-dot', { 'is-on': i < level }]}></span>)}
   </span>
-)}
+  <span class:list={[showName ? 'level-name' : 'visually-hidden']}>{levels[level].name}<span class="visually-hidden"> ({level} of {LEVEL_MAX})</span></span>
+</span>

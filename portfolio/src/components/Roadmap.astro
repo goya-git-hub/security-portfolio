@@ -1,0 +1,78 @@
+---
+import Stepper from './Stepper.astro';
+import { progress as p, totals } from '../lib/progress';
+import { shortDate } from '../lib/content';
+import { selectSkills } from '../lib/profile';
+
+const domains = new Set([...Object.keys(p.references), ...p.planned.map(item => item.domain)]);
+const references = [...domains].map(domain => ({
+  domain,
+  tools: [
+    ...selectSkills(p.references[domain] ?? []).map(s => s.tool),
+    ...p.planned.filter(item => item.domain === domain).map(item => item.tool + ' (planned)'),
+  ],
+}));
+---
+<section class="panel" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="panel-head">
+    <h2 id="roadmap-title">Learning roadmap</h2>
+    {totals.total > 0 && <p class="panel-note">{totals.done} of {totals.total} milestones complete</p>}
+  </div>
+  {p.current && (
+    <section class="next-lab" aria-labelledby="next-lab-heading">
+      <div>
+        <p class="kicker">Next lab <span aria-hidden="true">/</span> {p.current.section}</p>
+        <h3 id="next-lab-heading">{p.current.title}</h3>
+      </div>
+      <p>{p.current.next}</p>
+    </section>
+  )}
+  {p.phases.length > 0 && <Stepper />}
+  {p.planned.length > 0 && (
+    <details class="fold">
+      <summary><h3>Planned practice</h3></summary>
+      <dl class="reference-list">
+        {p.planned.map(item => (
+          <div><dt>{item.tool}</dt><dd>{item.goal}</dd></div>
+        ))}
+      </dl>
+    </details>
+  )}
+  {p.cases.length > 0 && (
+    <details class="fold">
+      <summary><h3>Planned case studies</h3></summary>
+      <ul class="cases">
+        {p.cases.map(c => (
+          <li class="case">
+            <h4>{c.title}</h4>
+            <p>{c.summary}</p>
+            <p class="case-meta">{c.when}</p>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  {references.length > 0 && (
+    <details class="fold">
+      <summary><h3>Study references</h3><span class="fold-aside">A+ &amp; Security+</span></summary>
+      <p class="small mute">I use these exam objectives to organise my studies.</p>
+      <dl class="reference-list">
+        {references.map(r => (
+          <div><dt>{r.domain}</dt><dd>{r.tools.join(', ')}</dd></div>
+        ))}
+      </dl>
+    </details>
+  )}
+  {p.timeline.length > 0 && (
+    <details class="fold">
+      <summary><h3>Lab timeline</h3></summary>
+      <div class="fold-body">
+        <ol class="timeline">
+          {p.timeline.map(m => (
+            <li><time datetime={m.date}>{shortDate(m.date)}</time>{m.label}</li>
+          ))}
+        </ol>
+      </div>
+    </details>
+  )}
+</section>

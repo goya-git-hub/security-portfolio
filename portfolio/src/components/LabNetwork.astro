@@ -1,6 +1,6 @@
 ---
 // The lab network diagram, drawn as SVG from the `lab` block of
-// src/data/progress.json. Two layouts share the same text: a wide one for
+// src/data/lab.json. Two layouts share the same text: a wide one for
 // desktop screens and a tall one for phones and high zoom, so the labels stay
 // readable without sideways scrolling. Only one is shown at a time.
 //
@@ -8,9 +8,9 @@
 // ("internet only through NAT"), not drawn as a symbol: the only line between
 // the two frames is the code the Mac pushes to GitHub.
 import LabNode from './LabNode.astro';
-import { progress } from '../lib/progress';
+import { labData } from '../lib/lab';
 
-const lab = progress.lab;
+const lab = labData.lab;
 const machines = lab.machines;
 
 /** Splits text into lines of at most `max` characters, at spaces. */

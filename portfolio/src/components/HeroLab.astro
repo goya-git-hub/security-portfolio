@@ -1,13 +1,13 @@
 ---
-import { evidenceFor } from '../data/studies';
+import { studyLink } from '../data/studies';
 ---
 <!-- HTML links overlay the three illustrated VMs and switch so labels remain readable
      as the SVG scales. Their destinations are the selected work entries. -->
 <figure class="hero-lab">
-  <figcaption>Home lab<span class="visually-hidden">. Three virtual machines connected by a private switch.</span></figcaption>
-  <a class="directory" href={evidenceFor('Samba Active Directory') ?? '#lab-title'} aria-label="Directory server — read the lab notes">Directory</a>
+  <figcaption>Wexmoor lab<span class="visually-hidden">. Three virtual machines connected by a private switch.</span></figcaption>
+  <a class="directory" href={studyLink('directory-policy')} aria-label="Directory server — read the lab notes">Directory</a>
   <a class="network" href="#work-network" aria-label="Network switch — trace a DNS lookup">Network</a>
-  <a class="windows" href={evidenceFor('Windows 11 Pro') ?? '#ticket-printing'} aria-label="Windows — read the lab notes">Windows</a>
+  <a class="windows" href={studyLink('windows-troubleshooting')} aria-label="Windows — read the lab notes">Windows</a>
   <a class="linux" href="#work-linux" aria-label="Linux server — read the lab notes">Linux</a>
 
   <svg viewBox="0 0 440 310" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

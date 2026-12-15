@@ -1,28 +1,26 @@
 ---
-// Each phase has its own completion ratio. Review milestones can remain
-// open in one phase while work begins in the next.
-import { progress, stageState, percent } from '../lib/progress';
-
-const stages = progress.phases.map((p, i) => {
-  const state = stageState(i);
-  const count = `${p.done} of ${p.total}`;
-  const label = state === 'done' ? 'done' : state === 'later' ? 'planned' : p.done ? count : 'in progress';
-  return { p, state, count, label };
-});
+import Checklist from './Checklist.astro';
+import Meter from './Meter.astro';
+import { currentIndex, progress as p } from '../lib/progress';
 ---
-<ol class="stepper" aria-label="Roadmap progress by stage">
-  {stages.map(({ p, state, count, label }) => (
-    <li class:list={['stage', `stage-${state}`]} aria-current={state === 'current' ? 'step' : undefined}>
-      <svg class="stage-dot" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-        <circle cx="10" cy="10" r="8" fill="none" stroke="var(--line)" stroke-width="3" />
-        {p.done > 0 && (
-          <circle cx="10" cy="10" r="8" fill="none" stroke="var(--ac)" stroke-width="3" pathLength="100"
-            stroke-dasharray={`${percent(p.done, p.total)} 100`} transform="rotate(-90 10 10)" />
-        )}
-      </svg>
-      <span class="stage-name">{p.short}</span>
-      <span class="stage-state" aria-hidden="true">{label}</span>
-      <span class="visually-hidden">, {count} milestones done{!p.done && `, ${label}`}</span>
-    </li>
+<div class="phases">
+  {p.phases.map((ph, i) => (
+    <details class="fold" aria-current={i === currentIndex ? 'step' : undefined}>
+      <summary>
+        <h3>{ph.name}</h3>
+        <span class="fold-aside meter">
+          <Meter done={ph.done} total={ph.total} />
+          <span>{ph.done} / {ph.total}<span class="visually-hidden"> milestones done</span></span>
+        </span>
+      </summary>
+      <div class="fold-body cols">
+        <div>
+          <p class="kicker">{ph.n} <span aria-hidden="true">/</span> {ph.role}</p>
+          <p class="small">{ph.does}</p>
+        </div>
+        <Checklist items={ph.items} />
+      </div>
+    </details>
   ))}
-</ol>
+  <p class="small mute">I practise these roles at Wexmoor, a fictional company. Optional projects are excluded from the total.</p>
+</div>

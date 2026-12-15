@@ -1,0 +1,206 @@
+{
+  "levels": [
+    {
+      "n": 0,
+      "name": "Not yet",
+      "means": "I haven’t used it yet."
+    },
+    {
+      "n": 1,
+      "name": "Guided",
+      "means": "I need step-by-step instructions to repeat a task."
+    },
+    {
+      "n": 2,
+      "name": "Practised with notes",
+      "means": "I repeat familiar tasks from notes and have solved an unfamiliar problem without help."
+    },
+    {
+      "n": 3,
+      "name": "Independent",
+      "means": "I can repeat routine tasks without notes and explain each step."
+    },
+    {
+      "n": 4,
+      "name": "Proven at work",
+      "means": "I’ve used it independently in work that others relied on."
+    },
+    {
+      "n": 5,
+      "name": "Expert",
+      "means": "I design solutions, resolve unusual failures and teach others."
+    }
+  ],
+  "featured": [
+    "linux",
+    "windows",
+    "directory",
+    "restore",
+    "tshark"
+  ],
+  "skills": [
+    {
+      "id": "directory",
+      "tool": "Samba Active Directory",
+      "area": "IT support",
+      "level": 1,
+      "did": "Confirmed an account lockout on the directory server",
+      "sources": [
+        "directory-policy"
+      ]
+    },
+    {
+      "id": "policy",
+      "tool": "Group Policy",
+      "area": "IT support",
+      "level": 1,
+      "did": "Restored the screen-lock policy link and checked its assignment",
+      "sources": [
+        "directory-policy"
+      ]
+    },
+    {
+      "id": "windows",
+      "tool": "Windows 11 Pro",
+      "area": "IT support",
+      "level": 1,
+      "did": "Fixed four simulated faults without restoring a snapshot",
+      "sources": [
+        "windows-troubleshooting"
+      ]
+    },
+    {
+      "id": "cups",
+      "tool": "CUPS printing",
+      "area": "IT support",
+      "level": 1,
+      "did": "Set up printing on the directory server and documented a stuck job",
+      "sources": []
+    },
+    {
+      "id": "documentation",
+      "tool": "Tickets and knowledge-base articles",
+      "area": "IT support",
+      "level": 1,
+      "did": "Used a shared template for support tickets and troubleshooting articles",
+      "sources": [
+        "article-disabled-service",
+        "ticket-printing"
+      ]
+    },
+    {
+      "id": "powershell",
+      "tool": "PowerShell",
+      "area": "Systems and scripting",
+      "level": 1,
+      "did": "Checked the print service and scheduled event exports",
+      "sources": [
+        "ticket-printing",
+        "windows-troubleshooting"
+      ]
+    },
+    {
+      "id": "linux",
+      "tool": "Linux (Ubuntu Server)",
+      "area": "Systems and scripting",
+      "level": 2,
+      "did": "Managed users, permissions and logs on Ubuntu Server",
+      "sources": [
+        "work-linux"
+      ],
+      "basis": "Corrected a group ownership error without help"
+    },
+    {
+      "id": "raid",
+      "tool": "mdadm RAID 1",
+      "area": "Systems and scripting",
+      "level": 1,
+      "did": "Rebuilt a mirror after a simulated disk failure",
+      "sources": [
+        "raid-recovery"
+      ]
+    },
+    {
+      "id": "restore",
+      "tool": "Backup and restore",
+      "area": "Systems and scripting",
+      "level": 1,
+      "did": "Verified a file restore with SHA-256",
+      "sources": [
+        "raid-recovery"
+      ]
+    },
+    {
+      "id": "utm",
+      "tool": "UTM virtualization",
+      "area": "Systems and scripting",
+      "level": 1,
+      "did": "Built a virtual network and used snapshots and clones",
+      "sources": [
+        "lab-title"
+      ]
+    },
+    {
+      "id": "python",
+      "tool": "Python",
+      "area": "Systems and scripting",
+      "level": 1,
+      "did": "Wrote a word counter using a loop, a function and a dictionary",
+      "sources": []
+    },
+    {
+      "id": "tshark",
+      "tool": "Wireshark (TShark)",
+      "area": "Networking",
+      "level": 1,
+      "did": "Traced a DNS lookup and a web request in one capture",
+      "sources": [
+        "work-network"
+      ]
+    },
+    {
+      "id": "ssh",
+      "tool": "SSH",
+      "area": "Networking",
+      "level": 1,
+      "did": "Connected to lab servers and forwarded a port for printing",
+      "sources": []
+    },
+    {
+      "id": "web-dns",
+      "tool": "curl, dig",
+      "area": "Networking",
+      "level": 1,
+      "did": "Checked HTTP headers and traced a DNS lookup",
+      "sources": []
+    },
+    {
+      "id": "events",
+      "tool": "Windows event logs",
+      "area": "Security operations",
+      "level": 1,
+      "did": "Collected failed Windows sign-ins on a schedule",
+      "sources": []
+    },
+    {
+      "id": "git",
+      "tool": "Git and GitHub",
+      "area": "Web and delivery",
+      "level": 1,
+      "did": "Used protected branches, pull requests and a secret-scanning hook",
+      "sources": [
+        "delivery"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "tool": "Cloudflare Workers",
+      "area": "Web and delivery",
+      "level": 1,
+      "did": "Connected two sites and checked deployments and logs",
+      "sources": [
+        "delivery"
+      ]
+    }
+  ]
+}
