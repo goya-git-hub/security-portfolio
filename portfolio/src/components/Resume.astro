@@ -3,7 +3,7 @@
 // built from the same fields (src/lib/resume.ts).
 import Level from './Level.astro';
 import { levelHead, progress, skillsByLevel, type ResumeEntry } from '../lib/progress';
-import { HEADINGS, PDF_FILENAME, PDF_PATH, resumeText, skillsIntro } from '../lib/resume';
+import { HEADINGS, PDF_FILENAME, PDF_PATH, PORTFOLIO, resumeText, skillsIntro } from '../lib/resume';
 
 const r = progress.resume;
 // Stored as JSON so line breaks survive the HTML compressor.
@@ -20,10 +20,10 @@ const groups: { heading: string; entries: ResumeEntry[] }[] = [
     <div>
       <h2 id="cv-name">{r.name}</h2>
       <p class="cv-headline">{r.headline}</p>
-      <p class="cv-contact"><a href={r.contact.href}>{r.contact.label}</a></p>
+      <p class="cv-contact"><a href="/">{PORTFOLIO}</a><br /><a href={r.contact.href}>{r.contact.label}</a></p>
     </div>
     <div class="cv-actions">
-      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download PDF</a>
+      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download resume (PDF)</a>
       <button class="btn btn-quiet" type="button" data-copy-resume data-text={plainText} hidden>Copy as text</button>
     </div>
   </div>

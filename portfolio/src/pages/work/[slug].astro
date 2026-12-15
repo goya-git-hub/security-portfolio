@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Masthead from '../../components/Masthead.astro';
+import { studies } from '../../data/studies';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return studies.map((study, index) => ({
+    params: { slug: study.slug },
+    props: { study, index },
+  }));
+}
+
+const { study, index } = Astro.props;
+const next = studies[(index + 1) % studies.length];
+const number = (n: number) => String(n + 1).padStart(2, '0');
+---
+<BaseLayout title={`${study.title} · Simulated lab | Goya`} description={study.summary} script>
+  <Masthead detail />
+  <main id="main" class="shell study" tabindex="-1">
+    <article>
+      <header class="study-intro">
+        <p class="kicker">Case {number(index)} <span aria-hidden="true">/</span> Simulated</p>
+        <h1>{study.title}</h1>
+        <p class="study-question">{study.question}</p>
+        <p class="study-context">{study.topic} · Wexmoor, a fictional company</p>
+      </header>
+      <section class="study-row">
+        <h2>The setup</h2>
+        <p>{study.setup}</p>
+      </section>
+      {study.checks.map((check, n) => (
+        <section class="study-row">
+          <h2><span class="kicker" aria-hidden="true">{number(n)}</span>{check.title}</h2>
+          <div>
+            <p>{check.finding}</p>
+            <p><strong>Result.</strong> {check.result}</p>
+          </div>
+        </section>
+      ))}
+      <section class="study-row">
+        <h2>Limits of the test</h2>
+        <div>
+          <p>{study.limit}</p>
+          {study.related && <a href={study.related.href}>{study.related.label} →</a>}
+        </div>
+      </section>
+    </article>
+    <nav aria-label="Case studies" class="study-nav">
+      <a href="/#selected-work">← Selected work</a>
+      {next !== study && <a href={next.href}>Next case · {next.title} →</a>}
+    </nav>
+  </main>
+</BaseLayout>
