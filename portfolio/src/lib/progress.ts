@@ -374,7 +374,7 @@ export function stageState(index: number): StageState {
   const phase = progress.phases[index];
   if (phase.done === phase.total) return 'done';
   if (index === currentIndex) return 'current';
-  if (phase.done > 0) return 'open';
+  if (phase.done > 0 || phase.items.some((item) => item.inProgress)) return 'open';
   return 'later';
 }
 

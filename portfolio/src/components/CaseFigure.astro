@@ -1,0 +1,229 @@
+---
+import CaseArtwork from './CaseArtwork.astro';
+import { diskSpace } from '../data/studies';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const storage = slug === 'raid-recovery';
+const windows = slug === 'windows-troubleshooting';
+const title = windows ? 'Free space on the system drive' : storage ? 'Two recovery tests' : 'Screen-lock policy';
+const examples = storage ? [
+  {
+    label: 'File deletion', from: 'report', source: 'Local copy', sourceNote: 'Outside the mirror',
+    action: 'Restore', to: 'mirror', target: 'Restored report', targetNote: 'On the mirror',
+    result: 'The restored file’s SHA-256 hash matched the original.',
+  },
+  {
+    label: 'Disk failure', from: 'degraded', source: 'Degraded array', sourceNote: '[U_] · One disk active',
+    action: 'Rebuild', to: 'mirror', target: 'Rebuilt array', targetNote: '[UU] · Both disks active',
+    result: 'After the rebuild, both disks were active and no recovery was pending.',
+  },
+] as const : [
+  {
+    label: 'Link disabled', from: 'policy', source: 'Group Policy', sourceNote: 'Screen lock',
+    action: 'Disabled', to: 'staff', target: 'Staff user', targetNote: 'Policy missing',
+    result: 'After a refresh, gpresult no longer listed the policy as applied.',
+  },
+  {
+    label: 'Link restored', from: 'policy', source: 'Group Policy', sourceNote: 'Screen lock',
+    action: 'Enabled', to: 'staff', target: 'Staff user', targetNote: 'Policy applied',
+    result: 'After I restored the link and refreshed policy, gpresult listed it again.',
+  },
+] as const;
+const { before, after, capacity } = diskSpace;
+---
+<figure class="case-figure" aria-labelledby="figure-title">
+  <figcaption id="figure-title">{title}</figcaption>
+  {windows ? (
+    <>
+      <span class="volume">{capacity} GB volume</span>
+      <div class="space-plot">
+        <CaseArtwork subject="drive" />
+        <div class="bars">
+          {[before, after].map((value, i) => (
+            <div>
+              <div class="measure">
+                <span>{i ? 'After cleanup' : 'Before cleanup'}</span>
+                <strong>{value} GB</strong>
+              </div>
+              <svg viewBox={`0 0 ${capacity} 8`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <rect width={capacity} height="8" fill="var(--line)" />
+                <rect width={value} height="8" fill={i ? 'var(--ac)' : 'var(--mute)'} />
+              </svg>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="observation">Free space increased by <strong>{(after - before).toFixed(2)} GB</strong> after I removed the cache file.</p>
+    </>
+  ) : (
+    <>
+      <fieldset>
+        <legend class="visually-hidden">{storage ? 'Recovery test' : 'Policy link state'}</legend>
+        {examples.map((example, i) => (
+          <label>
+            <input class="visually-hidden" type="radio" name="diagram" value={String(i)} checked={i === 0} />
+            <span>{example.label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="states" aria-live="polite" aria-atomic="true">
+        {examples.map((example, i) => (
+          <div class="case-state">
+            <div class="route">
+              <div class="station">
+                <CaseArtwork subject={example.from} />
+                <strong>{example.source}</strong>
+                <span>{example.sourceNote}</span>
+              </div>
+              <div class="connection">
+                <span>{example.action}</span>
+                <svg width="100%" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  {!storage && i === 0 ? (
+                    <>
+                      <line x1="3%" x2="97%" y1="9" y2="9" stroke-dasharray="3 6" />
+                      <svg x="50%" y="0" overflow="visible">
+                        <circle cy="9" r="10" fill="var(--bg)" stroke="none" />
+                        <path d="M-5 4 5 14 M-5 14 5 4" />
+                      </svg>
+                    </>
+                  ) : (
+                    <>
+                      <line x1="3%" x2="97%" y1="9" y2="9" />
+                      <svg x="97%" y="0" overflow="visible">
+                        <path d="M-8 2 0 9 -8 16" stroke-linejoin="round" />
+                      </svg>
+                    </>
+                  )}
+                </svg>
+              </div>
+              <div class="station">
+                <CaseArtwork subject={example.to} />
+                <strong>{example.target}</strong>
+                <span>{example.targetNote}</span>
+              </div>
+            </div>
+            <p class="observation">{example.result}</p>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</figure>
+
+<style>
+  .case-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    margin: 0;
+    padding-block: 1rem 1.375rem;
+    border-top: 1px solid var(--ink);
+    font-size: .9375rem;
+    color: var(--ink);
+  }
+  figcaption { font: 1.4rem/1.2 var(--font-head); letter-spacing: -.03em; }
+  .volume, .connection span {
+    color: var(--ac);
+    font: .75rem/1.5 var(--mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  fieldset { display: flex; padding: 0; margin: 0; border: 0; gap: .25rem; min-width: 0; }
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-size: .875rem;
+  }
+  label span {
+    display: block;
+    padding: .35rem .875rem;
+    color: var(--mute);
+    border-radius: 2rem;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  label:hover span { border-color: var(--line); }
+  input:checked + span { background: var(--acs); border-color: currentColor; color: var(--ac); }
+  input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .states, .space-plot, .observation { grid-column: 1 / -1; }
+  .case-state + .case-state { display: none; }
+  .case-figure:has(input[value="1"]:checked) .case-state:first-child { display: none; }
+  .case-figure:has(input[value="1"]:checked) .case-state:last-child { display: block; }
+  .route {
+    display: grid;
+    grid-template-columns: 1fr minmax(5rem, .8fr) 1fr;
+    max-width: 39rem;
+    margin: .25rem auto 1.125rem;
+    align-items: start;
+    text-align: center;
+  }
+  .station { min-width: 0; display: grid; justify-items: center; }
+  .station strong { margin-top: .5rem; line-height: 1.35; }
+  .station span { color: var(--mute); font-size: .8125rem; line-height: 1.4; margin-top: .175rem; }
+  .connection {
+    display: grid;
+    align-content: center;
+    gap: .5rem;
+    color: var(--ac);
+    height: min(8.35rem, 23vw);
+    padding-bottom: 1.25rem;
+  }
+  .observation {
+    font-size: .9375rem;
+    text-align: center;
+    margin: 0 auto;
+    color: var(--mute);
+  }
+  .observation strong { color: var(--ac); }
+  .space-plot {
+    display: grid;
+    grid-template-columns: minmax(6rem, 11rem) 1fr;
+    gap: clamp(1rem, 4vw, 3rem);
+    width: min(100%, 43rem);
+    margin: 0 auto;
+    align-items: center;
+  }
+  .bars { display: grid; gap: 1.25rem; }
+  .measure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .2rem .5rem;
+    font-size: .875rem;
+  }
+  .measure strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .bars svg { width: 100%; display: block; height: .5rem; margin-top: .375rem; }
+  @media (max-width: 38rem) {
+    .case-figure { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+    fieldset { margin-inline: -.15rem; }
+    label span { padding-inline: .75rem; }
+    .space-plot { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .25rem; }
+    .space-plot :global(.case-art) { max-width: 8rem; }
+    .bars { width: 100%; gap: .875rem; padding-bottom: .75rem; }
+    .route { grid-template-columns: 1fr 4.5rem 1fr; }
+    .station strong { font-size: .875rem; }
+    .connection span { font-size: .6875rem; letter-spacing: 0; }
+    .connection { padding-bottom: .5rem; gap: .125rem; }
+    .observation { font-size: .875rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-state { animation: show-result .2s ease-out; }
+    @keyframes show-result { from { opacity: .5; } }
+  }
+  @media (forced-colors: active) {
+    .case-figure { --ink: CanvasText; --bg: Canvas; --mute: CanvasText; --ac: LinkText; --acs: Canvas; --line: GrayText; }
+    .case-figure :global(svg) { forced-color-adjust: none; }
+    input:checked + span { text-decoration: underline; }
+  }
+  @media print {
+    fieldset { display: none; }
+    .case-figure .case-state:nth-child(n) { display: block !important; break-inside: avoid; }
+    .case-state + .case-state { margin-top: 1rem; }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+/** Small technical illustrations. The labels and measurements live in HTML. */
+interface Props {
+  subject: 'drive' | 'degraded' | 'mirror' | 'report' | 'policy' | 'staff';
+}
+const { subject } = Astro.props;
+const disk = ['drive', 'degraded', 'mirror'].includes(subject);
+const folder = subject === 'staff' || subject === 'report';
+---
+<svg class="case-art" viewBox="0 0 216 164" aria-hidden="true" focusable="false"
+  fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+  {disk && (
+    <>
+      {subject === 'degraded' && (
+        <path d="M14 94 114 44 200 87V104L100 154 14 111ZM14 94 100 137 200 87M100 137V154"
+          stroke-dasharray="4 5" stroke="var(--ac)" />
+      )}
+      {(subject === 'mirror' ? [28, 0] : [subject === 'drive' ? 10 : 0]).map((y) => (
+        <g transform={`translate(0 ${y})`}>
+          <path class="edge" d="M14 66 100 109 200 59V76L100 126 14 83Z"/>
+          <path class="face" d="M14 66 100 109V126L14 83Z"/>
+          <path d="M21 75 51 90M21 79 51 94M59 94 68 98.5M59 98 68 102.5M113 111 122 106.5M178 78.5 187 74" stroke-width="1.2"/>
+          <path class="signal" d="M82 108 88 111" stroke-width="3"/>
+          <g transform="matrix(1 .5 -1 .5 114 16)">
+            <rect width="86" height="100" class="surface"/>
+            <path d="M5 18V5H19M68 5H81V18M81 78V95H68M18 95H5V78" class="fine"/>
+            <circle cx="43" cy="41" r="34" class="face"/>
+            <circle cx="43" cy="41" r="30" class="fine"/>
+            <circle cx="43" cy="41" r="21" class="fine"/>
+            <circle cx="43" cy="41" r="10" class="surface"/>
+            <circle cx="43" cy="41" r="4.5" class="solid"/>
+            <path d="M19 42A24 24 0 0 1 42 17M44 68A27 27 0 0 0 70 41" class="signal" stroke-width="2.5"/>
+            <path d="M60 87 44 58 50 59 70 80Z" class="edge"/>
+            <circle cx="66" cy="84" r="8" class="surface"/>
+            <circle cx="66" cy="84" r="3" class="solid"/>
+            <path d="M13 83H37M13 88H29"/>
+          </g>
+        </g>
+      ))}
+    </>
+  )}
+  {folder && (
+    <g>
+      <path d="M23 52 65 31 79 37 167 0 175 4 181 92 57 154 41 148Z" class="edge"/>
+      <path d="M30 55 67 36 79 42 175 4 181 92 57 154Z" class="surface"/>
+      <g transform="matrix(1 -.45 0 1 73 59)">
+        <path class="face" d="M0 0H69L88 19V91H0Z"/>
+        <path class="surface" d="M69 0V19H88"/>
+        {subject === 'report' ? (
+          <>
+            <path d="M12 14H49M12 21H35M12 33H76M12 43H76M12 53H76M12 63H76M33 33V63M55 33V63" class="fine"/>
+            <path class="signal" d="M12 14H49M12 21H35M12 33H76" stroke-width="2.5"/>
+          </>
+        ) : (
+          <>
+            <circle cx="44" cy="23" r="10" class="accent"/>
+            <path class="accent" d="M25 53C25 31 63 31 63 53Z"/>
+            <path d="M25 19a8 8 0 0 0 0 16M24 39Q12 40 12 53H19M63 19a8 8 0 0 1 0 16M64 39Q76 40 76 53H69"/>
+          </>
+        )}
+      </g>
+      <path class="accent" d="M57 154 52 106 98 83 109 88 195 45 181 92Z"/>
+      <path class="signal" d="M68 115 94 102M68 122 85 113.5" stroke-width="2"/>
+      <path d="M23 52 30 55 57 154M41 148 23 52" />
+    </g>
+  )}
+  {subject === 'policy' && (
+    <g transform="matrix(1 .38 0 1 54 7)">
+      <path class="edge" d="M-7 5H85L104 24V111H-7Z"/>
+      <path class="face" d="M0 0H79L104 25V106H0Z"/>
+      <path class="surface" d="M79 0V25H104"/>
+      <path d="M13 14H57M13 21H40M13 88H91M13 95H66"/>
+      <rect class="accent" x="36" y="49" width="33" height="25" rx="3"/>
+      <path class="signal" d="M42 49V43A10.5 10.5 0 0 1 63 43V49M52.5 60V66" stroke-width="2.5"/>
+      <circle cx="52.5" cy="59" r="2.8" class="solid"/>
+    </g>
+  )}
+</svg>
+<style>
+  .case-art {
+    width: 100%;
+    max-width: 11rem;
+    display: block;
+    color: color-mix(in srgb, var(--ink) 84%, var(--bg));
+  }
+  .face { fill: var(--bg); }
+  .surface { fill: color-mix(in srgb, currentColor 5%, var(--bg)); }
+  .edge { fill: color-mix(in srgb, currentColor 15%, var(--bg)); }
+  .fine { stroke: color-mix(in srgb, currentColor 48%, var(--bg)); stroke-width: 1; }
+  .signal, .accent { stroke: var(--ac); }
+  .accent { fill: var(--acs); }
+  .solid { fill: var(--ac); stroke: none; }
+</style>
