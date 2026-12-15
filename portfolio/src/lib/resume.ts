@@ -12,6 +12,7 @@ export const HEADINGS = {
   education: 'Education',
 } as const;
 
+export const PORTFOLIO = 'goya-portfolio.goya-is.workers.dev';
 export const PDF_PATH = '/resume.pdf';
 export const PDF_FILENAME = 'Goya-resume.pdf';
 
@@ -42,6 +43,7 @@ export function resumeText(p: Progress): string {
   const lines = [
     r.name,
     r.headline,
+    PORTFOLIO,
     r.contact.label,
     '',
     HEADINGS.summary.toUpperCase(),
@@ -112,6 +114,7 @@ export function resumePdf(p: Progress): Uint8Array {
   pdf.gap(18);
   pdf.text([{ text: r.name, font: 'bold' }], { size: 24, leading: 22 });
   pdf.text([{ text: r.headline, color: MUTE }], { size: 11, leading: 15 });
+  pdf.text([{ text: PORTFOLIO, color: ACCENT, href: `https://${PORTFOLIO}/` }], { size: 10, leading: 13 });
   pdf.text([{ text: r.contact.label, color: ACCENT, href: r.contact.href }], { size: 10, leading: 12 });
 
   section(pdf, HEADINGS.summary);

@@ -7,6 +7,8 @@
 // arrow keys, the skills filter's announcements and "Copy as text".
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from '../components/Masthead.astro';
+import { studies, evidenceFor } from '../data/studies';
 import Checklist from '../components/Checklist.astro';
 import HeroLab from '../components/HeroLab.astro';
 import LabNetwork from '../components/LabNetwork.astro';
@@ -30,21 +32,14 @@ import {
   word,
 } from '../lib/progress';
 
-const tabs = [
-  { id: 'overview', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'evidence', label: 'Evidence' },
-  { id: 'roadmap', label: 'Roadmap' },
-  { id: 'resume', label: 'Résumé' },
-];
-
-const groups = skillGroups();
+const groups = skillGroups().map((group) => ({
+  ...group,
+  skills: group.skills.map((s) => ({ ...s, href: evidenceFor(s.tool) ?? s.href })),
+}));
 const skillAnchors: Record<string, string> = {
   'Systems and scripting': 'systems-skills',
   Networking: 'networking-skills',
 };
-const caseStatuses = [...new Set(p.cases.map((c) => c.status))];
-const casesStatus = caseStatuses.length === 1 ? caseStatuses[0] : null;
 const { ticket, article } = p.evidence;
 
 /** Splits text on backticks: the odd parts are code. */
@@ -55,22 +50,7 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
   description="Hands-on IT support, networking, systems and security projects by Goya. Explore a Windows and Linux home lab, troubleshooting notes, skills and résumé."
   script
 >
-  <header class="masthead">
-    <div class="shell">
-      <div class="masthead-row">
-        <a class="wordmark" href="#overview" aria-label="Goya, selected work">{p.resume.name}<span aria-hidden="true">.</span></a>
-        <nav aria-label="Sections" class="tabs-row" data-tablist>
-          {tabs.map((t) => <a class="tab" id={`tab-${t.id}`} href={`#${t.id}`}>{t.label}</a>)}
-        </nav>
-        <button type="button" class="theme" data-theme-toggle hidden aria-label="Dark mode">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
-            <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <Masthead />
 
   <main id="main" class="shell" tabindex="-1">
     <section class="panel" id="overview" aria-labelledby="overview-title">
@@ -84,11 +64,23 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         <HeroLab />
       </div>
 
-      <div class="selection-head">
+      <div class="selection-head" id="selected-work">
         <h2>Selected work</h2>
         <a href="#evidence">View evidence <span aria-hidden="true">↗</span></a>
       </div>
       <div class="work-list">
+        {studies.map((study) => (
+          <a class="work study-link" href={study.href}>
+            <div>
+              <h3>{study.title}</h3>
+              <p>{study.summary}</p>
+            </div>
+            <span class="study-meta">
+              <span class="topic">{study.topic}</span>
+              <Pill status={study.status} />
+            </span>
+          </a>
+        ))}
         {p.work.map((w) => (
           <details class="work">
             <summary>
@@ -134,7 +126,7 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         </summary>
         <div class="fold-body cols">
           <div>
-            <p class="small">A script introduces a random fault on the Windows 11 Pro client. I start with the symptom, test the simplest fix first and write a ticket for the user and an article for the next technician.</p>
+            <p class="small">I diagnosed four planted faults from their symptoms on Windows 11 Pro. Each repair has a ticket and a knowledge-base article.</p>
             <p class="small">{p.current.next}</p>
             <a class="small" href={`#${ticket.id}`}>Read a sample ticket →</a>
           </div>
@@ -160,12 +152,11 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
       <details class="fold">
         <summary>
           <h3>Case studies</h3>
-          <span class="fold-sub">{p.casesSummary}</span>
-          {casesStatus && <span class="fold-aside"><Pill status={casesStatus} /></span>}
+          <span class="fold-sub">{studies.length} published · {p.cases.length} planned</span>
         </summary>
         <div class="fold-body">
           <ul class="cases">
-            {p.cases.map((c) => (
+            {[...studies, ...p.cases].map((c) => (
               <li class="case">
                 <h4>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h4>
                 <p>{c.summary}</p>
@@ -261,6 +252,15 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         <h2 id="evidence-title">Evidence</h2>
         <p class="panel-note">{p.evidence.note}</p>
       </div>
+
+      <section class="evidence-studies" aria-labelledby="studies-title">
+        <h3 id="studies-title">Case studies</h3>
+        <ul>
+          {studies.map((study) => (
+            <li><a href={study.href}>{study.title}</a><Pill status={study.status} /></li>
+          ))}
+        </ul>
+      </section>
 
       <details class="fold" id={ticket.id} open>
         <summary>

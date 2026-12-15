@@ -1,16 +1,7 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "interests": ["IT support", "networking", "security"],
   "work": [
-    {
-      "id": "work-windows",
-      "title": "Restoring Windows printing",
-      "topic": "Windows · PowerShell",
-      "status": "simulated",
-      "text": "The print queue wouldn’t open. I checked the Print Spooler in PowerShell, found it stopped and disabled, then restored automatic startup. I started the service and checked both settings again.",
-      "href": "#ticket-printing",
-      "link": "Read the support ticket"
-    },
     {
       "id": "work-network",
       "title": "Tracing a DNS lookup",
@@ -19,15 +10,6 @@
       "text": "I captured a DNS lookup and a web request in the lab. I used TShark, the command-line version of Wireshark, to follow the name lookup and the request that came after it.",
       "href": "#networking-skills",
       "link": "See networking skills"
-    },
-    {
-      "id": "work-directory",
-      "title": "Testing account lockout",
-      "topic": "Samba AD",
-      "status": "simulated",
-      "text": "I built a Samba Active Directory domain with departmental groups and fictional staff accounts. I tested account lockout and documented the steps to restore access in a support ticket.",
-      "href": "#lab-title",
-      "link": "Explore the lab network"
     },
     {
       "id": "work-linux",
@@ -44,7 +26,7 @@
     "section": "IT support",
     "title": "Windows fault exercises",
     "status": "simulated",
-    "next": "Next I’ll write up what I learned from all four faults."
+    "next": "Next I’ll match listening services on a Linux machine to the applications that own them."
   },
   "faults": [
     { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
@@ -82,10 +64,10 @@
         { "item": "Office printing from Windows and macOS", "done": true },
         { "item": "Windows event collection", "done": true },
         { "item": "Four planted Windows faults", "done": true },
-        { "item": "Standard Windows build", "done": false, "inProgress": true },
-        { "item": "Handbook and endpoint standard published", "done": false, "inProgress": true },
-        { "item": "Application kit and one case study", "done": false, "inProgress": true },
-        { "item": "Laptop disposal record", "done": false },
+        { "item": "Standard Windows build and private handbook", "done": true },
+        { "item": "Simulated MFA reset request", "done": true },
+        { "item": "Simulated laptop retirement on paper", "done": true },
+        { "item": "Résumé and published support cases", "done": true },
         { "item": "Phase review", "done": false }
       ]
     },
@@ -97,7 +79,7 @@
       "does": "Packet reading, a segmented four-VLAN office with an edge firewall, monitoring, central logging, DNS, TLS and email records.",
       "items": [
         { "item": "Packet capture walkthrough", "done": true },
-        { "item": "Subnetting and host inventory", "done": false },
+        { "item": "Subnetting and host inventory", "done": false, "inProgress": true },
         { "item": "Four-VLAN office with ACLs", "done": false },
         { "item": "Domain, HTTPS and email authentication", "done": false },
         { "item": "Phase review", "done": false }
@@ -160,7 +142,7 @@
   "levels": [
     { "n": 0, "name": "Not yet", "means": "Not used yet; reading about it or installing it doesn't count." },
     { "n": 1, "name": "Guided", "means": "Done by following step-by-step guidance; would still need it to repeat the task." },
-    { "n": 2, "name": "Practised", "means": "Familiar tasks repeated from notes, and an unseen problem solved without help." },
+    { "n": 2, "name": "Practised with notes", "means": "Familiar tasks repeated from notes, and an unseen problem solved without help." },
     { "n": 3, "name": "Independent", "means": "Routine tasks done without notes or guidance, with each step explained." },
     { "n": 4, "name": "Proven at work", "means": "Used independently in real work that others relied on." },
     { "n": 5, "name": "Expert", "means": "Designs with it, solves unusual failures and teaches it." }
@@ -175,7 +157,7 @@
     { "tool": "PowerShell", "area": "Systems and scripting", "did": "Service checks, scheduled event export, trust repair", "status": "tested", "level": 1, "resume": true, "mapsTo": "A+ Core 2 · Operational procedures", "href": "#ticket-printing" },
     { "tool": "Linux (Ubuntu Server)", "area": "Systems and scripting", "did": "Permissions, users, logs, restore with hash check", "status": "tested", "level": 2, "basis": "an unseen permissions fault (wrong group owner), found and fixed without help", "resume": true, "mapsTo": "A+ Core 2 · Operating systems" },
     { "tool": "mdadm RAID 1", "area": "Systems and scripting", "did": "Mirror built; survived a planned disk removal and rebuilt", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Hardware" },
-    { "tool": "Backup and restore", "area": "Systems and scripting", "did": "Two practice restores from a local copy, checked by SHA-256 hash", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
+    { "tool": "Backup and restore", "area": "Systems and scripting", "did": "Restored a deleted report from a separate local copy and verified its SHA-256 hash", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
     { "tool": "UTM virtualization", "area": "Systems and scripting", "did": "Multi-VM lab, snapshots and clones", "status": "tested", "level": 1, "mapsTo": "A+ Core 1 · Virtualization and cloud computing" },
     { "tool": "Python", "area": "Systems and scripting", "did": "One warm-up script: word counts with a function, loop and dictionary", "status": "tested", "level": 1, "mapsTo": "A+ Core 2 · Operational procedures" },
     { "tool": "Wireshark (tshark)", "area": "Networking", "did": "One capture of a DNS lookup and web request, read in tshark", "status": "tested", "level": 1, "resume": true, "mapsTo": "Security+ · Security operations" },
@@ -190,9 +172,7 @@
     { "tool": "Cloudflare Workers", "area": "Web and delivery", "did": "Connected two sites to Cloudflare; checked deploys and logs", "status": "tested", "level": 1, "mapsTo": "Security+ · Security architecture" },
     { "tool": "ZAP, PortSwigger labs", "area": "Web and delivery", "did": "Planned: break, detect and fix a training web app", "status": "planned", "level": 0, "mapsTo": "Security+ · Threats, vulnerabilities and attacks" }
   ],
-  "casesSummary": "A support case and two security investigations",
   "cases": [
-    { "title": "Phase 1 case study", "summary": "One support case, for the user and for the next technician.", "when": "Phase 1 gate", "status": "planned" },
     { "title": "The renewal-document phish", "summary": "A mailbox takeover: sign-in anomalies, inbox rules, internal spread.", "when": "Phase 4", "status": "planned" },
     { "title": "The workstation alert", "summary": "A suspicious PowerShell process, from alert to process tree.", "when": "Phase 4", "status": "planned" }
   ],
@@ -208,7 +188,9 @@
     { "date": "2026-11-08", "label": "Restore proven" },
     { "date": "2026-11-20", "label": "Printing running" },
     { "date": "2026-12-10", "label": "Third fault closed" },
-    { "date": "2026-12-11", "label": "Fourth fault closed" }
+    { "date": "2026-12-11", "label": "Fourth fault closed" },
+    { "date": "2026-12-13", "label": "Standard Windows build verified" },
+    { "date": "2026-12-14", "label": "Support cases published" }
   ],
   "lab": {
     "title": "Lab network",
@@ -234,7 +216,7 @@
     }
   },
   "evidence": {
-    "note": "Generalized from the private lab; names, addresses and identifiers removed",
+    "note": "Lab examples with names, addresses and identifiers removed",
     "ticket": {
       "id": "ticket-printing",
       "title": "Ticket · Printing unavailable",
@@ -266,7 +248,7 @@
     "name": "Goya",
     "headline": "IT support · Networking · Systems · Security",
     "contact": { "label": "github.com/goya-git-hub", "href": "https://github.com/goya-git-hub" },
-    "summary": "I’m moving from technical review into IT. In my home lab, I troubleshoot Windows and Linux systems, trace DNS requests and verify file restores. I document each fix for the user and the next technician.",
+    "summary": "I’m moving from technical review into IT support and networking. In my home lab I troubleshoot Windows and Linux systems, trace DNS requests and verify file restores.",
     "skillsNote": "Self-rated strictly from 0 to 5, taking the lower level when unsure. All ratings come from home-lab practice, which alone stops at 3.",
     "projects": [
       {
@@ -275,7 +257,7 @@
         "points": [
           "Set up a Samba Active Directory domain in guided practice: department OUs and groups, a screen-lock policy and a lockout test.",
           "Mirrored file storage with RAID 1, survived a simulated disk failure and restored a deleted file with a matching SHA-256 hash.",
-          "Resolved four simulated Windows 11 faults in guided practice. Wrote a support ticket and a knowledge-base article for each fix.",
+          "Resolved four simulated Windows 11 faults in guided practice. Each fix has a support ticket and a knowledge-base article.",
           "Used TShark to trace a DNS lookup and a web request in a lab packet capture.",
           "Collected Windows failed sign-in events (4625) from the client to the server on a schedule."
         ]
@@ -283,7 +265,7 @@
       {
         "title": "Personal software projects",
         "points": [
-          "Published two small utilities on the Microsoft Store; building a native Mac app in Swift with unit and mutation testing."
+          "Published two Windows utilities on the Microsoft Store."
         ]
       }
     ],
@@ -291,12 +273,11 @@
       {
         "title": "Technical reviewer, standards-driven field",
         "points": [
-          "Review designs against a detailed code and document the basis for each decision.",
-          "Change control, clear written records and stakeholder communication."
+          "Review designs against a detailed code and document the basis for each decision."
         ]
       }
     ],
-    "education": "BCIT computing coursework: programming, Linux, networking, security and SQL.",
+    "education": "Computing coursework in programming, Linux, networking, security and SQL.",
     "note": "Certifications are listed only once earned. References on request."
   }
 }

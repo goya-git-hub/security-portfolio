@@ -164,7 +164,6 @@ interface ProgressData {
   levels: Level[];
   levelNote: string;
   skills: Skill[];
-  casesSummary: string;
   cases: CaseStudy[];
   beyond: { title: string; text: string }[];
   timeline: Milestone[];
