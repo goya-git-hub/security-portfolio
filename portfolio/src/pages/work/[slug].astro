@@ -24,25 +24,21 @@ const number = (n: number) => String(n + 1).padStart(2, '0');
       <header class="study-intro">
         <p class="kicker">Case {number(index)} <span aria-hidden="true">/</span> Simulated</p>
         <h1>{study.title}</h1>
-        <p class="study-question">{study.question}</p>
+        <p class="study-setup">{study.setup}</p>
         <p class="study-context">{study.topic} · Wexmoor, a fictional company</p>
       </header>
       {['windows-troubleshooting', 'directory-policy', 'raid-recovery'].includes(study.slug) && <CaseFigure slug={study.slug} />}
-      <section class="study-row">
-        <h2>The setup</h2>
-        <p>{study.setup}</p>
-      </section>
       {study.checks.map((check, n) => (
         <section class="study-row">
           <h2><span class="kicker" aria-hidden="true">{number(n)}</span>{check.title}</h2>
           <div>
             <p>{check.finding}</p>
-            <p><strong>Result.</strong> {check.result}</p>
+            <p class="study-result"><span class="visually-hidden">Result. </span>{check.result}</p>
           </div>
         </section>
       ))}
       <section class="study-row">
-        <h2>Limits of the test</h2>
+        <h2>Test limits</h2>
         <div>
           <p>{study.limit}</p>
           {study.related && <a href={study.related.href}>{study.related.label} →</a>}
@@ -50,8 +46,8 @@ const number = (n: number) => String(n + 1).padStart(2, '0');
       </section>
     </article>
     <nav aria-label="Case studies" class="study-nav">
-      <a href="/#selected-work">← Selected work</a>
-      {next !== study && <a href={next.href}>Next case · {next.title} →</a>}
+      <a href="/#selected-work">← Work</a>
+      {next !== study && <a href={next.href}>Next · {next.label} →</a>}
     </nav>
   </main>
 </BaseLayout>

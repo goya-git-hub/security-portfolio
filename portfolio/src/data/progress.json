@@ -4,7 +4,7 @@
     "section": "Networking",
     "title": "Network service inventory",
     "status": "planned",
-    "next": "I’ll match each listening port on my Linux server to its service, then check which services another lab machine can reach."
+    "next": "Map listening ports to Linux services. Check which ones another lab machine can reach."
   },
   "phases": [
     {
@@ -12,7 +12,7 @@
       "short": "Lab",
       "name": "Lab environment and baseline",
       "role": "IT support trainee",
-      "does": "I built a private network for my virtual machines, tested which machines could reach each other and deployed the first company page.",
+      "does": "I connected the virtual machines, tested reachability and published the first company page.",
       "items": [
         { "item": "Hypervisor and VM snapshots", "done": true },
         { "item": "Private lab network with a reachability test", "done": true },
@@ -27,7 +27,7 @@
       "short": "IT support",
       "name": "IT support",
       "role": "IT support technician",
-      "does": "I set up the office directory, file shares and printers. For each Windows fault, I checked the repair and documented the result.",
+      "does": "I set up the directory, shares and printers, then verified and documented four Windows repairs.",
       "items": [
         { "item": "Hardware profile", "done": true },
         { "item": "Service desk catalogue and templates", "done": true },
@@ -48,7 +48,7 @@
       "short": "Networking",
       "name": "Networking",
       "role": "Network support technician",
-      "does": "I traced a DNS lookup and planned four subnets. Next I’ll test which services each part of the office can reach and how to tell a local failure from a provider outage.",
+      "does": "I traced a DNS lookup and planned four subnets. Next I’ll test connectivity and distinguish local faults from provider outages.",
       "items": [
         { "item": "Packet capture walkthrough", "done": true },
         { "item": "Subnet plan for four office networks", "done": true },
@@ -57,7 +57,7 @@
         { "item": "Edge firewall, Wi-Fi troubleshooting and WireGuard", "done": false },
         { "item": "Central logs and local versus provider outage analysis", "done": false },
         { "item": "DNS, HTTPS and email authentication", "done": false },
-        { "item": "Choose one certification based on job listings and lab results", "done": false },
+        { "item": "Select a certification using job listings and lab results", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
@@ -66,7 +66,7 @@
       "short": "Identity",
       "name": "Security foundations and identity",
       "role": "Junior security administrator",
-      "does": "I’ll check what access remains when someone leaves, review permissions granted to third-party apps and use the asset inventory to decide which patches matter.",
+      "does": "I’ll review access after staff departures, check app permissions and prioritise patches by asset.",
       "items": [
         { "item": "Host hardening, certificates and SQL sign-in analysis", "done": false },
         { "item": "Directory and cloud access reviews, including offboarding", "done": false },
@@ -82,7 +82,7 @@
       "short": "SOC",
       "name": "Security operations",
       "role": "SOC analyst and associate detection engineer",
-      "does": "I’ll investigate workstation and mailbox alerts, compare suspicious activity with routine behaviour and explain when the evidence warrants escalation.",
+      "does": "I’ll compare workstation and mailbox alerts with routine activity and explain when to escalate.",
       "items": [
         { "item": "Linux, Windows and web logs in Elastic", "done": false },
         { "item": "Six ATT&CK-mapped detections tested against suspicious and routine events", "done": false },
@@ -98,7 +98,7 @@
       "short": "Cloud & AI",
       "name": "Cloud, AI and operational security",
       "role": "Cloud operations analyst",
-      "does": "I’ll use activity logs to verify a configuration rollback, check an AI assistant’s answers against evidence and decide which permissions it needs.",
+      "does": "I’ll verify a rollback in activity logs and review an AI assistant’s answers and permissions.",
       "items": [
         { "item": "Cloud permissions, audit logs and configuration recovery", "done": false },
         { "item": "Threat model review with STRIDE", "done": false },
@@ -113,7 +113,7 @@
       "short": "Extensions",
       "name": "Optional projects",
       "role": "Varies by project",
-      "does": "I’ll choose projects that let me practise a specific skill I need for a role.",
+      "does": "I’ll choose projects based on the skills a role requires.",
       "items": [
         { "item": "Customer workspace and application security testing", "done": false },
         { "item": "Detection testing and service reporting", "done": false },
@@ -147,7 +147,7 @@
     },
     {
       "tool": "nmap",
-      "goal": "Compare local service records with reachability from another lab machine",
+      "goal": "Compare the service inventory with reachability from another lab machine",
       "domain": "Security+ · Threats, vulnerabilities and attacks"
     },
     {

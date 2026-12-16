@@ -5,17 +5,17 @@
     "label": "github.com/goya-git-hub",
     "href": "https://github.com/goya-git-hub"
   },
-  "intro": "I review technical designs, build desktop utilities and troubleshoot Windows and Linux systems in my home lab.",
+  "intro": "I review designs, build desktop apps and troubleshoot Windows and Linux in my home lab.",
   "experience": [
     {
       "id": "technical-review",
       "title": "Technical review",
       "summary": "Design compliance and written decisions.",
-      "detail": "I check designs against a detailed code and document the reasoning behind each decision.",
+      "detail": "I check designs against code requirements and explain each decision in writing.",
       "resume": {
-        "title": "Technical reviewer, standards-driven field",
+        "title": "Technical reviewer",
         "points": [
-          "Review designs against a detailed code and document the basis for each decision."
+          "Check designs against code requirements and document decisions."
         ]
       },
       "featured": true
@@ -25,9 +25,9 @@
     {
       "id": "software",
       "title": "Desktop software",
-      "summary": "Two Windows utilities on the Microsoft Store and a native Mac app.",
-      "detail": "I published two Windows utilities on the Microsoft Store. One shows network status and the other locks the screen on my home Wi-Fi.",
-      "more": "I built Workspace in Swift with a separate core module and unit tests. I used mutation testing to check whether those tests caught deliberate changes.",
+      "summary": "Two Windows utilities and a native Mac app.",
+      "detail": "I published two utilities on the Microsoft Store. One shows network status. The other locks the screen on my home Wi-Fi.",
+      "more": "I built Workspace for Mac in Swift and used mutation testing to check its unit tests.",
       "resume": {
         "title": "Personal software projects",
         "points": [
@@ -40,7 +40,7 @@
       "id": "delivery",
       "title": "Portfolio development",
       "summary": "Two sites published on Cloudflare Workers.",
-      "detail": "I use pull requests and a protected branch to review changes to this portfolio and the fictional company website. A local check scans staged changes for secrets. I check the deployments and logs in Cloudflare."
+      "detail": "Both sites use pull requests and a protected branch. I scan staged changes for secrets and check deployments and logs in Cloudflare."
     }
   ],
   "education": [
@@ -80,7 +80,7 @@
   "certifications": [],
   "resume": {
     "updated": "2026-12-16",
-    "summary": "I’m moving from technical review into IT support and networking. I’ve published Windows utilities and practised troubleshooting on Windows and Linux.",
+    "summary": "I’m moving from technical review into IT support and networking. I troubleshoot Windows and Linux in my home lab.",
     "skills": [
       "directory",
       "policy",
@@ -92,13 +92,14 @@
       "events"
     ],
     "labProject": {
-      "title": "IT support lab · Wexmoor (fictional company)",
+      "title": "Guided IT support lab · Wexmoor (fictional company)",
       "when": "Oct 2026 – Present",
       "points": [
-        "Set up a Samba Active Directory domain in guided practice, then checked an account lockout and a screen-lock policy.",
-        "Resolved four simulated Windows faults in guided practice. Each repair has a support ticket and a knowledge-base article.",
-        "Rebuilt a RAID 1 mirror after a simulated disk failure. Restored a deleted report from a separate local copy and verified its SHA-256 hash.",
-        "Traced a DNS lookup and a web request with TShark. Collected failed Windows sign-in events on a schedule."
+        "Set up Samba Active Directory and checked an account lockout and screen-lock policy.",
+        "Fixed four simulated Windows faults. Each fix has a ticket and a support article.",
+        "Rebuilt a RAID 1 mirror after a simulated disk failure.",
+        "Restored a report from a separate local copy and verified its SHA-256 hash.",
+        "Traced DNS and HTTP with TShark. Scheduled exports of failed Windows sign-in events."
       ]
     }
   }

@@ -3,7 +3,7 @@
 // no script. This file adds:
 //   1. Tabs with the tablist roles, arrow-key, Home and End keys, and an
 //      address (#overview, #skills ...) that always names the open tab.
-//   2. The resume's "Copy as text" button.
+//   2. The résumé copy button.
 //   3. A light/dark override for this page only.
 // It sends nothing anywhere and stores nothing.
 
@@ -148,9 +148,9 @@ function setUpCopy() {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = 'Résumé copied as plain text.';
+      status.textContent = 'Résumé copied.';
     } catch {
-      status.textContent = 'The browser blocked copying. The PDF has the same text.';
+      status.textContent = 'Copy blocked. Download the PDF instead.';
     }
   });
 }

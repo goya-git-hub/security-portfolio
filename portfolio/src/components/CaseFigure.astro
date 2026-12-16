@@ -6,7 +6,7 @@ interface Props { slug: string }
 const { slug } = Astro.props;
 const storage = slug === 'raid-recovery';
 const windows = slug === 'windows-troubleshooting';
-const title = windows ? 'Free space on the system drive' : storage ? 'Two recovery tests' : 'Screen-lock policy';
+const title = windows ? 'Free disk space' : storage ? 'Two recovery tests' : 'Screen-lock policy';
 const examples = storage ? [
   {
     label: 'File deletion', from: 'report', source: 'Local copy', sourceNote: 'Outside the mirror',
@@ -16,18 +16,18 @@ const examples = storage ? [
   {
     label: 'Disk failure', from: 'degraded', source: 'Degraded array', sourceNote: '[U_] · One disk active',
     action: 'Rebuild', to: 'mirror', target: 'Rebuilt array', targetNote: '[UU] · Both disks active',
-    result: 'After the rebuild, both disks were active and no recovery was pending.',
+    result: 'The rebuild finished with both disks active.',
   },
 ] as const : [
   {
     label: 'Link disabled', from: 'policy', source: 'Group Policy', sourceNote: 'Screen lock',
     action: 'Disabled', to: 'staff', target: 'Staff user', targetNote: 'Policy missing',
-    result: 'After a refresh, gpresult no longer listed the policy as applied.',
+    result: 'After a refresh, gpresult omitted the policy.',
   },
   {
     label: 'Link restored', from: 'policy', source: 'Group Policy', sourceNote: 'Screen lock',
     action: 'Enabled', to: 'staff', target: 'Staff user', targetNote: 'Policy applied',
-    result: 'After I restored the link and refreshed policy, gpresult listed it again.',
+    result: 'After a refresh, gpresult listed the policy again.',
   },
 ] as const;
 const { before, after, capacity } = diskSpace;
@@ -54,7 +54,7 @@ const { before, after, capacity } = diskSpace;
           ))}
         </div>
       </div>
-      <p class="observation">Free space increased by <strong>{(after - before).toFixed(2)} GB</strong> after I removed the cache file.</p>
+      <p class="observation">Clearing the cache freed <strong>{(after - before).toFixed(2)} GB</strong>.</p>
     </>
   ) : (
     <>

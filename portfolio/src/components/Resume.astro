@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { resume } from '../lib/profile';
 import { PDF_FILENAME, PDF_PATH, PORTFOLIO, resumeSections, resumeText } from '../lib/resume';
 
@@ -10,11 +11,15 @@ const plainText = JSON.stringify(resumeText());
     <div>
       <h2 id="cv-name">{resume.name}</h2>
       <p class="cv-headline">{resume.headline.replaceAll(' · ', '\u00a0· ')}</p>
-      <p class="cv-contact"><a href="/">{PORTFOLIO}</a><br /><a href={resume.contact.href}>{resume.contact.label}</a></p>
+      <p class="cv-contact"><a href="/">{PORTFOLIO}</a><a href={resume.contact.href}>{resume.contact.label}</a></p>
     </div>
     <div class="cv-actions">
-      <a class="btn" href={PDF_PATH} download={PDF_FILENAME}>Download résumé (PDF)</a>
-      <button class="btn btn-quiet" type="button" data-copy-resume data-text={plainText} hidden>Copy as text</button>
+      <a class="btn" href={PDF_PATH} download={PDF_FILENAME} aria-label="PDF résumé download" title="Download résumé (PDF)">
+        <Icon name="download" size={17} /> PDF
+      </a>
+      <button class="btn btn-quiet" type="button" data-copy-resume data-text={plainText} hidden aria-label="Copy text of résumé">
+        <Icon name="copy" size={17} /> Copy text
+      </button>
     </div>
   </div>
   <p class="cv-status" role="status" data-copy-status></p>
@@ -30,7 +35,7 @@ const plainText = JSON.stringify(resumeText());
           </div>
           {entry.points.length > 0 && (
             <ul>
-              {entry.points.map((point) => <li>{point}</li>)}
+              {entry.points.map((point) => <li>{point.replace(/\b([A-Z][a-z]{2}) (\d{4})\b/g, '$1\u00a0$2')}</li>)}
             </ul>
           )}
         </div>

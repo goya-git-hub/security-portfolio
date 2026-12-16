@@ -1,6 +1,7 @@
 ---
 // Shared page frame: head, skip link, footer. Shared styles live in public/styles.css
 // and the only script in public/front-door.js; nothing is written inline.
+import GitHubMark from '../components/GitHubMark.astro';
 import { profile } from '../lib/profile';
 
 interface Props {
@@ -32,7 +33,9 @@ const { title, description, script = false } = Astro.props;
     <footer class="site-footer">
       <div class="shell footer-row">
         <p>{profile.name} · IT portfolio</p>
-        <p><a href={profile.contact.href}>GitHub <span aria-hidden="true">↗</span></a></p>
+        <a href={profile.contact.href} aria-label={profile.name + ' on GitHub'} title={profile.name + ' on GitHub'}>
+          <GitHubMark />
+        </a>
       </div>
     </footer>
   </body>

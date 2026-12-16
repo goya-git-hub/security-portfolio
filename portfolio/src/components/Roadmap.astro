@@ -15,8 +15,17 @@ const references = [...domains].map(domain => ({
 ---
 <section class="panel" id="roadmap" aria-labelledby="roadmap-title">
   <div class="panel-head">
-    <h2 id="roadmap-title">Learning roadmap</h2>
-    {totals.total > 0 && <p class="panel-note">{totals.done} of {totals.total} milestones complete</p>}
+    <h2 id="roadmap-title">Roadmap</h2>
+    {totals.total > 0 && (
+      <p class="panel-note milestone-total">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3">
+          <circle cx="16" cy="16" r="13" stroke="var(--line)" />
+          <circle cx="16" cy="16" r="13" pathLength={totals.total} stroke-dasharray={totals.done + ' ' + totals.total}
+            stroke="var(--ac)" transform="rotate(-90 16 16)" />
+        </svg>
+        <span><strong>{totals.done} / {totals.total}</strong> milestones<span class="visually-hidden"> complete</span></span>
+      </p>
+    )}
   </div>
   {p.current && (
     <section class="next-lab" aria-labelledby="next-lab-heading">
@@ -54,8 +63,7 @@ const references = [...domains].map(domain => ({
   )}
   {references.length > 0 && (
     <details class="fold">
-      <summary><h3>Study references</h3><span class="fold-aside">A+ &amp; Security+</span></summary>
-      <p class="small mute">I use these exam objectives to organise my studies.</p>
+      <summary><h3>Exam objectives</h3><span class="fold-aside">A+ &amp; Security+</span></summary>
       <dl class="reference-list">
         {references.map(r => (
           <div><dt>{r.domain}</dt><dd>{r.tools.join(', ')}</dd></div>
