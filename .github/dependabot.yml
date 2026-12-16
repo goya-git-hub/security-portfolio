@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /portfolio
+      - /site
+    schedule:
+      interval: daily
+    # Security updates run on alerts. Skip routine version bump PRs.
+    open-pull-requests-limit: 0
