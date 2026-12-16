@@ -33,14 +33,12 @@ export interface Evidence {
   ticket: {
     id: string;
     title: string;
-    summary: string;
     status: Status;
     fields: { label: string; text: string }[];
   };
   article: {
     id: string;
     title: string;
-    summary: string;
     steps: string[];
     relevance: string;
   };

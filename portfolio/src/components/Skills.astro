@@ -18,9 +18,9 @@ const anchors: Record<string, string> = {
   <div class="skills-head">
     <h2 id="skills-title">Skills</h2>
     <details class="levels" id="skill-levels">
-      <summary>How I rate my skills</summary>
+      <summary>Rating guide</summary>
       <div class="key-body">
-        <p class="small mute">I choose the lower level when unsure. Levels 4 and 5 require workplace experience.</p>
+        <p class="small mute">I round down when unsure. Levels 4 and 5 require workplace experience.</p>
         <dl class="levels-list">
           {levels.map(l => (
             <div class="levels-item">
@@ -44,7 +44,7 @@ const anchors: Record<string, string> = {
       ))}
     </details>
   )}
-  <p class="small mute practice-note">Wexmoor is a fictional company I use for lab practice. Its incidents are simulated.</p>
+  <p class="small mute practice-note">Wexmoor is fictional. Lab incidents are simulated.</p>
   {background.length > 0 && (
     <section class="background" aria-labelledby="background-title">
       <h3 id="background-title">{education.length ? 'Experience & education' : 'Experience & projects'}</h3>

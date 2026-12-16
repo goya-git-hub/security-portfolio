@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import HeroLab from './HeroLab.astro';
 import { profile, interests, education } from '../lib/profile';
 import { selectedWork } from '../lib/evidence';
@@ -12,14 +13,15 @@ import { studies } from '../data/studies';
       <p class="interests">{interests}</p>
       <p class="lead">{profile.intro}</p>
       {education.filter(e => e.credentials.length > 0).map(e => (
-        <a class="education-link" href={'#' + e.id}>{e.title} <span aria-hidden="true">→</span></a>
+        <a class="education-link" href={'#' + e.id}>
+          <Icon name="education" size={18} /> {e.title} <span aria-hidden="true">→</span>
+        </a>
       ))}
     </div>
     <HeroLab />
   </div>
   <div class="selection-head" id="selected-work">
     <h2>Selected work</h2>
-    <a href="#evidence">View evidence <span aria-hidden="true">→</span></a>
   </div>
   {selectedWork.map(w => (
     <a class="work project-link" href={'#' + w.id}>

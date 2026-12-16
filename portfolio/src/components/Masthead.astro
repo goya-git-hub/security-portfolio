@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { profile } from '../lib/profile';
 interface Props { detail?: boolean }
 const { detail = false } = Astro.props;
@@ -20,10 +21,8 @@ const tabs = [
         {tabs.map((t) => <a class="tab" id={`tab-${t.id}`} href={home + "#" + t.id}>{t.label}</a>)}
       </nav>
       <button type="button" class="theme" data-theme-toggle hidden aria-label="Dark mode">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
-          <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
-        </svg>
+        <Icon name="moon" size={21} />
+        <Icon name="sun" size={21} />
       </button>
     </div>
   </div>

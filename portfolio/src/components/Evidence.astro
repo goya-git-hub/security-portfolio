@@ -1,10 +1,10 @@
 ---
+import Icon from './Icon.astro';
 import { records } from '../lib/evidence';
 import { certifications, education } from '../lib/profile';
 import { faults, labData } from '../lib/lab';
 import { longDate } from '../lib/content';
-import { studies, studyLink } from '../data/studies';
-import Checklist from './Checklist.astro';
+import { studies } from '../data/studies';
 import LabNetwork from './LabNetwork.astro';
 import Pill from './Pill.astro';
 
@@ -15,7 +15,6 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
 <section class="panel" id="evidence" aria-labelledby="evidence-title">
   <div class="panel-head">
     <h2 id="evidence-title">Evidence</h2>
-    <a class="small" href="#skills">View skills <span aria-hidden="true">→</span></a>
   </div>
   <div class="record-list">
     {records.map(r => (
@@ -66,14 +65,20 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
   <div class="lab-evidence">
     <div class="panel-head">
       <h3>Wexmoor lab</h3>
-      <p class="panel-note">Lab updated <time datetime={labData.updated}>{longDate(labData.updated)}</time></p>
+      <p class="panel-note">Updated <time datetime={labData.updated}>{longDate(labData.updated)}</time></p>
     </div>
-    <p class="small mute">Wexmoor is fictional. Its staff, data and incidents are simulated.</p>
-    <div class="evidence-studies" id="studies-title">
+    <p class="small mute">Wexmoor is a fictional company with simulated incidents.</p>
+    <nav class="evidence-studies" id="studies-title" aria-label="Wexmoor case studies">
       {studies.map(study => (
-        <a class="outcome" href={study.href}>{study.title}<span aria-hidden="true">→</span></a>
+        <a href={study.href}>
+          <Icon name={study.slug} size={23} />
+          <span>{study.label}{study.slug === 'windows-troubleshooting' && (
+            <small> · {faults.done}/{faults.total} fixed</small>
+          )}</span>
+          <span aria-hidden="true">→</span>
+        </a>
       ))}
-    </div>
+    </nav>
     {labData.work.map(w => (
       <details class="fold" id={w.id}>
         <summary><h3>{w.title}</h3><span class="fold-aside"><Pill status={w.status} /></span></summary>
@@ -86,7 +91,6 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
     <details class="fold" id={ticket.id}>
       <summary>
         <h3>{ticket.title}</h3>
-        <span class="fold-sub">{ticket.summary}</span>
         <span class="fold-aside"><Pill status={ticket.status} /></span>
       </summary>
       <div class="fold-body">
@@ -104,27 +108,12 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
     <details class="fold" id={article.id}>
       <summary>
         <h3>{article.title}</h3>
-        <span class="fold-sub">{article.summary}</span>
       </summary>
       <div class="fold-body">
         <ol class="steps">
           {article.steps.map((s) => <li>{s}</li>)}
         </ol>
-        <p class="small"><strong>Security relevance.</strong> {article.relevance}</p>
-      </div>
-    </details>
-    <details class="fold">
-      <summary>
-        <h3>Windows fault exercises</h3>
-        <span class="fold-sub">{faults.done} of {faults.total} faults fixed</span>
-        <span class="fold-aside"><Pill status="simulated" /></span>
-      </summary>
-      <div class="fold-body cols">
-        <div>
-          <p class="small">I diagnosed four planted faults from their symptoms on Windows 11 Pro. Each repair has a ticket and a knowledge-base article.</p>
-          <a class="small" href={studyLink('windows-troubleshooting')}>Read the Windows evidence →</a>
-        </div>
-        <Checklist items={labData.faults} />
+        <p class="small">{article.relevance}</p>
       </div>
     </details>
     <LabNetwork />
