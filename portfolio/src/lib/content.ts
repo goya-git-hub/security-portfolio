@@ -17,6 +17,13 @@ function parts(iso: string): [number, number, number] {
   return [y, m, d];
 }
 
+/** Calendar month, without implying an exact day. */
+export function monthYear(iso: string): string {
+  if (!isDate(iso + '-01')) throw new Error('Expected a calendar month (YYYY-MM)');
+  const [year, month] = iso.split('-');
+  return MONTHS[Number(month) - 1] + ' ' + year;
+}
+
 /** "2026-12-11" → "Dec 11, 2026" */
 export function longDate(iso: string): string {
   const [y, m, d] = parts(iso);

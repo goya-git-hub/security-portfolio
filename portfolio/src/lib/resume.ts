@@ -20,7 +20,7 @@ const sections: ResumeSection[] = [
     items: resumeSkills.map(({ level, tools }) => ({ label: level.name, tools: tools.join(', ') })),
   },
   { heading: 'Projects', kind: 'entries', items: resume.projects },
-  { heading: 'Education', kind: 'paragraphs', items: resume.education },
+  { heading: 'Education', kind: 'entries', items: resume.education },
   { heading: 'Certifications', kind: 'paragraphs', items: resume.certifications },
 ];
 

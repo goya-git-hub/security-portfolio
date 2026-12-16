@@ -47,7 +47,7 @@ const anchors: Record<string, string> = {
   <p class="small mute practice-note">Wexmoor is a fictional company I use for lab practice. Its incidents are simulated.</p>
   {background.length > 0 && (
     <section class="background" aria-labelledby="background-title">
-      <h3 id="background-title">{education.length ? 'Experience & coursework' : 'Experience & projects'}</h3>
+      <h3 id="background-title">{education.length ? 'Experience & education' : 'Experience & projects'}</h3>
       <div class="background-list">
         {background.map(b => (
           <a href={'#' + b.id}>

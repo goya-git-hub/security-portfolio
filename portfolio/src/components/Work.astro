@@ -1,6 +1,6 @@
 ---
 import HeroLab from './HeroLab.astro';
-import { profile, interests } from '../lib/profile';
+import { profile, interests, education } from '../lib/profile';
 import { selectedWork } from '../lib/evidence';
 import { studies } from '../data/studies';
 ---
@@ -11,6 +11,9 @@ import { studies } from '../data/studies';
       <h1 id="overview-title">{profile.name}<span aria-hidden="true">.</span></h1>
       <p class="interests">{interests}</p>
       <p class="lead">{profile.intro}</p>
+      {education.filter(e => e.credentials.length > 0).map(e => (
+        <a class="education-link" href={'#' + e.id}>{e.title} <span aria-hidden="true">→</span></a>
+      ))}
     </div>
     <HeroLab />
   </div>

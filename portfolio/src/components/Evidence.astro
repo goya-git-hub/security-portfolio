@@ -32,6 +32,20 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         <summary><h3>{e.title}</h3><span class="fold-aside">Education</span></summary>
         <div class="fold-body">
           {e.institution && <h4>{e.institution}</h4>}
+          {e.credentials.length > 0 && (
+            <ul class="credentials">
+              {e.credentials.map(c => (
+                <li>
+                  <div>
+                    <strong>{c.program}</strong>
+                    <div class="small">{c.type}{c.honour && <span> · {c.honour}</span>}</div>
+                  </div>
+                  <time datetime={c.awarded}>{c.date}</time>
+                </li>
+              ))}
+            </ul>
+          )}
+          {e.credentials.length > 0 && e.subjects.length > 0 && <h4>Selected coursework</h4>}
           {e.subjects.length > 0 && <p>{e.summary}</p>}
           {e.courses.map(course => (
             <p><strong>{[course.code, course.title].filter(Boolean).join(' · ')}</strong> {course.outcome}</p>
