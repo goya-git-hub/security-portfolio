@@ -46,12 +46,31 @@
   "education": [
     {
       "id": "computing",
-      "title": "Computing coursework",
+      "title": "BCIT computing credentials",
+      "institution": "British Columbia Institute of Technology (BCIT)",
+      "credentials": [
+        {
+          "program": "Computer Systems",
+          "type": "Certificate",
+          "awarded": "2024-07"
+        },
+        {
+          "program": "Applied Software Development",
+          "type": "Associate Certificate",
+          "awarded": "2023-12"
+        },
+        {
+          "program": "Applied Computer Information Systems",
+          "type": "Associate Certificate",
+          "awarded": "2022-06",
+          "honour": "With Distinction"
+        }
+      ],
       "subjects": [
-        "Programming",
         "Linux",
-        "networking",
-        "security",
+        "Microsoft server administration",
+        "data communications",
+        "IT security",
         "SQL"
       ],
       "courses": [],
@@ -60,7 +79,7 @@
   ],
   "certifications": [],
   "resume": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "summary": "I’m moving from technical review into IT support and networking. I’ve published Windows utilities and practised troubleshooting on Windows and Linux.",
     "skills": [
       "directory",

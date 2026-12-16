@@ -1,7 +1,7 @@
 // Public, reviewed records only. Coursework and awards do not assign proficiency.
 import data from '../data/profile.json';
 import ratings from '../data/skills.json';
-import { ALLOWED_HREF, isDate, listJoin, longDate } from './content';
+import { ALLOWED_HREF, isDate, listJoin, longDate, monthYear } from './content';
 
 export interface ResumeEntry {
   title: string;
@@ -23,6 +23,7 @@ interface Education {
   id: string;
   title: string;
   institution?: string;
+  credentials?: { program: string; type: string; awarded: string; honour?: string }[];
   subjects: string[];
   courses: { code?: string; title: string; outcome?: string }[];
   resume?: boolean;
@@ -98,22 +99,28 @@ export const skillGroups = [...new Set(others.map(s => s.area))].map(area => ({
   area, skills: others.filter(s => s.area === area),
 }));
 
-// An institution or a course can be omitted without suggesting a degree.
+// Cloudflare can initialise this module at Unix time zero during prerendering.
+// Use the reviewed résumé date when there is no running clock.
+const now = Date.now();
+const asOf = now === 0 ? profile.resume.updated : new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(now);
+
+// Group academic credentials by institution. Subjects can also stand alone.
 export const education = profile.education.map(e => {
   const subjects = listJoin(e.subjects);
-  return {
-    ...e,
-    summary: subjects ? subjects + '.' : e.institution ?? e.title,
-    line: [e.title, e.institution, subjects].filter(Boolean).join(' · '),
-  };
+  const credentials = (e.credentials ?? []).map(c => {
+    if (!c.type.trim() || !c.program.trim() || c.awarded > asOf.slice(0, 7)) {
+      throw new Error('Check academic credential for ' + e.id);
+    }
+    return { ...c, date: monthYear(c.awarded) };
+  });
+  return { ...e, credentials, summary: subjects ? subjects + '.' : e.institution ?? e.title };
 });
 
 // Show the award dates even between builds. Omit expired awards from the current résumé.
-const today = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit',
-}).format(new Date());
 export const certifications = profile.certifications.map(c => {
-  if (!c.issuer.trim() || !isDate(c.awarded) || c.awarded > today ||
+  if (!c.issuer.trim() || !isDate(c.awarded) || c.awarded > asOf ||
     (c.expires && (!isDate(c.expires) || c.expires < c.awarded))) {
     throw new Error('Check credential issuer and award dates for ' + c.id);
   }
@@ -136,6 +143,17 @@ export const resume = {
   summary: profile.resume.summary,
   experience: profile.experience.flatMap(e => e.resume ?? []),
   projects: [...profile.projects.flatMap(e => e.resume ?? []), ...(profile.resume.labProject ? [profile.resume.labProject] : [])],
-  education: education.filter(e => e.resume).map(e => e.line),
-  certifications: certifications.filter(c => c.resume && (!c.expires || c.expires >= today)).map(c => c.line),
+  education: education.filter(e => e.resume).map(e => {
+    if (!e.credentials.length) {
+      return {
+        title: [e.title, e.institution].filter(Boolean).join(' · '),
+        points: e.subjects.length ? [e.summary] : [],
+      };
+    }
+    return {
+      title: e.institution || e.title,
+      points: e.credentials.map(c => [c.type + ' in ' + c.program, c.date, c.honour].filter(Boolean).join(' · ')),
+    };
+  }),
+  certifications: certifications.filter(c => c.resume && (!c.expires || c.expires >= asOf)).map(c => c.line),
 };
