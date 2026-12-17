@@ -1,0 +1,162 @@
+---
+interface Props {
+  name: 'crate' | 'depot' | 'bus' | 'truck' | 'van';
+}
+const { name } = Astro.props;
+---
+
+<svg class="wm-lineart" viewBox="0 0 164 94" aria-hidden="true">
+  {
+    name === 'crate' && (
+      <g>
+        <path d="m4 78 81 13 66-19-92-12Z" fill="var(--wm-metal)" stroke="none" />
+        <g stroke-width="1.35">
+          <path d="m16 63 54-14 69 13-51 18Z" fill="var(--wm-metal)" />
+          <>
+            <path d="M16 63v11l72 15v-12Z" />
+            <path d="m88 77 51-15v11L88 89Z" fill="var(--wm-metal)" />
+          </>
+          <path
+            d="m22 68 22 4v4l-22-4zm33 6 25 5v5l-25-5zm38 5 14-4v4l-14 4zm23-7 17-5v4l-17 5z"
+            fill="var(--wm-deep)"
+          />
+          <path d="m16 66 72 14 51-15m-51 12v11" />
+        </g>
+        <path d="M24 17 71 6l60 10-44 13Z" />
+        <path d="M24 17v45l63 13V29Z" />
+        <path d="m87 29 44-13v45L87 75Z" fill="var(--wm-metal)" />
+        <path d="m46 12 11-3 61 11v14l-10 3V23Z" fill="var(--wm-yellow)" stroke-width="1.05" />
+        <path d="m56 23 44-12" fill="none" stroke-width="1.2" />
+        <path d="m33 38 25 5v17l-25-5Z" />
+        <path
+          d="m37 43 13 2.6m-13 .4 7 1.5m3 .5 6 1m-16 1v3m4-2v3m2-2v3m5-2v3m2-3v3m4-2v3M95 58v8m5-9v7m-3-6v7m8-9v7m3-9v8m4-8v7m-10-4v7M68 63v-9m-3 2 3-3 3 4m5 7v-9m-3 2 3-3 3 4"
+          fill="none"
+          stroke-width="1.3"
+        />
+      </g>
+    )
+  }
+  {
+    name === 'depot' && (
+      <g>
+        <path d="m3 76 74 13 87-7-83-27Z" fill="var(--wm-metal)" stroke="none" />
+        <path d="M11 36 44 11l57 6 47 20v39L73 87 11 76Z" />
+        <path d="M11 36 44 11l57 6-28 26Z" fill="var(--wm-metal)" />
+        <path d="M10 36v40l63 11V43Z" fill="var(--wm-metal)" />
+        <path d="m69 42 32-28 51 22v4l-51-21-28 26Z" fill="var(--wm-yellow)" />
+        <path d="M8 37v-4l65 8v5Z" fill="var(--wm-yellow)" />
+        <path
+          d="m22 34 26-20m-15 21 24-20m-12 21 24-20M56 38l23-21m-10 22 20-21m-73 22v33m5-32v33m6-33v34m6-33v34m6-33v34m6-33v34m6-33v34m6-33v35m6-35v36m5-35v36"
+          stroke-width="1"
+          stroke="var(--wm-rail)"
+          fill="none"
+        />
+        <path d="m10 70 63 10 75-9v5L73 87 10 76Z" fill="var(--wm-deep)" />
+        <path d="m81 48 18-1v36l-18 3Zm23-2 17-1v35l-17 2Zm22-2 16-1v34l-16 2Z" fill="var(--wm-metal)" />
+        <path
+          d="m82 54 16-1m-16 6 16-1m-16 6 16-1m-16 6 16-2m-16 7 16-2m7-20 15-1m-15 6 15-1m-15 6 15-1m-15 6 15-2m-15 7 15-2m7-20 14-1m-14 6 14-1m-14 6 14-1m-14 6 14-1m-14 6 14-2"
+          stroke-width="1"
+          stroke="var(--wm-faint)"
+        />
+        <path d="m82 72 16-1v12l-16 2Zm23-6 15-1v15l-15 2Z" fill="var(--wm-deep)" />
+        <path
+          d="M80 76h3v11h-3Zm18-3h3v11h-3Zm22-2h3v10h-3Zm21-4h3v11h-3Z"
+          fill="var(--wm-yellow)"
+          stroke-width="1.1"
+        />
+        <path d="m96 34 20-1v6l-20 1Z" fill="var(--wm-deep)" />
+      </g>
+    )
+  }
+  {
+    name === 'bus' && (
+      <g>
+        <path d="m2 68 91 19 69-6L83 64Z" fill="var(--wm-metal)" stroke="none" />
+        <path d="M10 25 42 15l107 11-36 10Z" fill="var(--wm-bright)" />
+        <path d="M9 25q-3 2-3 6v32q0 4 5 4l99 16V39q0-4-5-5Z" />
+        <path d="m110 34 38-8q4 0 5 6l4 39q0 4-4 5l-43 7Z" fill="var(--wm-metal)" />
+        <path d="m23 21 16-7 63 6-18 8Z" fill="var(--wm-metal)" />
+        <path d="m23 21 61 7v4l-61-6Zm61 7 18-8v4l-18 8Z" />
+        <path d="M30 24l47 5M47 17l-6 3m12-2-6 3m12-2-6 3m12-2-6 3m11-2-5 3" stroke-width="1" />
+        <path d="m10 31 95 10v21L10 50Z" fill="var(--wm-deep)" />
+        <path d="M114 38l35-7 3.4 29-38.4 7Z" fill="var(--wm-deep)" />
+        <path d="m116 44 34-6m-32 2 16-3" stroke="var(--wm-bright)" stroke-width="1.35" />
+        <path
+          d="M21 33v18m17-17v20m16-18v20m16-18v20m16-18v20"
+          stroke="var(--wm-bright)"
+          stroke-width="1.5"
+        />
+        <path d="M7 53l103 14 45-8v7l-45 8L7 59Z" fill="var(--wm-yellow)" stroke-width="1.1" />
+        <path d="m22 33 14 1v35l-14-2Zm64 6 15 2v36l-15-2Z" fill="var(--wm-deep)" />
+        <path d="M29 35v32m64-25v31" stroke="var(--wm-bright)" stroke-width="1.1" />
+        <path d="m7 62 102 16 47-8v5l-47 9L7 67Z" fill="var(--wm-deep)" stroke-width="1" />
+        <path d="m114 71 7-1v3l-7 1Zm34-6 6-1v3l-6 1Z" fill="var(--wm-bright)" />
+        <path
+          d="M16 58q-9 0-9 10t9 10l4-1q6-1 6-11t-10-8ZM75 66q-9 0-9 10t9 10l5-1q6-1 6-11t-11-8Z"
+          fill="var(--wm-deep)"
+        />
+        <>
+          <ellipse cx="14" cy="68" rx="6.8" ry="9" fill="var(--wm-ink)" />
+          <ellipse cx="73" cy="76" rx="7.2" ry="9.5" fill="var(--wm-ink)" />
+        </>
+        <>
+          <ellipse cx="14" cy="68" rx="3.7" ry="5.2" />
+          <ellipse cx="73" cy="76" rx="4" ry="5.6" />
+        </>
+        <path d="M155 36h5v10h-2M110 42h-6v10h2" fill="none" />
+      </g>
+    )
+  }
+  {
+    name === 'truck' && (
+      <g>
+        <path d="m5 74 84 12 74-4-53-14Z" fill="var(--wm-metal)" stroke="none" />
+        <path d="M12 16 45 8l84 9-32 11Zm0 0 85 12v44L12 60Z" />
+        <path d="m97 28 32-11v42L97 72Z" fill="var(--wm-metal)" />
+        <path d="M13 46 96 58v7L13 53Z" fill="var(--wm-yellow)" />
+        <path d="M24 30v9m4-9v10m4-9v9m6-8v9m3-9v10m5-9v9M15 63l93 13" stroke-width="2.2" />
+        <>
+          <path d="M100 72V41l29-9 12 16 4 28-10 4Z" />
+          <path d="m100 41 30-9 13 1 11 18-29 8-12-16Z" fill="var(--wm-metal)" />
+        </>
+        <path d="M125 59 154 51l4 6v16l-27 8Z" fill="var(--wm-metal)" />
+        <path d="m116 43 24-6 10 13-24 6Zm-12 2 8 1 8 11-16-2Z" fill="var(--wm-deep)" />
+        <path d="m137 62 16-5m-16 9 16-5m-16 9 16-5m-16 9 16-5" />
+        <path d="m101 59 24 4v6l-24-4Z" fill="var(--wm-yellow)" />
+        <g fill="var(--wm-ink)">
+          <>
+            <ellipse cx="28" cy="68" rx="9" ry="10" />
+            <ellipse cx="49" cy="71" rx="9" ry="10" />
+            <ellipse cx="114" cy="78" rx="9" ry="10" />
+          </>
+        </g>
+        <>
+          <ellipse cx="27" cy="68" rx="4" ry="5" />
+          <ellipse cx="48" cy="71" rx="4" ry="5" />
+          <ellipse cx="113" cy="78" rx="4" ry="5" />
+        </>
+      </g>
+    )
+  }
+  {
+    name === 'van' && (
+      <g>
+        <path d="m4 70 86 16 73-5-50-15Z" fill="var(--wm-metal)" stroke="none" />
+        <path d="M10 31q0-9 8-9l38-9 58 8q9 1 13 6l16 22 13 5v21l-38 8L10 67Z" />
+        <path d="m80 30 36-9q7 0 11 6l16 22 13 5v21l-38 8-1-21-16-7Z" fill="var(--wm-metal)" />
+        <path d="m14 23 68 7 17 23 19 7 36-6" fill="none" />
+        <path d="m85 33 38-7 15 22-37 6Zm-19 1 11 1 15 17-26-4Z" fill="var(--wm-deep)" />
+        <path d="m10 46 88 12v8L10 54Z" fill="var(--wm-yellow)" />
+        <path d="m100 53 1 24M61 29v44m63-7 26-6m-26 10 26-6m-26 10 26-6m-85-15h6" />
+        <>
+          <ellipse cx="30" cy="69" rx="10" ry="11" fill="var(--wm-ink)" />
+          <ellipse cx="94" cy="78" rx="10" ry="11" fill="var(--wm-ink)" />
+        </>
+        <>
+          <ellipse cx="29" cy="69" rx="5" ry="6" />
+          <ellipse cx="93" cy="78" rx="5" ry="6" />
+        </>
+      </g>
+    )
+  }
+</svg>

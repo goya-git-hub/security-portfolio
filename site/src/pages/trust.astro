@@ -2,93 +2,91 @@
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const project = 'https://github.com/goya-git-hub/security-portfolio';
 const controls = [
   {
-    name: 'Changes are reviewed before release',
-    meaning: 'Every change goes through a pull request. Nobody, including the owner, can push straight to the live branch.',
-    state: 'In place',
+    name: 'Review before release',
+    text: 'Changes to the main branch require a pull request. The repository history shows each merge.',
+    inPlace: true,
+    link: { href: project + '/pulls?q=is%3Apr+is%3Amerged', label: 'View merged changes' },
   },
   {
-    name: 'Secrets stay out of the code',
-    meaning: 'Every commit is scanned for keys and passwords before it is saved.',
-    state: 'In place',
+    name: 'Secret scanning',
+    text: 'A Git hook runs Gitleaks on staged changes before each local commit. The results stay private.',
+    inPlace: true,
+    link: { href: project + '/blob/main/.githooks/pre-commit', label: 'Inspect the pre-commit check' },
   },
   {
-    name: 'Third-party code is checked before use',
-    meaning: 'Every package version is pinned by a lockfile, and new versions are reviewed before they are used.',
-    state: 'Planned',
+    name: 'Third-party code review',
+    text: 'Automated dependency checks cover both websites. The full review of third-party code before use is still planned.',
+    link: {
+      href: project + '/actions/workflows/dependency-checks.yml',
+      label: 'View dependency checks',
+    },
   },
-  { name: 'Encrypted connections', meaning: 'Every page is served over HTTPS only.', state: 'Planned' },
+  {
+    name: 'Encrypted connections',
+    text: 'Verify that every route enforces HTTPS and redirects unencrypted requests.',
+  },
   {
     name: 'Request logging',
-    meaning: 'Requests to this site, including pages that do not exist, are recorded and reviewed.',
-    state: 'Planned',
+    text: 'The Worker handles missing pages separately. Verification of event collection and review is still pending.',
   },
   {
     name: 'Security headers',
-    meaning: 'A content security policy and related headers limit what the browser will load.',
-    state: 'Planned',
+    text: 'Limit what browsers can load with a content security policy and related headers.',
   },
-  { name: 'Rate limiting', meaning: 'Abusive bursts of traffic are slowed or blocked at the edge.', state: 'Planned' },
-  {
-    name: 'Vulnerability reporting',
-    meaning: 'A published security.txt file says where to report a problem.',
-    state: 'Planned',
-  },
+  { name: 'Rate limiting', text: 'Slow down or block abusive bursts of traffic at the edge.' },
+  { name: 'Vulnerability reporting', text: 'Publish reporting instructions in a security.txt file.' },
 ];
 ---
+
 <BaseLayout
   title="Trust Center"
-  description="The real security state of the Wexmoor website: each control and whether it is in place or planned."
+  description="Check the security controls on Wexmoor’s public website and see what is planned."
 >
-  <section class="section page-head" aria-labelledby="page-title">
-    <h1 id="page-title">Trust Center</h1>
-    <p class="lede">The real security state of this website. A control is marked In place only when it works and has been tested. Everything else is Planned.</p>
+  <div class="wm-page-top wm-pad">
+    <p class="wm-eyebrow">Website security</p>
+    <h1>Trust Center<span class="wm-stop" aria-hidden="true"></span></h1>
+    <p class="wm-intro">
+      Wexmoor is fictional. These controls describe the public website. A control is marked in place once it
+      has been tested.
+    </p>
+  </div>
+  <section class="wm-panel wm-pad wm-trust" aria-labelledby="controls">
+    <h2 id="controls" class="wm-small">Published control status</h2>
+    {
+      controls.map((control) => {
+        const { link, inPlace } = control;
+        return (
+          <details>
+            <summary>
+              {control.name}
+              <span class:list={[{ 'wm-done': inPlace }]}>{inPlace ? 'In place' : 'Planned'}</span>
+            </summary>
+            <p class="wm-blurb">
+              {control.text}
+              {link && (
+                <>
+                  {' '}
+                  <a href={link.href}>{link.label}</a>
+                </>
+              )}
+            </p>
+          </details>
+        );
+      })
+    }
   </section>
-
-  <section class="section" aria-labelledby="controls-title">
-    <div class="section-head">
-      <h2 id="controls-title">Controls</h2>
-    </div>
-    <div class="table-block">
-      <table class="data-table controls" aria-labelledby="controls-title">
-        <thead>
-          <tr>
-            <th scope="col">Control</th>
-            <th scope="col">What it means</th>
-            <th scope="col" class="col-state">State</th>
-          </tr>
-        </thead>
-        <tbody>
-          {controls.map((control) => (
-            <tr>
-              <th scope="row">{control.name}</th>
-              <td class="col-meaning">{control.meaning}</td>
-              <td class="col-state">
-                <span class={control.state === 'In place' ? 'tag tag-live' : 'tag tag-plan'}>{control.state}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section split" aria-labelledby="holds-title">
-    <div class="section-head">
-      <h2 id="holds-title">What this website holds</h2>
-    </div>
-    <div class="prose">
-      <p class="prose-lead">No accounts, no forms, and no customer data. It serves pre-built pages only, which keeps the parts that could be attacked to a minimum.</p>
-    </div>
-  </section>
-
-  <section class="section split" aria-labelledby="report-title">
-    <div class="section-head">
-      <h2 id="report-title">Reporting a problem</h2>
-    </div>
-    <div class="prose">
-      <p class="prose-lead">A security.txt file is planned. Until then, open an issue on <a href="https://github.com/goya-git-hub/security-portfolio">the project's public repository</a>.</p>
-    </div>
+  <section class="wm-page-top wm-pad" aria-labelledby="data">
+    <h2 id="data">What the site holds</h2>
+    <p class="wm-blurb">
+      The site serves pre-built pages with synthetic examples. It has no user accounts, data submissions or
+      customer records.
+    </p>
+    <p class="wm-blurb">
+      For general website issues, use the <a href={project + '/issues'}>public issue tracker</a>. Keep
+      sensitive details private.
+    </p>
   </section>
 </BaseLayout>

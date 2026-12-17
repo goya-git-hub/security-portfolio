@@ -1,106 +1,132 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Illustration from '../components/Illustration.astro';
 
-const inputs = [
-  { term: 'Vehicle telematics', text: "Trips, fault codes, and odometer readings from each vehicle's onboard unit." },
-  { term: 'Part shipments', text: 'Lot numbers, suppliers, and received dates from your parts and receiving systems.' },
-  { term: 'Carrier tracking', text: 'Pickup and delivery events from your carriers, matched to each shipment.' },
-  { term: 'Supplier files', text: 'Lead times and order confirmations, sent by secure file transfer.' },
-];
+const records = [
+  {
+    name: 'Bus 4127',
+    reading: 'Fault P0217',
+    action: 'Inspect',
+    image: 'bus',
+    title: 'Inspect bus 4127',
+    text: 'Fault code P0217 appeared on three trips in the last 24 hours.',
+  },
+  {
+    name: 'Lot BK-0918',
+    reading: 'Fernlake',
+    action: 'Hold',
+    image: 'crate',
+    title: 'Hold lot BK-0918',
+    text: 'The receiving team has placed all 1,200 parts from Fernlake on hold.',
+  },
+  {
+    name: 'Truck 218',
+    reading: '84,220 km',
+    action: 'On plan',
+    image: 'truck',
+    title: 'Truck 218 is on plan',
+    text: 'The odometer reads 84,220 km after 41 recorded trips.',
+  },
+  {
+    name: 'Lot WH-2231',
+    reading: 'Received Oct 6',
+    action: 'Inspect',
+    image: 'crate',
+    title: 'Inspect lot WH-2231',
+    text: 'The depot received 480 parts on October 6. The lot is awaiting inspection.',
+  },
+  {
+    name: 'Van 0563',
+    reading: '62,310 km',
+    action: 'On plan',
+    image: 'van',
+    title: 'Van 0563 is on plan',
+    text: 'The odometer reads 62,310 km after 12 recorded trips.',
+  },
+] as const;
 
-const outputs = [
-  {
-    term: 'A morning check list',
-    text: 'The handful of vehicles and part lots worth checking today, each with the reason it was flagged.',
-  },
-  {
-    term: 'Part histories',
-    text: 'For every lot, the supplier, the received date, and each vehicle it went into, ready for a recall or a supplier review.',
-  },
-  {
-    term: 'Lane reports',
-    text: 'On-time rates and delays for every carrier and route, ready for the next contract review.',
-  },
-];
-
-const specs = [
-  { name: 'Data refresh', value: 'Every night, from every connected source.' },
-  { name: 'History', value: 'Three years of trips, fault codes, and shipments.' },
-  { name: 'Level of detail', value: 'Every vehicle, every trip, and every part lot.' },
-  { name: 'Exports', value: 'CSV and Parquet files, or a shared dataset for your own analysts.' },
-  {
-    name: 'Customer workspaces',
-    value: 'Invite-only sign-in for your team, with separate roles for administrators and users.',
-    tag: 'In development',
-  },
+const features = [
+  [
+    'Vehicle history',
+    'Review trips, fault codes and odometer readings for each vehicle over the past three years.',
+  ],
+  [
+    'Parts and deliveries',
+    'Trace a lot from supplier to vehicle. Compare pickup and delivery times across carriers and routes.',
+  ],
+  [
+    'Data quality',
+    'Wexmoor checks supplier files, carrier events and vehicle readings overnight. Rows that fail validation are set aside for review.',
+  ],
+  ['For analysts', 'Export CSV or Parquet files, or work from a shared dataset.'],
+  [
+    'Customer workspaces',
+    'Planned for invited teams, with separate roles for administrators and users. The examples above use synthetic data.',
+  ],
 ];
 ---
+
 <BaseLayout
   title="Product"
-  description="Wexmoor connects vehicle telematics, part shipments, carrier tracking, and supplier files, then shows teams which vehicles and parts need attention next."
+  description="See how Wexmoor checks vehicle readings, supplier shipments and carrier events. Explore a sample day at Depot 04."
 >
-  <section class="section page-head" aria-labelledby="page-title">
-    <h1 id="page-title">One place for the data that keeps vehicles moving</h1>
-    <p class="lede">Wexmoor connects what your vehicles report, what your suppliers ship, and what you receive, then shows your teams which vehicles and parts need attention next.</p>
-  </section>
-
-  <section class="section" aria-labelledby="connect-title">
-    <div class="section-head">
-      <h2 id="connect-title">What you connect</h2>
+  <div class="wm-page-top wm-pad">
+    <p class="wm-eyebrow">Product</p>
+    <h1>What needs attention?</h1>
+    <p class="wm-intro">
+      Wexmoor checks vehicle readings and shipment files overnight. Start the day with a short list of
+      vehicles and lots to inspect.
+    </p>
+  </div>
+  <section class="wm-panel wm-pad" aria-labelledby="records">
+    <div class="wm-sectionhead">
+      <h2 id="records">Tuesday’s checks</h2>
+      <p class="wm-small">Depot 04 &nbsp; / &nbsp; Sample data</p>
     </div>
-    <dl class="def-list">
-      {inputs.map((item) => (
-        <div>
-          <dt>{item.term}</dt>
-          <dd>{item.text}</dd>
-        </div>
-      ))}
-    </dl>
+    <fieldset class="wm-checks">
+      <legend class="sr-only">Select a vehicle or shipment to see its record</legend>
+      {
+        records.map((r, i) => (
+          <div class="wm-record">
+            <input
+              type="radio"
+              name="record"
+              id={'record-' + i}
+              aria-controls={'report-' + i}
+              class="sr-only"
+              checked={i === 0}
+            />
+            <label for={'record-' + i} class="wm-check">
+              <>
+                <strong>{r.name}</strong>
+                <span>{r.reading}</span>
+                <small>{r.action}</small>
+              </>
+            </label>
+            <section class="wm-inspection" id={'report-' + i} aria-labelledby={'reading-' + i}>
+              <Illustration name={r.image} />
+              <h3 id={'reading-' + i}>{r.title}</h3>
+              <p>{r.text}</p>
+            </section>
+          </div>
+        ))
+      }
+    </fieldset>
   </section>
-
-  <section class="section" aria-labelledby="get-title">
-    <div class="section-head">
-      <h2 id="get-title">What your teams get</h2>
-    </div>
-    <dl class="def-list">
-      {outputs.map((item) => (
-        <div>
-          <dt>{item.term}</dt>
-          <dd>{item.text}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section class="section" aria-labelledby="glance-title">
-    <div class="section-head">
-      <h2 id="glance-title">At a glance</h2>
-    </div>
-    <div class="table-block">
-      <table class="data-table spec" aria-labelledby="glance-title">
-        <tbody>
-          {specs.map((spec) => (
-            <tr>
-              <th scope="row">{spec.name}</th>
-              <td>
-                {spec.value}
-                {spec.tag && <span class="tag tag-plan">{spec.tag}</span>}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="band-title">
-    <div class="wrap band-inner">
-      <div class="band-copy">
-        <h2 id="band-title">Your data, handled in the open</h2>
-        <p>How this website is protected, control by control, with each one's real state.</p>
-      </div>
-      <a class="button button-label" href="/trust/">Read the Trust Center</a>
+  <section class="wm-page-top wm-pad" aria-labelledby="behind">
+    <h2 id="behind">Behind the checks</h2>
+    <div class="wm-rows">
+      {
+        features.map(([name, text]) => (
+          <div class="wm-row">
+            <>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </>
+          </div>
+        ))
+      }
     </div>
   </section>
 </BaseLayout>

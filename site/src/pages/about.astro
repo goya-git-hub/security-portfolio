@@ -1,53 +1,58 @@
 ---
 export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Illustration from '../components/Illustration.astro';
+import SiteLink from '../components/SiteLink.astro';
+import Arrow from '../components/Arrow.astro';
 
 const teams = [
-  { name: 'Platform engineering', text: 'Runs the systems the product is built on.' },
-  { name: 'Data engineering', text: 'Builds the nightly pipelines and the checks on every file.' },
-  { name: 'Solutions', text: "Connects each new customer's systems to Wexmoor." },
-  { name: 'Customer success', text: 'Helps fleet and supply teams act on what the data shows.' },
-  { name: 'Sales', text: 'Works with parts suppliers, fleets, and freight carriers across Canada.' },
-  { name: 'Finance and operations', text: 'Keeps the company running and paid.' },
-  { name: 'People operations', text: 'Hires, onboards, and looks after the team.' },
-  { name: 'Product and design', text: 'Decides what to build next, and how it should feel.' },
+  ['Platform engineering', 'Runs the infrastructure behind Wexmoor.'],
+  ['Data engineering', 'Builds the overnight imports and file checks.'],
+  ['Solutions', 'Connects customer systems to the platform.'],
+  ['Customer success', 'Helps teams use their reports in the depot.'],
+  ['Sales', 'Works with Canadian suppliers, fleets and carriers.'],
+  ['Finance and operations', 'Manages budgets and day-to-day operations.'],
+  ['People operations', 'Handles hiring, onboarding and payroll.'],
+  ['Product and design', 'Plans new features with the teams who use them.'],
 ];
 ---
+
 <BaseLayout
   title="About"
-  description="Wexmoor is a 40-person company in Canada, led by two founders, building an operations data platform for fleets and parts supply chains."
+  description="Meet the team behind Wexmoor, a fictional Canadian operations data platform for fleets and parts suppliers."
 >
-  <section class="section page-head" aria-labelledby="page-title">
-    <h1 id="page-title">A small team for a heavy problem</h1>
-    <p class="lede">Wexmoor is a 40-person company in Canada, led by two founders. We build an operations data platform for fleets and the parts supply chains that keep them running.</p>
-  </section>
-
-  <section class="section" aria-labelledby="teams-title">
-    <div class="section-head">
-      <h2 id="teams-title">How we are organised</h2>
+  <div class="wm-page-top wm-pad wm-about">
+    <div>
+      <p class="wm-eyebrow">About Wexmoor</p>
+      <h1>Built for the depot<span class="wm-stop" aria-hidden="true"></span></h1>
+      <p class="wm-intro">
+        We’re a team of 40 in Canada, led by two founders. We build tools for the people who supply parts,
+        run fleets and keep freight moving.
+      </p>
     </div>
-    <ul class="team">
-      {teams.map((team) => (
-        <li>
-          <h3>{team.name}</h3>
-          <p>{team.text}</p>
-        </li>
-      ))}
+    <Illustration name="depot" />
+  </div>
+  <section class="wm-panel wm-pad" aria-labelledby="teams">
+    <h2 id="teams">Inside the company</h2>
+    <ul class="wm-teams">
+      {
+        teams.map(([name, text]) => (
+          <li>
+            <>
+              <h3>{name}</h3>
+              <p class="wm-blurb">{text}</p>
+            </>
+          </li>
+        ))
+      }
     </ul>
   </section>
-
-  <section class="section split" aria-labelledby="work-title">
-    <div class="section-head">
-      <h2 id="work-title">Who we work with</h2>
-    </div>
-    <div class="prose">
-      <p class="prose-lead">Our customers are car-parts suppliers, transit and city fleets, and freight carriers. We chose them because vehicle, part, and shipment data is easy to invent honestly, and their supply chains raise tracing, privacy, and supplier-risk questions.</p>
-    </div>
-  </section>
-
-  <section class="section section-notice" aria-label="About this company">
-    <aside class="notice">
-      <p><strong>Wexmoor is fictional.</strong> Its staff, customers, and data are invented, so that a security analyst can practise protecting a realistic business in the open. The IT support and security role is played by Goya.</p>
-    </aside>
+  <section class="wm-page-top wm-pad" aria-labelledby="lab">
+    <h2 id="lab">About the lab</h2>
+    <p class="wm-blurb">
+      Goya created Wexmoor as a fictional workplace for IT support and security practice. The staff,
+      customers and records are invented.
+    </p>
+    <SiteLink href="/trust/" class="wm-action">View Trust Center <Arrow /></SiteLink>
   </section>
 </BaseLayout>

@@ -1,0 +1,52 @@
+<figure class="wm-art" aria-label="Wheel hub with a yellow bearing seal">
+  <div class="wm-grid"></div>
+  <div class="wm-shadow"></div>
+  <svg class="wm-labels wm-leader" viewBox="0 0 1270 838" aria-hidden="true">
+    <path d="M12 689 1265 152" stroke-width="1" stroke-dasharray="6 6" opacity=".68"></path>
+    <path
+      d="M80 277h26m-13-13v26M1126 553h26m-13-13v26M787 729h26m-13-13v26M636 77h26m-13-13v26"
+      stroke-width="1"
+      opacity=".52"></path>
+  </svg>
+  {
+    ['housing', 'bearing', 'seal', 'flange'].map((part) => (
+      <img
+        alt=""
+        draggable="false"
+        width="680"
+        height="680"
+        class:list={['wm-piece', part]}
+        src={'/hub/' + part + '.webp'}
+      />
+    ))
+  }
+  <span class="wm-assembled-label wm-small" aria-hidden="true">Wheel hub</span>
+  <label class="wm-assembly-control">
+    <input type="checkbox" class="sr-only" aria-label="Assemble wheel hub" />
+    <span class="separated">
+      <svg class="wm-icon" viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M2 6.8 12 2l10 4.8L12 12ZM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg
+      >
+      Assemble
+    </span>
+    <span class="joined">
+      <svg class="wm-icon" viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M3 12 12 8l9 4-9 4ZM12 6V1M8.5 4.5 12 1l3.5 3.5M12 18v5m-3.5-3.5L12 23l3.5-3.5"
+        ></path></svg
+      >
+      Take apart
+    </span>
+  </label>
+  <figcaption class="wm-labels">
+    <svg class="wm-leader" viewBox="0 0 1270 838" aria-hidden="true">
+      <path d="M99 151H340L503 367" stroke-width="1"></path>
+      <circle cx="503" cy="367" r="13" stroke="#15222a" fill="#f6c328" stroke-width="3"></circle><circle
+        cx="503"
+        cy="367"
+        r="5.5"
+        fill="#17212b"
+        stroke="none"></circle>
+    </svg>
+    <span class="wm-tag">Bearing seal</span>
+  </figcaption>
+</figure>
