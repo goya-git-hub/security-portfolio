@@ -1,6 +1,6 @@
 // The diagram and practice records stand apart from study plans.
 import raw from '../data/lab.json';
-import { ALLOWED_HREF, isDate } from './content';
+import { isDate } from './content';
 import type { Check, Status } from './progress';
 
 export interface Machine {
@@ -46,15 +46,6 @@ export interface Evidence {
 
 interface LabData {
   updated: string;
-  work: {
-    id: string;
-    title: string;
-    topic: string;
-    status: Status;
-    text: string;
-    link: string;
-    href: string;
-  }[];
   faults: Check[];
   lab: Lab;
   evidence: Evidence;
@@ -73,12 +64,6 @@ function check(): void {
   need(isDate(p.updated), 'Invalid date for the lab update');
   need(p.faults.length > 0 && p.faults.every(f => typeof f.done === 'boolean' && !(f.done && f.inProgress)), 'Invalid fault list');
   need(statusOk(p.evidence.ticket.status), `evidence.ticket.status must be tested or simulated`);
-  need(new Set(p.work.map((w) => w.id)).size === p.work.length, 'work: each item needs a unique id');
-  for (const w of p.work) {
-    need(/^work-[a-z0-9-]+$/.test(w.id), `work "${w.title}": invalid id`);
-    need(statusOk(w.status), `work "${w.title}": invalid status`);
-    need(ALLOWED_HREF.test(w.href), `work "${w.title}": invalid link`);
-  }
   need(p.lab.machines.length > 0 && p.lab.machines.length <= 4, 'lab.machines must hold one to four machines');
   need(p.lab.network.length >= 2, 'lab.network needs at least two parts');
   // The wide diagram has room for two text lines per box and two sites at the edge.

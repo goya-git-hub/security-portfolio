@@ -12,7 +12,7 @@ const { caption, skills } = Astro.props;
     <tr role="row">
       <th role="columnheader" scope="col" class="col-tool">Skill</th>
       <th role="columnheader" scope="col" class="col-level">Level</th>
-      <th role="columnheader" scope="col">Evidence</th>
+      <th role="columnheader" scope="col">What I did</th>
     </tr>
   </thead>
   <tbody role="rowgroup">
@@ -24,11 +24,21 @@ const { caption, skills } = Astro.props;
           <th role="rowheader" scope="row" class="tool">{s.tool}</th>
           <td role="cell" class="level-cell"><Level level={s.level} /></td>
           <td role="cell" class="did">
-            {primary ? <a class="outcome" href={primary.href}>{outcome}<span aria-hidden="true">→</span></a> : outcome}
+            {s.note ? (
+              <details class="practice-detail" id={s.note.id}>
+                <summary>{outcome}</summary>
+                <p class="small">{s.note.context}</p>
+                <p>{s.note.result}</p>
+              </details>
+            ) : primary ? (
+              <a class="outcome" href={primary.href}>
+                {outcome}<span aria-hidden="true">{primary.href.startsWith('https:') ? '↗' : '→'}</span>
+              </a>
+            ) : outcome}
             {s.realWork && <span class="basis">{s.realWork}</span>}
             {other.length > 0 && (
               <details class="related">
-                <summary>More evidence<span class="visually-hidden"> for {s.tool}</span></summary>
+                <summary>Related work<span class="visually-hidden"> for {s.tool}</span></summary>
                 {other.map(item => <a href={item.href}>{item.title}</a>)}
               </details>
             )}

@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { records } from '../lib/evidence';
-import { certifications, education } from '../lib/profile';
+import { source } from '../lib/evidence';
 import { faults, labData } from '../lib/lab';
 import { longDate } from '../lib/content';
 import { studies } from '../data/studies';
@@ -9,6 +8,12 @@ import LabNetwork from './LabNetwork.astro';
 import Pill from './Pill.astro';
 
 const { ticket, article } = labData.evidence;
+const files = [
+  { heading: 'Source code', links: ['code', 'company-site'] },
+  { heading: 'Change review', links: ['pull-request', 'secret-scan'] },
+  { heading: 'Deployment checks', links: ['site-checks', 'builds'] },
+];
+const handbook = source('handbook');
 /** Splits text on backticks: the odd parts are code. */
 const withCode = (text: string) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
 ---
@@ -16,52 +21,19 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
   <div class="panel-head">
     <h2 id="evidence-title">Evidence</h2>
   </div>
-  <div class="record-list">
-    {records.map(r => (
-      <details class="fold record" id={r.id}>
-        <summary><h3>{r.title}</h3><span class="fold-aside">{r.kind}</span></summary>
-        <div class="fold-body">
-          <p>{r.detail}</p>
-          {r.more && <p>{r.more}</p>}
-        </div>
-      </details>
-    ))}
-    {education.map(e => (
-      <details class="fold record" id={e.id}>
-        <summary><h3>{e.title}</h3><span class="fold-aside">Education</span></summary>
-        <div class="fold-body">
-          {e.institution && <h4>{e.institution}</h4>}
-          {e.credentials.length > 0 && (
-            <ul class="credentials">
-              {e.credentials.map(c => (
-                <li>
-                  <div>
-                    <strong>{c.program}</strong>
-                    <div class="small">{c.type}{c.honour && <span> · {c.honour}</span>}</div>
-                  </div>
-                  <time datetime={c.awarded}>{c.date}</time>
-                </li>
-              ))}
-            </ul>
-          )}
-          {e.credentials.length > 0 && e.subjects.length > 0 && <h4>Selected coursework</h4>}
-          {e.subjects.length > 0 && <p>{e.summary}</p>}
-          {e.courses.map(course => (
-            <p><strong>{[course.code, course.title].filter(Boolean).join(' · ')}</strong> {course.outcome}</p>
+  <section id="delivery" aria-labelledby="delivery-title">
+    <h3 id="delivery-title">Portfolio development</h3>
+    <dl class="project-sources">
+      {files.map(group => (
+        <div>
+          <dt>{group.heading}</dt>
+          {group.links.map(source).map(link => (
+            <dd><a href={link.href}>{link.title} <span aria-hidden="true">↗</span></a></dd>
           ))}
         </div>
-      </details>
-    ))}
-    {certifications.map(c => (
-      <details class="fold record" id={c.id}>
-        <summary><h3>{c.title}</h3><span class="fold-aside">Certification</span></summary>
-        <div class="fold-body">
-          <p>{c.issuer} · {c.dates}</p>
-          {c.verification && <a href={c.verification}>Verify credential</a>}
-        </div>
-      </details>
-    ))}
-  </div>
+      ))}
+    </dl>
+  </section>
   <div class="lab-evidence">
     <div class="panel-head">
       <h3>Wexmoor lab</h3>
@@ -79,15 +51,7 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
         </a>
       ))}
     </nav>
-    {labData.work.map(w => (
-      <details class="fold" id={w.id}>
-        <summary><h3>{w.title}</h3><span class="fold-aside"><Pill status={w.status} /></span></summary>
-        <div class="fold-body">
-          <p>{w.text}</p>
-          <a class="small" href={w.href}>{w.link} →</a>
-        </div>
-      </details>
-    ))}
+    <a class="handbook-link" href={handbook.href}>{handbook.title} <span aria-hidden="true">↗</span></a>
     <details class="fold" id={ticket.id}>
       <summary>
         <h3>{ticket.title}</h3>

@@ -2,13 +2,12 @@
 import Level from './Level.astro';
 import SkillTable from './SkillTable.astro';
 import { certifications, education, featured, levels, skillGroups, skills } from '../lib/profile';
-import { selectedWork } from '../lib/evidence';
 
-const background = [
-  ...selectedWork,
-  ...education,
-  ...certifications.map(c => ({ ...c, summary: c.issuer + ' · ' + c.dates })),
-];
+const qualificationTitle = [
+  education.length > 0 && 'Education',
+  certifications.length > 0 && 'Certifications',
+].filter(Boolean).join(' & ');
+
 const anchors: Record<string, string> = {
   'Systems and scripting': 'systems-skills',
   Networking: 'networking-skills',
@@ -45,17 +44,44 @@ const anchors: Record<string, string> = {
     </details>
   )}
   <p class="small mute practice-note">Wexmoor is fictional. Lab incidents are simulated.</p>
-  {background.length > 0 && (
-    <section class="background" aria-labelledby="background-title">
-      <h3 id="background-title">{education.length ? 'Experience & education' : 'Experience & projects'}</h3>
-      <div class="background-list">
-        {background.map(b => (
-          <a href={'#' + b.id}>
-            <h4>{b.title}<span aria-hidden="true">→</span></h4>
-            <p>{b.summary}</p>
-          </a>
-        ))}
-      </div>
+  {qualificationTitle && (
+    <section class="qualifications" aria-labelledby="qualifications-title">
+      <h3 id="qualifications-title">{qualificationTitle}</h3>
+      {education.map(e => (
+        <details class="fold record" id={e.id}>
+          <summary><h4>{e.title}</h4></summary>
+          <div class="fold-body">
+            {e.institution && <strong>{e.institution}</strong>}
+            {e.credentials.length > 0 && (
+              <ul class="credentials">
+                {e.credentials.map(c => (
+                  <li>
+                    <div>
+                      <strong>{c.program}</strong>
+                      <div class="small">{c.type}{c.honour && <span> · {c.honour}</span>}</div>
+                    </div>
+                    <time datetime={c.awarded}>{c.date}</time>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {e.credentials.length > 0 && e.subjects.length > 0 && <strong>Selected coursework</strong>}
+            {e.subjects.length > 0 && <p>{e.summary}</p>}
+            {e.courses.map(course => (
+              <p><strong>{[course.code, course.title].filter(Boolean).join(' · ')}</strong> {course.outcome}</p>
+            ))}
+          </div>
+        </details>
+      ))}
+      {certifications.map(c => (
+        <details class="fold record" id={c.id}>
+          <summary><h4>{c.title}</h4></summary>
+          <div class="fold-body">
+            <p>{c.issuer} · {c.dates}</p>
+            {c.verification && <a href={c.verification}>Verify credential</a>}
+          </div>
+        </details>
+      ))}
     </section>
   )}
 </section>

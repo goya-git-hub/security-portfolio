@@ -1,17 +1,7 @@
 ---
 import Stepper from './Stepper.astro';
 import { progress as p, totals } from '../lib/progress';
-import { shortDate } from '../lib/content';
-import { selectSkills } from '../lib/profile';
-
-const domains = new Set([...Object.keys(p.references), ...p.planned.map(item => item.domain)]);
-const references = [...domains].map(domain => ({
-  domain,
-  tools: [
-    ...selectSkills(p.references[domain] ?? []).map(s => s.tool),
-    ...p.planned.filter(item => item.domain === domain).map(item => item.tool + ' (planned)'),
-  ],
-}));
+import LabTimeline from './LabTimeline.astro';
 ---
 <section class="panel" id="roadmap" aria-labelledby="roadmap-title">
   <div class="panel-head">
@@ -61,26 +51,5 @@ const references = [...domains].map(domain => ({
       </ul>
     </details>
   )}
-  {references.length > 0 && (
-    <details class="fold">
-      <summary><h3>Exam objectives</h3><span class="fold-aside">A+ &amp; Security+</span></summary>
-      <dl class="reference-list">
-        {references.map(r => (
-          <div><dt>{r.domain}</dt><dd>{r.tools.join(', ')}</dd></div>
-        ))}
-      </dl>
-    </details>
-  )}
-  {p.timeline.length > 0 && (
-    <details class="fold">
-      <summary><h3>Lab timeline</h3></summary>
-      <div class="fold-body">
-        <ol class="timeline">
-          {p.timeline.map(m => (
-            <li><time datetime={m.date}>{shortDate(m.date)}</time>{m.label}</li>
-          ))}
-        </ol>
-      </div>
-    </details>
-  )}
+  {p.timeline.length > 0 && <LabTimeline entries={p.timeline} />}
 </section>

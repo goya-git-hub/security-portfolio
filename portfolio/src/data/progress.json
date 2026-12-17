@@ -57,7 +57,7 @@
         { "item": "Edge firewall, Wi-Fi troubleshooting and WireGuard", "done": false },
         { "item": "Central logs and local versus provider outage analysis", "done": false },
         { "item": "DNS, HTTPS and email authentication", "done": false },
-        { "item": "Select a certification using job listings and lab results", "done": false },
+        { "item": "Compare certifications against job requirements", "done": false },
         { "item": "Phase review", "done": false }
       ]
     },
@@ -128,81 +128,37 @@
     { "title": "The workstation alert", "summary": "Follow a PowerShell alert through the process tree and test a benign explanation.", "when": "Phase 4", "status": "planned" }
   ],
   "timeline": [
-    { "date": "2026-10-14", "label": "Lab built" },
-    { "date": "2026-10-19", "label": "Company site live" },
-    { "date": "2026-10-24", "label": "Service catalogue" },
-    { "date": "2026-11-05", "label": "Directory running" },
-    { "date": "2026-11-08", "label": "Restore proven" },
-    { "date": "2026-11-20", "label": "Printing running" },
-    { "date": "2026-12-10", "label": "Third fault closed" },
-    { "date": "2026-12-11", "label": "Fourth fault closed" },
-    { "date": "2026-12-13", "label": "Standard Windows build verified" },
-    { "date": "2026-12-14", "label": "Support cases published" }
+    { "date": "2026-10-14", "label": "Lab network built", "source": "lab-title" },
+    { "date": "2026-10-19", "label": "Wexmoor site launched", "source": "company-site" },
+    { "date": "2026-10-24", "label": "Service catalogue published", "source": "handbook" },
+    { "date": "2026-11-05", "label": "Directory set up", "source": "directory-policy" },
+    { "date": "2026-11-08", "label": "File restore verified", "source": "raid-recovery" },
+    { "date": "2026-11-20", "label": "Office printing tested" },
+    { "date": "2026-12-10", "label": "Print service restored", "source": "ticket-printing" },
+    { "date": "2026-12-11", "label": "Remote fix verified", "source": "windows-troubleshooting" },
+    { "date": "2026-12-13", "label": "Windows build verified" },
+    { "date": "2026-12-14", "label": "Support cases published", "source": "support-cases" }
   ],
   "planned": [
     {
       "tool": "Packet Tracer",
-      "goal": "Plan and test four office VLANs, then diagnose four faults",
-      "domain": "Security+ · Security architecture"
+      "goal": "Plan and test four office VLANs, then diagnose four faults"
     },
     {
       "tool": "nmap",
-      "goal": "Compare the service inventory with reachability from another lab machine",
-      "domain": "Security+ · Threats, vulnerabilities and attacks"
+      "goal": "Compare the service inventory with reachability from another lab machine"
     },
     {
       "tool": "Elastic, Sysmon, Sigma",
-      "goal": "Test six detection rules against simulated activity and routine events",
-      "domain": "Security+ · Security operations"
+      "goal": "Test six detection rules against simulated activity and routine events"
     },
     {
       "tool": "SQL",
-      "goal": "Query lab sign-in records after introductory coursework",
-      "domain": "Security+ · Security operations"
+      "goal": "Query lab sign-in records after introductory coursework"
     },
     {
       "tool": "ZAP, PortSwigger labs",
-      "goal": "Optional project to test a training app and verify repairs",
-      "domain": "Security+ · Threats, vulnerabilities and attacks"
+      "goal": "Optional project to test a training app and verify repairs"
     }
-  ],
-  "references": {
-    "A+ Core 2 · Operating systems": [
-      "directory",
-      "linux"
-    ],
-    "Security+ · Security operations": [
-      "policy",
-      "tshark",
-      "events"
-    ],
-    "A+ Core 2 · Software troubleshooting": [
-      "windows"
-    ],
-    "A+ Core 1 · Hardware and network troubleshooting": [
-      "cups"
-    ],
-    "A+ Core 2 · Operational procedures": [
-      "documentation",
-      "powershell",
-      "restore",
-      "python",
-      "ssh"
-    ],
-    "A+ Core 1 · Hardware": [
-      "raid"
-    ],
-    "A+ Core 1 · Virtualization and cloud computing": [
-      "utm"
-    ],
-    "A+ Core 1 · Networking": [
-      "web-dns"
-    ],
-    "Security+ · General security concepts": [
-      "git"
-    ],
-    "Security+ · Security architecture": [
-      "cloudflare"
-    ]
-  }
+  ]
 }

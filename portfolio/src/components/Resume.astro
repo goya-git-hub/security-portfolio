@@ -28,7 +28,7 @@ const plainText = JSON.stringify(resumeText());
     <>
       <h3>{section.heading}</h3>
       {section.kind === 'entries' && section.items.map((entry) => (
-        <div class="cv-entry">
+        <div class="cv-entry" id={entry.id}>
           <div class="cv-entry-head">
             <h4>{entry.title}</h4>
             {entry.when && <span class="cv-when">{entry.when}</span>}

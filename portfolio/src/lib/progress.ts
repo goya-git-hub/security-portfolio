@@ -40,11 +40,11 @@ export interface CaseStudy {
 export interface Milestone {
   date: string;
   label: string;
+  source?: string;
 }
 
 interface ProgressData {
-  planned: { tool: string; goal: string; domain: string }[];
-  references: Record<string, string[]>;
+  planned: { tool: string; goal: string }[];
   current?: {
     phase: string;
     section: string;
@@ -99,7 +99,7 @@ function check(): void {
     need(!c.href || ALLOWED_HREF.test(c.href), `case "${c.title}": href must be #section or a github.com/goya-git-hub address`);
   }
   for (const m of p.timeline) need(isDate(m.date), `timeline "${m.label}": "${m.date}" is not a real YYYY-MM-DD date`);
-  // The page says "N milestones since <first date>", so the list must run oldest first.
+  // The timeline groups consecutive entries by calendar month.
   p.timeline.forEach((m, i) => {
     if (i > 0) need(m.date >= p.timeline[i - 1].date, `timeline "${m.label}" is dated before the milestone above it; list oldest first`);
   });

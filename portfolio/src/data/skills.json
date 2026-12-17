@@ -85,7 +85,8 @@
       "did": "Documented fixes with a shared template",
       "sources": [
         "article-disabled-service",
-        "ticket-printing"
+        "ticket-printing",
+        "handbook"
       ]
     },
     {
@@ -93,7 +94,7 @@
       "tool": "PowerShell",
       "area": "Systems and scripting",
       "level": 1,
-      "did": "Checked the spooler and scheduled event exports",
+      "did": "Checked the print service state and startup type",
       "sources": [
         "ticket-printing",
         "windows-troubleshooting"
@@ -105,10 +106,13 @@
       "area": "Systems and scripting",
       "level": 2,
       "did": "Managed users, permissions and logs on Ubuntu Server",
-      "sources": [
-        "work-linux"
-      ],
-      "basis": "Corrected a file’s group without help"
+      "sources": [],
+      "basis": "Corrected a file’s group without help",
+      "note": {
+        "id": "work-linux",
+        "context": "Simulated support ticket",
+        "result": "The file belonged to the wrong group. I used chgrp to correct it, then checked my diagnosis against the exercise answer."
+      }
     },
     {
       "id": "raid",
@@ -135,7 +139,7 @@
       "tool": "UTM virtualization",
       "area": "Systems and scripting",
       "level": 1,
-      "did": "Built a VM network and used snapshots and clones",
+      "did": "Connected three virtual machines on a private network",
       "sources": [
         "lab-title"
       ]
@@ -154,9 +158,12 @@
       "area": "Networking",
       "level": 1,
       "did": "Traced DNS and HTTP in one capture",
-      "sources": [
-        "work-network"
-      ]
+      "sources": [],
+      "note": {
+        "id": "work-network",
+        "context": "Guided lab · 22 packets",
+        "result": "The DNS reply led to a TCP connection. The server answered the HTTP request with 200 OK."
+      }
     },
     {
       "id": "ssh",
@@ -187,9 +194,10 @@
       "tool": "Git and GitHub",
       "area": "Web and delivery",
       "level": 1,
-      "did": "Used protected branches, pull requests and secret scanning",
+      "did": "Used pull requests and a pre-commit secret scan",
       "sources": [
-        "delivery"
+        "pull-request",
+        "secret-scan"
       ]
     },
     {
@@ -197,9 +205,10 @@
       "tool": "Cloudflare Workers",
       "area": "Web and delivery",
       "level": 1,
-      "did": "Checked deployments and logs for two sites",
+      "did": "Checked both sites after deployment",
       "sources": [
-        "delivery"
+        "site-checks",
+        "checks-workflow"
       ]
     }
   ]

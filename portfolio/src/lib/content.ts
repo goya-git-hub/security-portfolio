@@ -30,12 +30,6 @@ export function longDate(iso: string): string {
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
-/** "2026-10-14" → "Oct 14" */
-export function shortDate(iso: string): string {
-  const [, m, d] = parts(iso);
-  return `${MONTHS[m - 1]} ${d}`;
-}
-
 /** ["A", "B", "C"] → "A, B and C" */
 export function listJoin(items: string[]): string {
   if (items.length <= 1) return items.join('');
