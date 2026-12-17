@@ -1,0 +1,25 @@
+---
+/** Keep the visitor's theme override across routes using only a URL fragment.
+ * The stylesheet exposes one link to both the keyboard and the screen reader.
+ */
+interface Props {
+  href: string;
+  class?: string;
+  label?: string;
+}
+const { href, class: className, label } = Astro.props;
+const current = Astro.url.pathname === href;
+---
+
+{
+  ['', '#alternate'].map((fragment) => (
+    <a
+      class:list={[className, fragment ? 'alternate-link' : 'standard-link']}
+      href={href + fragment}
+      aria-label={label}
+      aria-current={current ? 'page' : undefined}
+    >
+      <slot />
+    </a>
+  ))
+}

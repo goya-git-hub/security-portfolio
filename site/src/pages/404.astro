@@ -1,19 +1,16 @@
 ---
-// Rendered by the Worker, not pre-built: only requests that match no file
-// reach this code, so every one of them is recorded in Workers Logs.
+// Missing paths are rendered by the Worker and retain the 404 status.
 export const prerender = false;
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteLink from '../components/SiteLink.astro';
+import Arrow from '../components/Arrow.astro';
 ---
-<BaseLayout
-  title="Page not found"
-  description="There is no page at this address on the Wexmoor website."
->
-  <section class="section page-head" aria-labelledby="page-title">
-    <h1 id="page-title">Page not found</h1>
-    <p class="lede">There is no page at this address. It may have moved, or the link may be mistyped.</p>
-    <div class="actions">
-      <a class="button" href="/">Go to the home page</a>
-      <a class="text-link" href="/trust/">Read the Trust Center</a>
-    </div>
+
+<BaseLayout title="Page not found" description="There is no page at this address on the Wexmoor website.">
+  <section class="wm-page-top wm-pad" aria-labelledby="page-title">
+    <p class="wm-eyebrow">Error 404</p>
+    <h1 id="page-title">Page not found<span aria-hidden="true" class="wm-stop"></span></h1>
+    <p class="wm-intro">The page may have moved, or the address may be mistyped.</p>
+    <SiteLink class="wm-action" href="/">Go to the home page <Arrow /></SiteLink>
   </section>
 </BaseLayout>

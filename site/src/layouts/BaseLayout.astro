@@ -1,74 +1,87 @@
 ---
+import Mark from '../components/Mark.astro';
+import SiteLink from '../components/SiteLink.astro';
+
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
-const path = Astro.url.pathname;
-const isHome = path === '/';
-const pageTitle = isHome
-  ? 'Wexmoor — Portfolio lab — fictional organization'
-  : `${title} | Wexmoor — Portfolio lab — fictional organization`;
-
-const nav = [
-  { href: '/product/', label: 'Product' },
-  { href: '/about/', label: 'About' },
-  { href: '/trust/', label: 'Trust Center' },
-];
-const current = (href: string) => (path === href ? 'page' : undefined);
+const lab = 'Portfolio lab — fictional organization';
+const pageTitle = Astro.url.pathname === '/' ? 'Wexmoor' : title + ' | Wexmoor';
 ---
+
 <!doctype html>
 <html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle} — {lab}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/archivo-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body id="alternate">
+    <a class="skip-link standard-link" href="#main">Skip to content</a>
+    <a class="skip-link alternate-link" href="#alternate-main">Skip to content</a>
     <header class="masthead">
-      <div class="lab-banner">
-        <div class="wrap lab-banner-inner">
-          <p>Portfolio lab — fictional organization</p>
-        </div>
-      </div>
-      <div class="wrap masthead-inner">
-        <a class="wordmark" href="/" aria-current={current('/')}>
-          <span class="wordmark-tag" aria-hidden="true">W</span>
-          <span class="wordmark-name">Wexmoor</span>
-        </a>
-        <nav class="site-nav" aria-label="Main">
-          <ul>
-            {nav.map((item) => (
-              <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
-            ))}
-          </ul>
+      <div class="wm-top wm-pad">
+        <SiteLink href="/" class="wm-brand" label="Wexmoor home"><Mark /></SiteLink>
+        <p class="wm-notice">{lab}</p>
+        <nav class="wm-nav" aria-label="Main">
+          <SiteLink href="/product/">Product</SiteLink>
+          <SiteLink href="/about/">About</SiteLink>
+          <SiteLink href="/trust/">
+            <svg class="wm-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2Q9 5 3.8 5.6v6.1c0 4.9 4.2 8.5 8.2 10.3 4-1.8 8.2-5.4 8.2-10.3V5.6Q15 5 12 2Z"
+              ></path>
+              <path d="m8.4 11.6 2.4 2.5 4.8-5"></path>
+            </svg>Trust Center
+          </SiteLink>
         </nav>
+        {
+          ['standard', 'alternate'].map((mode) => (
+            <a class:list={['wm-theme', mode + '-link']} href={mode === 'standard' ? '#alternate' : '#'}>
+              <span class="when-light">
+                <svg class="wm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.7 14.8A9.3 9.3 0 0 1 9.2 3.3a9.2 9.2 0 1 0 11.5 11.5Z" />
+                </svg>
+                <span class="sr-only">Use dark theme</span>
+              </span>
+              <span class="when-dark">
+                <svg class="wm-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <>
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" />
+                  </>
+                </svg>
+                <span class="sr-only">Use light theme</span>
+              </span>
+            </a>
+          ))
+        }
       </div>
     </header>
     <main id="main">
-      <slot />
+      <div id="alternate-main"><slot /></div>
     </main>
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <a class="wordmark wordmark-small" href="/">
-          <span class="wordmark-tag" aria-hidden="true">W</span>
-          <span class="wordmark-name">Wexmoor</span>
-        </a>
-        <nav class="footer-nav" aria-label="Footer">
-          <ul>
-            {nav.map((item) => (
-              <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
-            ))}
-          </ul>
-        </nav>
-        <p class="footer-note">Wexmoor is a fictional company operated as an IT portfolio by Goya. All staff, customers, datasets, and files are fictional or synthetic.</p>
+      <div class="wm-foot wm-pad">
+        <SiteLink href="/" class="wm-foot-brand" label="Return to Wexmoor home"><Mark /></SiteLink>
+        <p>
+          Wexmoor is a fictional company operated as an IT portfolio by Goya. All staff, customers, datasets
+          and files are fictional or synthetic.
+        </p>
       </div>
     </footer>
   </body>

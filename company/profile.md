@@ -1,10 +1,10 @@
 # Company Profile: Wexmoor
 
-> Fictional data-analytics company created for Goya's security portfolio. All staff, customers, datasets, and files are fictional or synthetic. Systems described are scenario assumptions unless identified as implemented in the lab.
+> Fictional company created for Goya’s IT portfolio. All staff, customers, datasets, and files are fictional or synthetic. Systems described are scenario assumptions unless identified as implemented in the lab.
 
 ## 1. Overview
 
-Wexmoor is a 40-person business-to-business data-analytics company in Canada. Customers upload operational data and query it in their own private workspace. At first its customers are retail and logistics companies.
+Wexmoor is a Canadian operations data platform for fleets and parts suppliers. Its 40-person team helps transit operators, freight carriers and suppliers connect vehicle readings with shipment records. In the scenario, customers upload their records and query them in separate workspaces.
 
 ## 2. Team and External Parties
 
@@ -30,12 +30,12 @@ The founders make business-risk decisions. The Engineering Lead oversees the pla
 
 ## 3. Information and Sensitivity
 
-- **Restricted:** customer datasets, platform secrets (API keys, service credentials), and staff personal data.
+- **Restricted:** customer datasets (vehicle readings, part lots and shipment records), platform secrets (API keys, service credentials), and staff personal data.
 - **Confidential:** contracts, pricing, internal financials, and source code.
 - **Internal:** runbooks, procedures, and meeting notes.
 - **Public:** marketing pages and product documentation.
 
-## 4. Customer Onboarding Workflow
+## 4. Customer Onboarding Scenario
 
 1. Sales hands a signed contract to Customer Success.
 2. A Platform Engineer creates the customer's workspace.
@@ -60,9 +60,9 @@ The founders make business-risk decisions. The Engineering Lead oversees the pla
 
 ## 7. Systems and Portfolio Scope
 
-**Current, from Phase 0:** the public marketing site, Microsoft 365 email and documents, the code repositories and build pipeline, and the security logging.
+**Public today:** the company website, synthetic examples, source code and build checks. The Trust Center lists the status of individual website controls.
 
-**Planned, or local training only:** the customer application, its API, customer accounts, datasets, and workspace. These are built first as a local training app in Phase 4 and, optionally, as the capstone. Planned items stay labelled planned until tested.
+**Scenario only:** staff use Microsoft 365 for email and documents. Customer accounts, private workspaces and API access are planned features. The public demonstration accepts no uploads or sign-ins.
 
 ## 8. Security Priorities
 
