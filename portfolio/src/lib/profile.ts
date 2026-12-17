@@ -4,19 +4,10 @@ import ratings from '../data/skills.json';
 import { ALLOWED_HREF, isDate, listJoin, longDate, monthYear } from './content';
 
 export interface ResumeEntry {
+  id?: string;
   title: string;
   when?: string;
   points: string[];
-}
-
-interface RecordSummary {
-  id: string;
-  title: string;
-  summary: string;
-  detail: string;
-  more?: string;
-  featured?: boolean;
-  resume?: ResumeEntry;
 }
 
 interface Education {
@@ -44,8 +35,8 @@ interface Profile {
   interests: string[];
   contact: { label: string; href: string };
   intro: string;
-  experience: RecordSummary[];
-  projects: RecordSummary[];
+  experience: ResumeEntry[];
+  projects: ResumeEntry[];
   education: Education[];
   certifications: Certification[];
   resume: { updated: string; summary: string; skills: string[]; labProject?: ResumeEntry };
@@ -58,6 +49,7 @@ export interface Skill {
   level: number;
   did: string;
   sources: string[];
+  note?: { id: string; context: string; result: string };
   basis?: string;
   realWork?: string;
 }
@@ -141,8 +133,8 @@ export const resume = {
   contact: profile.contact,
   updated: profile.resume.updated,
   summary: profile.resume.summary,
-  experience: profile.experience.flatMap(e => e.resume ?? []),
-  projects: [...profile.projects.flatMap(e => e.resume ?? []), ...(profile.resume.labProject ? [profile.resume.labProject] : [])],
+  experience: profile.experience,
+  projects: [...profile.projects, ...(profile.resume.labProject ? [profile.resume.labProject] : [])],
   education: education.filter(e => e.resume).map(e => {
     if (!e.credentials.length) {
       return {

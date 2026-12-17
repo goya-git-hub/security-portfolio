@@ -24,10 +24,10 @@ import { studies } from '../data/studies';
     <h2>Selected work</h2>
   </div>
   {selectedWork.map(w => (
-    <a class="work project-link" href={'#' + w.id}>
+    <a class="work project-link" href={w.href}>
       <h3>{w.title}</h3>
       <p>{w.summary}</p>
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true">{w.href.startsWith('#') ? '→' : '↗'}</span>
     </a>
   ))}
   <div class="selection-head lab-head">

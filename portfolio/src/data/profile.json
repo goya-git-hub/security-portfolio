@@ -5,42 +5,23 @@
     "label": "github.com/goya-git-hub",
     "href": "https://github.com/goya-git-hub"
   },
-  "intro": "I review designs, build desktop apps and troubleshoot Windows and Linux in my home lab.",
+  "intro": "I build websites, document support fixes and troubleshoot Windows and Linux in my home lab.",
   "experience": [
     {
       "id": "technical-review",
-      "title": "Technical review",
-      "summary": "Design compliance and written decisions.",
-      "detail": "I check designs against code requirements and explain each decision in writing.",
-      "resume": {
-        "title": "Technical reviewer",
-        "points": [
-          "Check designs against code requirements and document decisions."
-        ]
-      },
-      "featured": true
+      "title": "Technical reviewer",
+      "points": [
+        "Check designs against code requirements and document decisions."
+      ]
     }
   ],
   "projects": [
     {
       "id": "software",
-      "title": "Desktop software",
-      "summary": "Two Windows utilities and a native Mac app.",
-      "detail": "I published two utilities on the Microsoft Store. One shows network status. The other locks the screen on my home Wi-Fi.",
-      "more": "I built Workspace for Mac in Swift and used mutation testing to check its unit tests.",
-      "resume": {
-        "title": "Personal software projects",
-        "points": [
-          "Published two Windows utilities on the Microsoft Store."
-        ]
-      },
-      "featured": true
-    },
-    {
-      "id": "delivery",
-      "title": "Portfolio development",
-      "summary": "Two sites published on Cloudflare Workers.",
-      "detail": "Both sites use pull requests and a protected branch. I scan staged changes for secrets and check deployments and logs in Cloudflare."
+      "title": "Personal software projects",
+      "points": [
+        "Published two Windows utilities on the Microsoft Store."
+      ]
     }
   ],
   "education": [

@@ -1,0 +1,61 @@
+---
+import { longDate } from '../lib/content';
+import { source } from '../lib/evidence';
+import type { Milestone } from '../lib/progress';
+
+interface Props { entries: Milestone[] }
+const { entries } = Astro.props;
+const byMonth = new Map<string, Milestone[]>();
+for (const entry of entries) {
+  const key = entry.date.slice(0, 7);
+  const group = byMonth.get(key);
+  if (group) group.push(entry);
+  else byMonth.set(key, [entry]);
+}
+
+const monthTitle = new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months = Array.from(byMonth, ([key, events]) => {
+  const [year, month] = key.split('-').map(Number);
+  const last = new Date(Date.UTC(year, month, 0));
+  const items = events.map(e => ({
+    ...e, day: e.date.slice(-2), link: e.source ? source(e.source) : undefined,
+  }));
+  const active = new Set(items.map(item => Number(item.day)));
+  const days = Array.from({ length: last.getUTCDate() }, (_, i) => active.has(i + 1));
+  return { key, title: monthTitle.format(last), days, items };
+});
+---
+<section class="lab-timeline" id="lab-timeline" aria-labelledby="timeline-title">
+  <h3 id="timeline-title">Lab timeline</h3>
+  <div class="months">
+    {months.map(({ key, title, days, items }) => (
+      <section class="month" aria-labelledby={'month-' + key}>
+        <h4 id={'month-' + key}><time datetime={key}>{title}</time></h4>
+        <svg class="day-scale" viewBox={'0 0 ' + days.length * 10 + ' 30'} aria-hidden="true" focusable="false">
+          <path d={'M5 22H' + (days.length * 10 - 5)} />
+          {days.map((active, i) => (
+            <g transform={'translate(' + (i * 10 + 5) + ' 0)'}>
+              {active ? (
+                <g class="event-day"><path d="M0 8V24" /><circle cy="7" r="3.5" /></g>
+              ) : <path d={i % 7 === 0 ? 'M0 12V24' : 'M0 17V24'} />}
+            </g>
+          ))}
+        </svg>
+        <ol>
+          {items.map(({ date, day, label, link }) => (
+            <li>
+              <time datetime={date} aria-label={longDate(date)}>{day}</time>
+              {link ? (
+                <a href={link.href}>
+                  {label}
+                  <span class="visually-hidden"> · {link.title}</span>
+                  <span aria-hidden="true">{link.href.startsWith('https:') ? '↗' : '→'}</span>
+                </a>
+              ) : <span>{label}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</section>

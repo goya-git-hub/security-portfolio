@@ -1,25 +1,5 @@
 {
   "updated": "2026-12-14",
-  "work": [
-    {
-      "id": "work-network",
-      "title": "DNS lookup",
-      "topic": "Networking · TShark",
-      "status": "tested",
-      "text": "I used TShark to trace a DNS lookup and the web request that followed.",
-      "href": "#skill-tshark",
-      "link": "TShark rating"
-    },
-    {
-      "id": "work-linux",
-      "title": "Linux file permissions",
-      "topic": "Ubuntu Server",
-      "status": "simulated",
-      "text": "On Ubuntu Server, I traced a file access problem to the wrong group and corrected it without help.",
-      "href": "#skill-linux",
-      "link": "Linux rating"
-    }
-  ],
   "faults": [
     { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
     { "item": "Fault 2: disk filled by an oversized cache file, fixed", "done": true },
