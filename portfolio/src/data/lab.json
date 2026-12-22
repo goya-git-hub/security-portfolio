@@ -1,11 +1,5 @@
 {
   "updated": "2026-12-14",
-  "faults": [
-    { "item": "Fault 1: slow startup from a rogue startup item, fixed", "done": true },
-    { "item": "Fault 2: disk filled by an oversized cache file, fixed", "done": true },
-    { "item": "Fault 3: print service disabled, fixed", "done": true },
-    { "item": "Fault 4: website redirected by the hosts file, fixed over remote desktop", "done": true }
-  ],
   "lab": {
     "title": "Lab network",
     "note": "One laptop · private network",

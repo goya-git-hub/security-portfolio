@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { profile } from '../lib/profile';
 interface Props { detail?: boolean }
 const { detail = false } = Astro.props;
@@ -8,7 +7,6 @@ const home = detail ? '/' : '';
 const tabs = [
   { id: 'overview', label: 'Work' },
   { id: 'skills', label: 'Skills' },
-  { id: 'evidence', label: 'Evidence' },
   { id: 'roadmap', label: 'Roadmap' },
   { id: 'resume', label: 'Résumé' },
 ];
@@ -16,14 +14,10 @@ const tabs = [
 <header class="masthead">
   <div class="shell">
     <div class="masthead-row">
-      <a class="wordmark" href={home + "#overview"} aria-label="Goya, selected work">{profile.name}<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href={home + "#overview"} aria-label="Goya, home">{profile.name}<span aria-hidden="true">.</span></a>
       <nav aria-label="Sections" class="tabs-row" data-tablist={detail ? undefined : true}>
         {tabs.map((t) => <a class="tab" id={`tab-${t.id}`} href={home + "#" + t.id}>{t.label}</a>)}
       </nav>
-      <button type="button" class="theme" data-theme-toggle hidden aria-label="Dark mode">
-        <Icon name="moon" size={21} />
-        <Icon name="sun" size={21} />
-      </button>
     </div>
   </div>
 </header>

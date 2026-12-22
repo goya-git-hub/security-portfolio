@@ -12,16 +12,6 @@ import { studyLink } from '../data/studies';
 
   <svg viewBox="0 0 440 310" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <defs>
-      <pattern id="home-grid" width="52" height="28" x="12" y="3" patternUnits="userSpaceOnUse">
-        <path d="M0 0 52 28M0 28 52 0" stroke-width=".75"/>
-      </pattern>
-      <radialGradient id="home-fade">
-        <stop offset=".56" stop-color="white" />
-        <stop offset="1" stop-color="white" stop-opacity="0" />
-      </radialGradient>
-      <mask id="home-field">
-        <ellipse cx="220" cy="158" rx="245" ry="152" fill="url(#home-fade)" stroke="none"/>
-      </mask>
       <g id="home-rack">
         <path class="paper" d="M0 -26 48 0V16L0 42 -48 16V0Z"/>
         <path class="shade" d="M0 26 48 0V16L0 42Z"/>
@@ -30,7 +20,6 @@ import { studyLink } from '../data/studies';
         <path class="signal" stroke-width="3" d="M-13 25.5 l0.2 0.1 m5 2.7 l0.2 0.1"/>
       </g>
     </defs>
-    <rect width="440" height="310" fill="url(#home-grid)" stroke="none" mask="url(#home-field)" opacity=".21"/>
 
     <g class="wires">
       <path class="to-directory" d="M220 88V150"/>

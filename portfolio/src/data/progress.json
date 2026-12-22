@@ -2,9 +2,9 @@
   "current": {
     "phase": "Phase 2",
     "section": "Networking",
-    "title": "Network service inventory",
+    "title": "Edge firewall",
     "status": "planned",
-    "next": "Map listening ports to Linux services. Check which ones another lab machine can reach."
+    "next": "Put a simulated office’s web server in its own network zone. Allow only the traffic it needs."
   },
   "phases": [
     {
@@ -48,12 +48,12 @@
       "short": "Networking",
       "name": "Networking",
       "role": "Network support technician",
-      "does": "I traced a DNS lookup and planned four subnets. Next I’ll test connectivity and distinguish local faults from provider outages.",
+      "does": "I traced a DNS lookup, planned four subnets and compared a server’s open ports with a scan from another machine. Next I’ll build an edge firewall for a simulated office.",
       "items": [
         { "item": "Packet capture walkthrough", "done": true },
         { "item": "Subnet plan for four office networks", "done": true },
-        { "item": "Service inventory and connectivity checks", "done": false },
-        { "item": "Four VLANs and four faults to diagnose and retest", "done": false },
+        { "item": "Service inventory and connectivity checks", "done": true },
+        { "item": "Four VLANs and four faults to diagnose and retest", "done": false, "inProgress": true },
         { "item": "Edge firewall, Wi-Fi troubleshooting and WireGuard", "done": false },
         { "item": "Central logs and local versus provider outage analysis", "done": false },
         { "item": "DNS, HTTPS and email authentication", "done": false },
@@ -142,11 +142,7 @@
   "planned": [
     {
       "tool": "Packet Tracer",
-      "goal": "Plan and test four office VLANs, then diagnose four faults"
-    },
-    {
-      "tool": "nmap",
-      "goal": "Compare the service inventory with reachability from another lab machine"
+      "goal": "Diagnose the last of four VLAN faults, then test an edge firewall"
     },
     {
       "tool": "Elastic, Sysmon, Sigma",

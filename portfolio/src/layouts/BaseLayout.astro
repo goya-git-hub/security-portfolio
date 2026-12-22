@@ -7,7 +7,7 @@ import { profile } from '../lib/profile';
 interface Props {
   title: string;
   description: string;
-  /** Enables appearance controls and enhances tabs when present. */
+  /** Adds the tab behaviour and the résumé copy button. */
   script?: boolean;
 }
 
@@ -32,7 +32,7 @@ const { title, description, script = false } = Astro.props;
     <slot />
     <footer class="site-footer">
       <div class="shell footer-row">
-        <p>{profile.name} · IT portfolio</p>
+        <p>{profile.name} · IT portfolio{profile.reach.href && <> · <a href={profile.reach.href}>{profile.reach.label}</a></>}</p>
         <a href={profile.contact.href} aria-label={profile.name + ' on GitHub'} title={profile.name + ' on GitHub'}>
           <GitHubMark />
         </a>

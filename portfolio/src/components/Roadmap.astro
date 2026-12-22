@@ -5,7 +5,7 @@ import LabTimeline from './LabTimeline.astro';
 ---
 <section class="panel" id="roadmap" aria-labelledby="roadmap-title">
   <div class="panel-head">
-    <h2 id="roadmap-title">Roadmap</h2>
+    <h1 id="roadmap-title">Roadmap</h1>
     {totals.total > 0 && (
       <p class="panel-note milestone-total">
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="3">
@@ -21,7 +21,7 @@ import LabTimeline from './LabTimeline.astro';
     <section class="next-lab" aria-labelledby="next-lab-heading">
       <div>
         <p class="kicker">Next lab <span aria-hidden="true">/</span> {p.current.section}</p>
-        <h3 id="next-lab-heading">{p.current.title}</h3>
+        <h2 id="next-lab-heading">{p.current.title}</h2>
       </div>
       <p>{p.current.next}</p>
     </section>
@@ -29,7 +29,7 @@ import LabTimeline from './LabTimeline.astro';
   {p.phases.length > 0 && <Stepper />}
   {p.planned.length > 0 && (
     <details class="fold">
-      <summary><h3>Planned practice</h3></summary>
+      <summary><h2>Planned practice</h2></summary>
       <dl class="reference-list">
         {p.planned.map(item => (
           <div><dt>{item.tool}</dt><dd>{item.goal}</dd></div>
@@ -39,11 +39,11 @@ import LabTimeline from './LabTimeline.astro';
   )}
   {p.cases.length > 0 && (
     <details class="fold">
-      <summary><h3>Planned case studies</h3></summary>
+      <summary><h2>Planned case studies</h2></summary>
       <ul class="cases">
         {p.cases.map(c => (
           <li class="case">
-            <h4>{c.title}</h4>
+            <h3>{c.title}</h3>
             <p>{c.summary}</p>
             <p class="case-meta">{c.when}</p>
           </li>

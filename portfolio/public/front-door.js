@@ -3,8 +3,8 @@
 // no script. This file adds:
 //   1. Tabs with the tablist roles, arrow-key, Home and End keys, and an
 //      address (#overview, #skills ...) that always names the open tab.
+//      Each tab is a step in the browser history and has its own page title.
 //   2. The résumé copy button.
-//   3. A light/dark override for this page only.
 // It sends nothing anywhere and stores nothing.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,9 +28,9 @@ function setUpTabs() {
     tab.setAttribute('aria-controls', panel.id);
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
   });
 
+  const siteTitle = document.title;
   let selected = -1;
 
   function select(index, { focus = false, updateAddress = false, scroll = false } = {}) {
@@ -41,7 +41,11 @@ function setUpTabs() {
       tab.tabIndex = on ? 0 : -1;
       panels[i].hidden = !on;
     });
-    if (updateAddress) history.replaceState(null, '', `#${panels[index].id}`);
+    if (updateAddress && location.hash !== `#${panels[index].id}`) {
+      history.pushState(null, '', `#${panels[index].id}`);
+    }
+    // The first tab is the front page, so it keeps the plain site title.
+    document.title = index === 0 ? siteTitle : `${tabs[index].textContent.trim()} | ${siteTitle}`;
     if (focus) tabs[index].focus();
     if (scroll) {
       // If the reader had scrolled past the top of the panels, bring the new
@@ -62,7 +66,8 @@ function setUpTabs() {
     } catch {
       id = '';
     }
-    const target = id ? document.getElementById(id) : null;
+    // Back to the plain address opens Work, as a link to it would.
+    const target = id ? document.getElementById(id) : initial ? null : panels[0];
     const index = target ? panels.findIndex((panel) => panel === target || panel.contains(target)) : -1;
     if (index === -1) {
       if (initial || selected === -1 || !target) {
@@ -115,7 +120,20 @@ function setUpTabs() {
     });
   });
 
-  window.addEventListener('hashchange', () => showFromAddress(false));
+  // Note in the history entry how far down the reader is, on every click and
+  // when scrolling stops, so Back and Forward return to the same place.
+  const savePlace = () => history.replaceState({ y: window.scrollY }, '');
+  let timer;
+  window.addEventListener('click', savePlace, true);
+  window.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(savePlace, 150);
+  }, { passive: true });
+  window.addEventListener('hashchange', () => {
+    showFromAddress(false);
+    const place = history.state?.y;
+    if (place !== undefined) window.scrollTo({ top: place, behavior: 'instant' });
+  });
   // Reopening the current disclosure from a link does not fire hashchange.
   document.querySelectorAll('main a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -155,26 +173,5 @@ function setUpCopy() {
   });
 }
 
-// Follow changes to the system preference until the reader chooses a theme.
-function setUpTheme() {
-  const button = document.querySelector('[data-theme-toggle]');
-  if (!button) return;
-  const dark = window.matchMedia('(prefers-color-scheme: dark)');
-  const root = document.documentElement;
-  function syncTheme() {
-    const active = root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
-    button.setAttribute('aria-pressed', String(active));
-    button.title = active ? 'Switch to light mode' : 'Switch to dark mode';
-  }
-  button.addEventListener('click', () => {
-    root.dataset.theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
-    syncTheme();
-  });
-  dark.addEventListener('change', syncTheme);
-  syncTheme();
-  button.hidden = false;
-}
-
 setUpTabs();
 setUpCopy();
-setUpTheme();

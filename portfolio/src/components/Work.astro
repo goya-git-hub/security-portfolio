@@ -1,48 +1,77 @@
 ---
-import Icon from './Icon.astro';
+import Evidence from './Evidence.astro';
 import HeroLab from './HeroLab.astro';
-import { profile, interests, education } from '../lib/profile';
-import { selectedWork } from '../lib/evidence';
+import { profile, education } from '../lib/profile';
+import { progress } from '../lib/progress';
+import { source } from '../lib/evidence';
+import { PDF_PATH } from '../lib/resume';
 import { studies } from '../data/studies';
+
+const { lookingFor, contact, reach } = profile;
+const handbook = source('handbook');
+const next = progress.current;
+// lookingFor and reach are blank in profile.json until they are ready to publish.
+// A blank one adds nothing to the page.
 ---
 <section class="panel" id="overview" aria-labelledby="overview-title">
   <div class="hero-grid">
     <div>
-      <p class="kicker">IT portfolio</p>
-      <h1 id="overview-title">{profile.name}<span aria-hidden="true">.</span></h1>
-      <p class="interests">{interests}</p>
+      <h1 id="overview-title">{profile.headline}</h1>
       <p class="lead">{profile.intro}</p>
-      {education.filter(e => e.credentials.length > 0).map(e => (
-        <a class="education-link" href={'#' + e.id}>
-          <Icon name="education" size={18} /> {e.title} <span aria-hidden="true">→</span>
-        </a>
-      ))}
+      {lookingFor && <p class="lead">{lookingFor}</p>}
+      <p class="hero-actions">
+        {reach.href && <a class="btn" href={reach.href}>Contact me</a>}
+        <a class:list={['btn', { 'btn-quiet': reach.href }]} href={PDF_PATH}>Résumé (PDF)</a>
+        {!reach.href && <a class="btn btn-quiet" href={contact.href}>GitHub</a>}
+      </p>
     </div>
     <HeroLab />
   </div>
+
   <div class="selection-head" id="selected-work">
-    <h2>Selected work</h2>
+    <h2>Case studies</h2>
+    <p class="small mute">Guided, simulated labs at Wexmoor, a fictional company</p>
   </div>
-  {selectedWork.map(w => (
-    <a class="work project-link" href={w.href}>
-      <h3>{w.title}</h3>
-      <p>{w.summary}</p>
-      <span aria-hidden="true">{w.href.startsWith('#') ? '→' : '↗'}</span>
+  {studies.map(study => (
+    <a class="study-link" href={study.href}>
+      <div>
+        <h3>{study.title}</h3>
+        <p>{study.summary}</p>
+      </div>
+      <p class="change">
+        <span><span class="visually-hidden">Before: </span>{study.change.before}</span>
+        <span aria-hidden="true">→</span>
+        <strong><span class="visually-hidden">After: </span>{study.change.after}</strong>
+      </p>
     </a>
   ))}
-  <div class="selection-head lab-head">
-    <h2>Wexmoor case studies</h2>
-    <p class="small mute">Simulated incidents at a fictional company</p>
-  </div>
-  <div class="work-list">
-    {studies.map(study => (
-      <a class="work study-link" href={study.href}>
-        <div>
-          <h3>{study.title}</h3>
-          <p>{study.summary}</p>
-        </div>
-        <span class="topic">{study.topic}</span>
-      </a>
+
+  <div class="home-facts">
+    {education.filter(e => e.credentials.length > 0).map(e => (
+      <section>
+        <h2>{e.title}</h2>
+        <ul>
+          {e.credentials.map(c => (
+            <li>{c.type} in {c.program}{c.honour && `, ${c.honour.toLowerCase()}`}, {c.awarded.slice(0, 4)}</li>
+          ))}
+        </ul>
+        <a href={'#' + e.id}>Coursework&nbsp;<span aria-hidden="true">→</span></a>
+      </section>
     ))}
+    {next && (
+      <section>
+        <h2>Next lab</h2>
+        <p>{next.title}. {next.next}</p>
+        <a href="#roadmap">Roadmap&nbsp;<span aria-hidden="true">→</span></a>
+      </section>
+    )}
+    <section>
+      <h2>Also here</h2>
+      <a href={handbook.href}>{handbook.title}&nbsp;<span aria-hidden="true">↗</span></a>
+      <a href="#lab-title">Lab network diagram&nbsp;<span aria-hidden="true">→</span></a>
+      <a href="#delivery">Website code and checks&nbsp;<span aria-hidden="true">→</span></a>
+    </section>
   </div>
+
+  <Evidence />
 </section>

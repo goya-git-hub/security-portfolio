@@ -5,13 +5,14 @@ const cases = [
   {
     slug: 'windows-troubleshooting' as const,
     label: 'Windows faults',
-    title: 'Four Windows faults, no snapshot restores',
+    title: 'Four Windows faults, found and fixed',
     topic: 'Windows 11 · PowerShell',
-    summary: 'I fixed sign-in, storage and printing issues, then corrected a hosts file remotely.',
+    summary: 'A slow PC, a nearly full disk, a dead print queue and a wrong web address.',
+    change: { before: `${diskSpace.before} GB free`, after: `${diskSpace.after} GB free` },
     setup: 'A script planted one Windows fault at a time. With guidance, I traced each symptom to its cause. Each fix has a ticket and a support article.',
     checks: [
       {
-        title: 'Slow sign-in',
+        title: 'Slow after sign-in',
         finding: 'A startup entry repeatedly launched a PowerShell process that consumed excessive CPU time.',
         result: 'I removed the entry, stopped the process and confirmed both were gone.',
       },
@@ -40,6 +41,7 @@ const cases = [
     title: 'A locked account and a missing policy',
     topic: 'Samba Active Directory',
     summary: 'I checked the lockout in Samba and the screen-lock policy in Windows.',
+    change: { before: 'Policy missing', after: 'Policy assigned' },
     setup: 'I checked the account on the directory server and the applied policies on the Windows client.',
     checks: [
       {
@@ -61,6 +63,7 @@ const cases = [
     title: 'Why a RAID mirror can’t undo a deletion',
     topic: 'Linux · RAID 1',
     summary: 'I rebuilt the mirror and recovered a deleted report from a separate copy.',
+    change: { before: 'Report deleted', after: 'Report restored' },
     setup: 'RAID 1 writes changes to both disks, including deletions. I tested a disk failure and a deleted file separately on a Linux file server.',
     checks: [
       {
