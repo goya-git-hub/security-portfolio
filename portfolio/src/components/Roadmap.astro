@@ -20,7 +20,7 @@ import LabTimeline from './LabTimeline.astro';
   {p.current && (
     <section class="next-lab" aria-labelledby="next-lab-heading">
       <div>
-        <p class="kicker">Next lab <span aria-hidden="true">/</span> {p.current.section}</p>
+        <p class="kicker">Current lab <span aria-hidden="true">/</span> {p.current.section}</p>
         <h2 id="next-lab-heading">{p.current.title}</h2>
       </div>
       <p>{p.current.next}</p>
