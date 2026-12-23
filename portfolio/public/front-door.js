@@ -5,7 +5,8 @@
 //      address (#overview, #skills ...) that always names the open tab.
 //      Each tab is a step in the browser history and has its own page title.
 //   2. The résumé copy button.
-// It sends nothing anywhere and stores nothing.
+//   3. A light/dark button, remembered until this browser tab closes.
+// It sends nothing anywhere.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -173,5 +174,29 @@ function setUpCopy() {
   });
 }
 
+// Follow the system preference until the reader picks a theme. theme.js applies
+// a stored pick on the next page, until this browser tab closes.
+function setUpTheme() {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  function syncTheme() {
+    const active = root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
+    button.setAttribute('aria-pressed', String(active));
+    button.title = active ? 'Switch to light mode' : 'Switch to dark mode';
+  }
+  button.addEventListener('click', () => {
+    root.dataset.theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    // Storage can be blocked. The button then works for this page only.
+    try { sessionStorage.setItem('theme', root.dataset.theme); } catch {}
+    syncTheme();
+  });
+  dark.addEventListener('change', syncTheme);
+  syncTheme();
+  button.hidden = false;
+}
+
+setUpTheme();
 setUpTabs();
 setUpCopy();

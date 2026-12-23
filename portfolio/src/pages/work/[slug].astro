@@ -17,7 +17,7 @@ const { study, index } = Astro.props;
 const next = studies[(index + 1) % studies.length];
 const number = (n: number) => String(n + 1).padStart(2, '0');
 ---
-<BaseLayout title={`${study.title} · Simulated lab | Goya`} description={study.summary}>
+<BaseLayout title={`${study.title} · Simulated lab | Goya`} description={study.summary} script>
   <Masthead detail />
   <main id="main" class="shell study" tabindex="-1">
     <article>

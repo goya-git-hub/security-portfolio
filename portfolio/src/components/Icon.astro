@@ -1,8 +1,14 @@
 ---
 // Each parent link or button provides the accessible name.
 const paths = {
+  moon: 'M21 13A9 9 0 1 1 11 3a7.6 7.6 0 0 0 10 10Z',
+  sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
   copy: 'M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2',
+  education: 'M2 9l10-5 10 5-10 5L2 9Zm4 2v6q6 4 12 0v-6m4-2v7',
+  'windows-troubleshooting': 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 13v4m-4 0h8M6 8l3 2.5L6 13m6 0h4',
+  'directory-policy': 'M13.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20v-1a6 6 0 0 1 6-6h2m5 1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1Zm.5 0v-2a2 2 0 0 1 4 0v2',
+  'raid-recovery': 'M4 4h16a1 1 0 0 1 1 1v5H3V5a1 1 0 0 1 1-1Zm-1 10h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Zm3-7h1m-1 10h1M14 7h4m-4 10h4',
 };
 
 interface Props { name: keyof typeof paths; size?: number }

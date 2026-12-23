@@ -34,7 +34,6 @@ interface Profile {
   name: string;
   interests: string[];
   contact: { label: string; href: string };
-  headline: string;
   intro: string;
   /** One sentence naming the role and location, or blank to leave it off the site. */
   lookingFor: string;
@@ -60,6 +59,7 @@ export interface Skill {
 }
 
 export const profile: Profile = data;
+export const interests = listJoin(profile.interests.map((topic, i) => i ? topic.toLowerCase() : topic));
 export const LEVEL_MAX = 5;
 export const { levels } = ratings;
 export const skills: Skill[] = ratings.skills;
