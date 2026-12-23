@@ -60,7 +60,7 @@ The founders make business-risk decisions. The Engineering Lead oversees the pla
 
 ## 7. Systems and Portfolio Scope
 
-**Public today:** the company website, synthetic examples, source code and build checks. The Trust Center lists the status of individual website controls.
+**Public today:** the company website, synthetic examples, source code and build checks. The Trust Center lists the website controls that are in place and tested.
 
 **Scenario only:** staff use Microsoft 365 for email and documents. Customer accounts, private workspaces and API access are planned features. The public demonstration accepts no uploads or sign-ins.
 

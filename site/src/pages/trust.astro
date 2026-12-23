@@ -7,82 +7,49 @@ const controls = [
   {
     name: 'Review before release',
     text: 'Changes to the main branch require a pull request. The repository history shows each merge.',
-    inPlace: true,
     link: { href: project + '/pulls?q=is%3Apr+is%3Amerged', label: 'View merged changes' },
   },
   {
     name: 'Secret scanning',
     text: 'A Git hook runs Gitleaks on staged changes before each local commit. The results stay private.',
-    inPlace: true,
     link: { href: project + '/blob/main/.githooks/pre-commit', label: 'Inspect the pre-commit check' },
   },
-  {
-    name: 'Third-party code review',
-    text: 'Automated dependency checks cover both websites. The full review of third-party code before use is still planned.',
-    link: {
-      href: project + '/actions/workflows/dependency-checks.yml',
-      label: 'View dependency checks',
-    },
-  },
-  {
-    name: 'Encrypted connections',
-    text: 'Verify that every route enforces HTTPS and redirects unencrypted requests.',
-  },
-  {
-    name: 'Request logging',
-    text: 'The Worker handles missing pages separately. Verification of event collection and review is still pending.',
-  },
-  {
-    name: 'Security headers',
-    text: 'Limit what browsers can load with a content security policy and related headers.',
-  },
-  { name: 'Rate limiting', text: 'Slow down or block abusive bursts of traffic at the edge.' },
-  { name: 'Vulnerability reporting', text: 'Publish reporting instructions in a security.txt file.' },
 ];
 ---
 
 <BaseLayout
   title="Trust Center"
-  description="Check the security controls on Wexmoor’s public website and see what is planned."
+  description="See the security controls in place on Wexmoor’s public website."
 >
   <div class="wm-page-top wm-pad">
     <p class="wm-eyebrow">Website security</p>
     <h1>Trust Center<span class="wm-stop" aria-hidden="true"></span></h1>
     <p class="wm-intro">
-      Wexmoor is fictional. These controls describe the public website. A control is marked in place once it
-      has been tested.
+      Wexmoor is fictional. These controls protect the public website. Each one is listed here once it is in
+      place and tested.
     </p>
   </div>
   <section class="wm-panel wm-pad wm-trust" aria-labelledby="controls">
-    <h2 id="controls" class="wm-small">Published control status</h2>
+    <h2 id="controls" class="wm-small">Controls in place</h2>
     {
-      controls.map((control) => {
-        const { link, inPlace } = control;
-        return (
-          <details>
-            <summary>
-              {control.name}
-              <span class:list={[{ 'wm-done': inPlace }]}>{inPlace ? 'In place' : 'Planned'}</span>
-            </summary>
-            <p class="wm-blurb">
-              {control.text}
-              {link && (
-                <>
-                  {' '}
-                  <a href={link.href}>{link.label}</a>
-                </>
-              )}
-            </p>
-          </details>
-        );
-      })
+      controls.map(({ name, text, link }) => (
+        <details open>
+          <summary>
+            {name}
+            <span class="wm-done">In place</span>
+          </summary>
+          <p class="wm-blurb">
+            {text} <a href={link.href}>{link.label}</a>
+          </p>
+        </details>
+      ))
     }
   </section>
   <section class="wm-page-top wm-pad" aria-labelledby="data">
     <h2 id="data">What the site holds</h2>
     <p class="wm-blurb">
       The site serves pre-built pages with synthetic examples. It has no user accounts, data submissions or
-      customer records.
+      customer records. The server is set to record requests for missing pages, which helps to find faults.
     </p>
     <p class="wm-blurb">
       For general website issues, use the <a href={project + '/issues'}>public issue tracker</a>. Keep
