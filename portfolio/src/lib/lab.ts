@@ -1,7 +1,7 @@
 // The diagram and practice records stand apart from study plans.
 import raw from '../data/lab.json';
 import { isDate } from './content';
-import type { Check, Status } from './progress';
+import type { Status } from './progress';
 
 export interface Machine {
   title: string;
@@ -46,7 +46,6 @@ export interface Evidence {
 
 interface LabData {
   updated: string;
-  faults: Check[];
   lab: Lab;
   evidence: Evidence;
 }
@@ -62,7 +61,6 @@ function check(): void {
   const p = labData;
   const statusOk = (s: string) => ['simulated', 'tested'].includes(s);
   need(isDate(p.updated), 'Invalid date for the lab update');
-  need(p.faults.length > 0 && p.faults.every(f => typeof f.done === 'boolean' && !(f.done && f.inProgress)), 'Invalid fault list');
   need(statusOk(p.evidence.ticket.status), `evidence.ticket.status must be tested or simulated`);
   need(p.lab.machines.length > 0 && p.lab.machines.length <= 4, 'lab.machines must hold one to four machines');
   need(p.lab.network.length >= 2, 'lab.network needs at least two parts');
@@ -81,8 +79,3 @@ function check(): void {
 }
 
 check();
-
-export const faults = {
-  done: labData.faults.filter((f) => f.done).length,
-  total: labData.faults.length,
-};

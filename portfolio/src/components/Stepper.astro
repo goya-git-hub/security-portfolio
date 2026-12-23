@@ -7,7 +7,7 @@ import { currentIndex, progress as p } from '../lib/progress';
   {p.phases.map((ph, i) => (
     <details class="fold" aria-current={i === currentIndex ? 'step' : undefined}>
       <summary>
-        <h3>{ph.name}</h3>
+        <h2>{ph.name}{i === currentIndex && <span class="phase-now"> Now</span>}</h2>
         <span class="fold-aside meter">
           <Meter done={ph.done} total={ph.total} />
           <span>{ph.done} / {ph.total}<span class="visually-hidden"> milestones done</span></span>

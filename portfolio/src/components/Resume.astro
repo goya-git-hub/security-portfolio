@@ -9,7 +9,7 @@ const plainText = JSON.stringify(resumeText());
 <article class="cv" aria-labelledby="cv-name">
   <div class="cv-head">
     <div>
-      <h2 id="cv-name">{resume.name}</h2>
+      <h1 id="cv-name">{resume.name}</h1>
       <p class="cv-headline">{resume.headline.replaceAll(' · ', '\u00a0· ')}</p>
       <p class="cv-contact"><a href="/">{PORTFOLIO}</a><a href={resume.contact.href}>{resume.contact.label}</a></p>
     </div>
@@ -26,11 +26,11 @@ const plainText = JSON.stringify(resumeText());
 
   {resumeSections.map((section) => (
     <>
-      <h3>{section.heading}</h3>
+      <h2>{section.heading}</h2>
       {section.kind === 'entries' && section.items.map((entry) => (
         <div class="cv-entry" id={entry.id}>
           <div class="cv-entry-head">
-            <h4>{entry.title}</h4>
+            <h3>{entry.title}</h3>
             {entry.when && <span class="cv-when">{entry.when}</span>}
           </div>
           {entry.points.length > 0 && (

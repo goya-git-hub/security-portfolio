@@ -5,7 +5,13 @@
     "label": "github.com/goya-git-hub",
     "href": "https://github.com/goya-git-hub"
   },
-  "intro": "I build websites, document support fixes and troubleshoot Windows and Linux in my home lab.",
+  "headline": "I’m Goya. I fix Windows and Linux faults in a home lab.",
+  "intro": "I’m moving into IT support from technical review, and I hold BCIT computing credentials.",
+  "lookingFor": "",
+  "reach": {
+    "label": "",
+    "href": ""
+  },
   "experience": [
     {
       "id": "technical-review",

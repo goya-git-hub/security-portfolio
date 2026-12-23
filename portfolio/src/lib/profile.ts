@@ -34,7 +34,12 @@ interface Profile {
   name: string;
   interests: string[];
   contact: { label: string; href: string };
+  headline: string;
   intro: string;
+  /** One sentence naming the role and location, or blank to leave it off the site. */
+  lookingFor: string;
+  /** Direct contact link, or blank. `label` is the text shown in the footer. */
+  reach: { label: string; href: string };
   experience: ResumeEntry[];
   projects: ResumeEntry[];
   education: Education[];
@@ -55,7 +60,6 @@ export interface Skill {
 }
 
 export const profile: Profile = data;
-export const interests = listJoin(profile.interests.map((topic, i) => i ? topic.toLowerCase() : topic));
 export const LEVEL_MAX = 5;
 export const { levels } = ratings;
 export const skills: Skill[] = ratings.skills;
@@ -63,6 +67,14 @@ export const skills: Skill[] = ratings.skills;
 if (!isDate(profile.resume.updated) || !ALLOWED_HREF.test(profile.contact.href) || !profile.contact.href.startsWith('https://')) {
   throw new Error('Check the profile contact and résumé date');
 }
+// Direct contact is opt-in: a LinkedIn profile or an email address meant for the
+// public. The privacy check rejects email domains it has not been told to allow.
+const CONTACT_HREF = /^(https:\/\/www\.linkedin\.com\/in\/[A-Za-z0-9-]+\/?|mailto:[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/;
+const { reach, lookingFor } = profile;
+if (Boolean(reach.href) !== Boolean(reach.label.trim()) || (reach.href && !CONTACT_HREF.test(reach.href))) {
+  throw new Error('Set both parts of the contact link, using a LinkedIn profile or a mailto: address');
+}
+if (/[[\]<>]/.test(lookingFor + reach.label)) throw new Error('Replace the placeholder text in lookingFor or reach');
 if (levels.length !== LEVEL_MAX + 1 || levels.some((l, i) => l.n !== i || !l.name.trim() || !l.means.trim())) {
   throw new Error('Explain each level in order, from 0 to 5');
 }

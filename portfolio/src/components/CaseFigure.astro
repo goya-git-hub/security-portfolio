@@ -9,14 +9,14 @@ const windows = slug === 'windows-troubleshooting';
 const title = windows ? 'Free disk space' : storage ? 'Two recovery tests' : 'Screen-lock policy';
 const examples = storage ? [
   {
-    label: 'File deletion', from: 'report', source: 'Local copy', sourceNote: 'Outside the mirror',
-    action: 'Restore', to: 'mirror', target: 'Restored report', targetNote: 'On the mirror',
-    result: 'The restored file’s SHA-256 hash matched the original.',
-  },
-  {
     label: 'Disk failure', from: 'degraded', source: 'Degraded array', sourceNote: '[U_] · One disk active',
     action: 'Rebuild', to: 'mirror', target: 'Rebuilt array', targetNote: '[UU] · Both disks active',
     result: 'The rebuild finished with both disks active.',
+  },
+  {
+    label: 'File deletion', from: 'report', source: 'Local copy', sourceNote: 'Outside the mirror',
+    action: 'Restore', to: 'mirror', target: 'Restored report', targetNote: 'On the mirror',
+    result: 'The restored file’s SHA-256 hash matched the original.',
   },
 ] as const : [
   {
@@ -212,7 +212,7 @@ const { before, after, capacity } = diskSpace;
     .connection { padding-bottom: .5rem; gap: .125rem; }
     .observation { font-size: .875rem; }
   }
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen and (prefers-reduced-motion: no-preference) {
     .case-state { animation: show-result .2s ease-out; }
     @keyframes show-result { from { opacity: .5; } }
   }

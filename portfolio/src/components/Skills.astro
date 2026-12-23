@@ -15,7 +15,7 @@ const anchors: Record<string, string> = {
 ---
 <section class="panel" id="skills" aria-labelledby="skills-title">
   <div class="skills-head">
-    <h2 id="skills-title">Skills</h2>
+    <h1 id="skills-title">Skills</h1>
     <details class="levels" id="skill-levels">
       <summary>Rating guide</summary>
       <div class="key-body">
@@ -37,7 +37,7 @@ const anchors: Record<string, string> = {
       <summary>More skills <span>({skills.length - featured.length})</span></summary>
       {skillGroups.map(group => (
         <section class="skill-group" id={anchors[group.area]}>
-          <h3>{group.area}</h3>
+          <h2>{group.area}</h2>
           <SkillTable caption={group.area} skills={group.skills} />
         </section>
       ))}
@@ -46,10 +46,10 @@ const anchors: Record<string, string> = {
   <p class="small mute practice-note">Wexmoor is fictional. Lab incidents are simulated.</p>
   {qualificationTitle && (
     <section class="qualifications" aria-labelledby="qualifications-title">
-      <h3 id="qualifications-title">{qualificationTitle}</h3>
+      <h2 id="qualifications-title">{qualificationTitle}</h2>
       {education.map(e => (
         <details class="fold record" id={e.id}>
-          <summary><h4>{e.title}</h4></summary>
+          <summary><h3>{e.title}</h3></summary>
           <div class="fold-body">
             {e.institution && <strong>{e.institution}</strong>}
             {e.credentials.length > 0 && (
@@ -75,7 +75,7 @@ const anchors: Record<string, string> = {
       ))}
       {certifications.map(c => (
         <details class="fold record" id={c.id}>
-          <summary><h4>{c.title}</h4></summary>
+          <summary><h3>{c.title}</h3></summary>
           <div class="fold-body">
             <p>{c.issuer} · {c.dates}</p>
             {c.verification && <a href={c.verification}>Verify credential</a>}
