@@ -37,6 +37,11 @@ export function source(id: string) {
   return record;
 }
 
+export const selectedWork = [
+  { title: 'Portfolio development', summary: 'Code and deployment checks for two Cloudflare sites.', href: '#delivery' },
+  { ...source('handbook'), summary: 'Wexmoor’s service catalogue, priority matrix and ticket templates.' },
+];
+
 const notes = new Set<string>();
 for (const s of skills) {
   if (new Set(s.sources).size !== s.sources.length) throw new Error('Repeated evidence for ' + s.id);

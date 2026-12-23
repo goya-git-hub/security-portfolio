@@ -1,56 +1,28 @@
 ---
-// Sits at the end of the Work tab, below the case studies it supports.
+import Icon from './Icon.astro';
 import { source } from '../lib/evidence';
-import { labData } from '../lib/lab';
+import { faults, labData } from '../lib/lab';
 import { longDate } from '../lib/content';
+import { studies } from '../data/studies';
 import LabNetwork from './LabNetwork.astro';
 import Pill from './Pill.astro';
 
-const { ticket, article, note } = labData.evidence;
+const { ticket, article } = labData.evidence;
 const files = [
   { heading: 'Source code', links: ['code', 'company-site'] },
   { heading: 'Change review', links: ['pull-request', 'secret-scan'] },
   { heading: 'Deployment checks', links: ['site-checks', 'builds'] },
 ];
+const handbook = source('handbook');
 /** Splits text on backticks: the odd parts are code. */
 const withCode = (text: string) => text.split('`').map((part, i) => ({ part, code: i % 2 === 1 }));
 ---
-<section class="evidence" id="evidence" aria-labelledby="evidence-title">
-  <div class="selection-head">
-    <h2 id="evidence-title">Evidence</h2>
-    <p class="small mute">Lab records updated <time datetime={labData.updated}>{longDate(labData.updated)}</time></p>
+<section class="panel" id="evidence" aria-labelledby="evidence-title">
+  <div class="panel-head">
+    <h1 id="evidence-title">Evidence</h1>
   </div>
-  <p class="small mute">{note}.</p>
-  <details class="fold" id={ticket.id}>
-    <summary>
-      <h3>{ticket.title}</h3>
-      <span class="fold-aside"><Pill status={ticket.status} /></span>
-    </summary>
-    <div class="fold-body">
-      <dl class="ticket">
-        {ticket.fields.map((f) => (
-          <div class="ticket-row">
-            <dt>{f.label}</dt>
-            <dd>{withCode(f.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </details>
-  <details class="fold" id={article.id}>
-    <summary>
-      <h3>{article.title}</h3>
-    </summary>
-    <div class="fold-body">
-      <ol class="steps">
-        {article.steps.map((s) => <li>{s}</li>)}
-      </ol>
-      <p class="small">{article.relevance}</p>
-    </div>
-  </details>
-  <LabNetwork />
   <section id="delivery" aria-labelledby="delivery-title">
-    <h3 id="delivery-title">Website code and checks</h3>
+    <h2 id="delivery-title">Portfolio development</h2>
     <dl class="project-sources">
       {files.map(group => (
         <div>
@@ -62,4 +34,52 @@ const withCode = (text: string) => text.split('`').map((part, i) => ({ part, cod
       ))}
     </dl>
   </section>
+  <div class="lab-evidence">
+    <div class="panel-head">
+      <h2>Wexmoor lab</h2>
+      <p class="panel-note">Updated <time datetime={labData.updated}>{longDate(labData.updated)}</time></p>
+    </div>
+    <p class="small mute">Wexmoor is a fictional company. Its incidents are guided, simulated labs.</p>
+    <nav class="evidence-studies" id="studies-title" aria-label="Wexmoor case studies">
+      {studies.map(study => (
+        <a href={study.href}>
+          <Icon name={study.slug} size={23} />
+          <span>{study.label}{study.slug === 'windows-troubleshooting' && (
+            <small> · {faults.done}/{faults.total} fixed</small>
+          )}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+    <a class="handbook-link" href={handbook.href}>{handbook.title} <span aria-hidden="true">↗</span></a>
+    <details class="fold" id={ticket.id}>
+      <summary>
+        <h3>{ticket.title}</h3>
+        <span class="fold-aside"><Pill status={ticket.status} /></span>
+      </summary>
+      <div class="fold-body">
+        <dl class="ticket">
+          {ticket.fields.map((f) => (
+            <div class="ticket-row">
+              <dt>{f.label}</dt>
+              <dd>{withCode(f.text).map(({ part, code }) => (code ? <code>{part}</code> : part))}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </details>
+
+    <details class="fold" id={article.id}>
+      <summary>
+        <h3>{article.title}</h3>
+      </summary>
+      <div class="fold-body">
+        <ol class="steps">
+          {article.steps.map((s) => <li>{s}</li>)}
+        </ol>
+        <p class="small">{article.relevance}</p>
+      </div>
+    </details>
+    <LabNetwork />
+  </div>
 </section>
