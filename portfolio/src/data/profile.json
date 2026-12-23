@@ -66,7 +66,7 @@
   ],
   "certifications": [],
   "resume": {
-    "updated": "2026-12-16",
+    "updated": "2026-12-22",
     "summary": "I’m moving from technical review into IT support and networking. I troubleshoot Windows and Linux in my home lab.",
     "skills": [
       "directory",
@@ -75,6 +75,7 @@
       "powershell",
       "linux",
       "tshark",
+      "packet-tracer",
       "ssh",
       "events"
     ],
@@ -86,6 +87,7 @@
         "Fixed four simulated Windows faults. Each fix has a ticket and a support article.",
         "Rebuilt a RAID 1 mirror after a simulated disk failure.",
         "Restored a report from a separate local copy and verified its SHA-256 hash.",
+        "Built a four-VLAN office network in Cisco Packet Tracer and fixed three planted faults.",
         "Traced DNS and HTTP with TShark. Scheduled exports of failed Windows sign-in events."
       ]
     }

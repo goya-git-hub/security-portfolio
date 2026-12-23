@@ -153,6 +153,14 @@
       "sources": []
     },
     {
+      "id": "packet-tracer",
+      "tool": "Cisco Packet Tracer",
+      "area": "Networking",
+      "level": 1,
+      "did": "Built four separate office networks and fixed three planted faults",
+      "sources": []
+    },
+    {
       "id": "tshark",
       "tool": "Wireshark (TShark)",
       "area": "Networking",
